@@ -53,14 +53,14 @@
  * A `GApplication` is the foundation of an application. It wraps some
  * low-level platform-specific services and is intended to act as the
  * foundation for higher-level application classes such as
- * `GtkApplication` or `MxApplication`. In general, you should not use
+ * [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) or `MxApplication`. In general, you should not use
  * this class outside of a higher level framework.
  *
  * `GApplication` provides convenient life-cycle management by maintaining
  * a "use count" for the primary application instance. The use count can
  * be changed using [method@Gio.Application.hold] and
  * [method@Gio.Application.release]. If it drops to zero, the application
- * exits. Higher-level classes such as `GtkApplication` employ the use count
+ * exits. Higher-level classes such as [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) employ the use count
  * to ensure that the application stays alive as long as it has any opened
  * windows.
  *
@@ -153,10 +153,10 @@
  * `cwd`), and optionally the environment (ie the set of environment
  * variables and their values) of the calling process (key `environ`).
  * The environment is only added to the platform data if the
- * `G_APPLICATION_SEND_ENVIRONMENT` flag is set. `GApplication` subclasses
+ * %G_APPLICATION_SEND_ENVIRONMENT flag is set. `GApplication` subclasses
  * can add their own platform data by overriding the
  * [vfunc@Gio.Application.add_platform_data] virtual function. For instance,
- * `GtkApplication` adds startup notification data in this way.
+ * [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) adds startup notification data in this way.
  *
  * To parse commandline arguments you may handle the
  * [signal@Gio.Application::command-line] signal or override the
@@ -682,7 +682,7 @@ add_packed_option (GApplication *application,
  * After the commandline arguments are parsed, the
  * #GApplication::handle-local-options signal will be emitted.  At this
  * point, the application can inspect the values pointed to by @arg_data
- * in the given #GOptionEntrys.
+ * in the given #GOptionEntry instances.
  *
  * Unlike #GOptionContext, #GApplication supports giving a %NULL
  * @arg_data for a non-callback #GOptionEntry.  This results in the
@@ -1689,7 +1689,7 @@ g_application_class_init (GApplicationClass *class)
   /**
    * GApplication::open:
    * @application: the application
-   * @files: (array length=n_files) (element-type GFile): an array of #GFiles
+   * @files: (array length=n_files) (element-type GFile): an array of #GFile instances
    * @n_files: the length of @files
    * @hint: a hint provided by the calling instance
    *
@@ -1742,7 +1742,7 @@ g_application_class_init (GApplicationClass *class)
    * g_application_add_option_group().
    *
    * Signal handlers can inspect @options (along with values pointed to
-   * from the @arg_data of an installed #GOptionEntrys) in order to
+   * from the @arg_data of installed #GOptionEntry instances) in order to
    * decide to perform certain actions, including direct local handling
    * (which may be useful for options like --version).
    *
@@ -1978,7 +1978,7 @@ g_application_get_version (GApplication *application)
 }
 
 /**
- * g_application_set_version
+ * g_application_set_version:
  * @application: a #GApplication
  * @version: the version of @application
  *
@@ -2093,7 +2093,7 @@ g_application_get_resource_base_path (GApplication *application)
  *
  * As an example, if the application has an ID of "org.example.app" then
  * the default resource base path will be "/org/example/app".  If this
- * is a #GtkApplication (and you have not manually changed the path)
+ * is a [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) (and you have not manually changed the path)
  * then Gtk will then search for the menus of the application at
  * "/org/example/app/gtk/menus.ui".
  *
@@ -2109,7 +2109,7 @@ g_application_get_resource_base_path (GApplication *application)
  * a sub-class of #GApplication you should either set the
  * #GApplication:resource-base-path property at construction time, or call
  * this function during the instance initialization. Alternatively, you
- * can call this function in the #GApplicationClass.startup virtual function,
+ * can call this function in the [vfunc@Application.startup] virtual function,
  * before chaining up to the parent implementation.
  *
  * Since: 2.42
@@ -2478,7 +2478,7 @@ g_application_activate (GApplication *application)
 /**
  * g_application_open:
  * @application: a #GApplication
- * @files: (array length=n_files): an array of #GFiles to open
+ * @files: (array length=n_files): an array of #GFile instances to open
  * @n_files: the length of the @files array
  * @hint: a hint (or ""), but never %NULL
  *
@@ -2548,7 +2548,7 @@ g_application_open (GApplication  *application,
  * can add commandline flags to the list of recognised options by way of
  * g_application_add_main_option_entries().  After this, the
  * #GApplication::handle-local-options signal is emitted, from which the
- * application can inspect the values of its #GOptionEntrys.
+ * application can inspect the values of its #GOptionEntry instances.
  *
  * #GApplication::handle-local-options is a good place to handle options
  * such as `--version`, where an immediate reply from the local process is
