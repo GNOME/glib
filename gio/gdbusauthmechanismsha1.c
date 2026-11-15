@@ -34,6 +34,7 @@
 #endif
 #ifdef G_OS_WIN32
 #include <io.h>
+#include <shlobj.h>
 #include "gwin32sid.h"
 #include "gwin32security.h"
 #endif
@@ -295,6 +296,50 @@ keyring_read_file (const gchar  *path,
   return g_file_get_contents (path, contents, NULL, error);
 }
 
+/* The directory of the keyring: $G_DBUS_COOKIE_SHA1_KEYRING_DIR, or else
+ * .dbus-keyrings in the home directory.
+ */
+static gchar *
+get_keyring_dir (GError **error)
+{
+  const gchar *e = g_getenv ("G_DBUS_COOKIE_SHA1_KEYRING_DIR");
+
+  if (e != NULL && e[0] != '\0')
+    return g_strdup (e);
+
+#ifdef G_OS_WIN32
+  {
+    /* The profile folder, and not g_get_home_dir(): that prefers $HOME, which
+     * other environments (MSYS2 for one) set to something else, and then the
+     * server and the client would look for the keyring in different places.
+     * libdbus uses the profile folder too.  There is no fallback.
+     * See https://gitlab.gnome.org/GNOME/glib/-/issues/3944 */
+    wchar_t *wprofile = NULL;
+    gchar *profile = NULL;
+    gchar *path;
+
+    if (SUCCEEDED (SHGetKnownFolderPath (&FOLDERID_Profile, 0, NULL, &wprofile)))
+      profile = g_utf16_to_utf8 ((const gunichar2 *) wprofile, -1, NULL, NULL, NULL);
+    CoTaskMemFree (wprofile);
+
+    if (profile == NULL)
+      {
+        g_set_error_literal (error,
+                             G_IO_ERROR,
+                             G_IO_ERROR_FAILED,
+                             _("Error accessing D-Bus keyring: cannot find the profile folder of the user"));
+        return NULL;
+      }
+
+    path = g_build_filename (profile, ".dbus-keyrings", NULL);
+    g_free (profile);
+    return path;
+  }
+#else
+  return g_build_filename (g_get_home_dir (), ".dbus-keyrings", NULL);
+#endif
+}
+
 /* ensure keyring dir exists and permissions are correct
  *
  * On Windows the DACLs are checked as the specification says
@@ -306,7 +351,6 @@ static gchar *
 ensure_keyring_directory (GError **error)
 {
   gchar *path;
-  const gchar *e;
 #ifdef G_OS_UNIX
   struct stat statbuf;
 #endif
@@ -331,17 +375,9 @@ ensure_keyring_directory (GError **error)
       return NULL;
     }
 
-  e = g_getenv ("G_DBUS_COOKIE_SHA1_KEYRING_DIR");
-  if (e != NULL)
-    {
-      path = g_strdup (e);
-    }
-  else
-    {
-      path = g_build_filename (g_get_home_dir (),
-                               ".dbus-keyrings",
-                               NULL);
-    }
+  path = get_keyring_dir (error);
+  if (path == NULL)
+    return NULL;
 
 #ifdef G_OS_UNIX
   if (stat (path, &statbuf) != 0)
