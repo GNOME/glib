@@ -374,7 +374,7 @@ if host_system == 'windows'
     )]
   endif
 
-  glib_sources += files('gwin32.c', 'gspawn-win32.c', 'giowin32.c')
+  glib_sources += files('gwin32.c', 'gwin32locale.c', 'gspawn-win32.c', 'giowin32.c')
   platform_deps = [winsock2, cc.find_library('winmm')]
   if cc.get_id() == 'msvc' or cc.get_id() == 'clang-cl'
     glib_sources += files('dirent/wdirent.c')
