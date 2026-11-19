@@ -126,8 +126,8 @@ test_to_posix (void)
   g_free (null_posix);
 }
 
-/* The way g_win32_getlocale() has always converted the thread locale,
- * without the environment variables, for comparison. */
+/* The way g_win32_getlocale() converted the locale of a thread, before it
+ * followed the C runtime, for comparison. */
 static char *
 reference_getlocale (LCID lcid)
 {
@@ -567,9 +567,95 @@ test_user_default_name (void)
   wchar_t name[LOCALE_NAME_MAX_LENGTH];
   wchar_t expected[LOCALE_NAME_MAX_LENGTH];
 
-  g_assert_true (g_win32_locale_user_default_name (name));
+  g_assert_true (g_win32_locale_get_user_default_locale_name (name));
   g_assert_cmpint (GetUserDefaultLocaleName (expected, G_N_ELEMENTS (expected)), >, 1);
   g_assert_cmpint (wcscmp (name, expected), ==, 0);
+}
+
+/* ---- g_win32_getlocale ------------------------------------------------- */
+
+static void
+test_getlocale (void)
+{
+  char *old_lc_all = g_strdup (g_getenv ("LC_ALL"));
+  char *old_lc_messages = g_strdup (g_getenv ("LC_MESSAGES"));
+  char *old_lang = g_strdup (g_getenv ("LANG"));
+  char *old_ctype = g_strdup (setlocale (LC_CTYPE, NULL));
+  wchar_t user[LOCALE_NAME_MAX_LENGTH];
+  char *locale, *expected;
+
+  g_unsetenv ("LC_ALL");
+  g_unsetenv ("LC_MESSAGES");
+  g_unsetenv ("LANG");
+
+  /* No locale chosen: the user's regional settings */
+  setlocale (LC_CTYPE, "C");
+  g_assert_true (g_win32_locale_get_user_default_locale_name (user));
+  expected = g_win32_locale_name_to_posix (user);
+  locale = g_win32_getlocale ();
+  g_assert_cmpstr (locale, ==, expected);
+  g_free (locale);
+  g_free (expected);
+
+  /* LC_ALL=C is a choice, an empty LC_ALL is none */
+  g_setenv ("LC_ALL", "C", TRUE);
+  locale = g_win32_getlocale ();
+  g_assert_cmpstr (locale, ==, "C");
+  g_free (locale);
+
+  g_setenv ("LC_ALL", "", TRUE);
+  expected = g_win32_locale_name_to_posix (user);
+  locale = g_win32_getlocale ();
+  g_assert_cmpstr (locale, ==, expected);
+  g_free (locale);
+  g_free (expected);
+  g_unsetenv ("LC_ALL");
+
+  /* The locale of the C runtime */
+  if (setlocale (LC_CTYPE, "de-DE") != NULL || setlocale (LC_CTYPE, "de_DE") != NULL)
+    {
+      locale = g_win32_getlocale ();
+      g_assert_cmpstr (locale, ==, "de_DE");
+      g_free (locale);
+    }
+  else
+    g_test_message ("cannot test setlocale() with de-DE");
+
+  /* The environment wins, in this order */
+  g_setenv ("LANG", "xx_LANG", TRUE);
+  locale = g_win32_getlocale ();
+  g_assert_cmpstr (locale, ==, "xx_LANG");
+  g_free (locale);
+
+  g_setenv ("LC_MESSAGES", "xx_MESSAGES", TRUE);
+  locale = g_win32_getlocale ();
+  g_assert_cmpstr (locale, ==, "xx_MESSAGES");
+  g_free (locale);
+
+  g_setenv ("LC_ALL", "xx_ALL", TRUE);
+  locale = g_win32_getlocale ();
+  g_assert_cmpstr (locale, ==, "xx_ALL");
+  g_free (locale);
+
+  setlocale (LC_CTYPE, old_ctype != NULL ? old_ctype : "C");
+  g_free (old_ctype);
+
+  if (old_lc_all != NULL)
+    g_setenv ("LC_ALL", old_lc_all, TRUE);
+  else
+    g_unsetenv ("LC_ALL");
+  if (old_lc_messages != NULL)
+    g_setenv ("LC_MESSAGES", old_lc_messages, TRUE);
+  else
+    g_unsetenv ("LC_MESSAGES");
+  if (old_lang != NULL)
+    g_setenv ("LANG", old_lang, TRUE);
+  else
+    g_unsetenv ("LANG");
+
+  g_free (old_lc_all);
+  g_free (old_lc_messages);
+  g_free (old_lang);
 }
 
 int
@@ -578,13 +664,14 @@ main (int   argc,
 {
   g_test_init (&argc, &argv, NULL);
 
-  g_test_add_func ("/win32-locale/to-posix", test_to_posix);
-  g_test_add_func ("/win32-locale/to-posix/compat", test_to_posix_compat);
+  g_test_add_func ("/win32-locale/crt-time-name", test_crt_time_name);
   g_test_add_func ("/win32-locale/from-crt/exact", test_from_crt_exact);
   g_test_add_func ("/win32-locale/from-crt/language-only", test_from_crt_language_only);
-  g_test_add_func ("/win32-locale/from-crt/not-a-locale", test_from_crt_not_a_locale);
   g_test_add_func ("/win32-locale/from-crt/many-names", test_from_crt_many_names);
-  g_test_add_func ("/win32-locale/crt-time-name", test_crt_time_name);
+  g_test_add_func ("/win32-locale/from-crt/not-a-locale", test_from_crt_not_a_locale);
+  g_test_add_func ("/win32-locale/getlocale", test_getlocale);
+  g_test_add_func ("/win32-locale/to-posix", test_to_posix);
+  g_test_add_func ("/win32-locale/to-posix/compat", test_to_posix_compat);
   g_test_add_func ("/win32-locale/user-default-name", test_user_default_name);
 
   return g_test_run ();

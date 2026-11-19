@@ -43,7 +43,7 @@ bool g_win32_locale_name_from_crt (const char *crt_name,
 bool g_win32_locale_crt_name (int     category,
                               wchar_t out[LOCALE_NAME_MAX_LENGTH]);
 
-bool g_win32_locale_user_default_name (wchar_t out[LOCALE_NAME_MAX_LENGTH]);
+bool g_win32_locale_get_user_default_locale_name (wchar_t out[LOCALE_NAME_MAX_LENGTH]);
 
 #endif /* _WIN32 */
 

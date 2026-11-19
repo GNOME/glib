@@ -919,10 +919,11 @@ test_mkdir_with_parents_permission (void)
 static void
 test_format_size_for_display (void)
 {
-#ifdef G_OS_WIN32
-  SetThreadLocale (MAKELCID (MAKELANGID (LANG_ENGLISH, SUBLANG_ENGLISH_US), SORT_DEFAULT));
-#endif
-  /* nobody called setlocale(), so we should get "C" behaviour... */
+  char *old_lc_all = g_strdup (g_getenv ("LC_ALL"));
+
+  /* nobody called setlocale(), so we should get "C" behaviour... but on
+   * Windows the user's regional settings are used then, so say it. */
+  g_setenv ("LC_ALL", "C", TRUE);
   check_string (g_format_size_for_display (0), "0 bytes");
   check_string (g_format_size_for_display (1), "1 byte");
   check_string (g_format_size_for_display (2), "2 bytes");
@@ -1012,6 +1013,12 @@ test_format_size_for_display (void)
   check_string (g_format_size_full (238472938, G_FORMAT_SIZE_BITS | G_FORMAT_SIZE_IEC_UNITS | G_FORMAT_SIZE_LONG_FORMAT), "227.4\302\240Mibit (238472938 bits)");
   check_string (g_format_size_full (238472938, G_FORMAT_SIZE_BITS | G_FORMAT_SIZE_IEC_UNITS | G_FORMAT_SIZE_ONLY_VALUE), "227.4");
   check_string (g_format_size_full (238472938, G_FORMAT_SIZE_BITS | G_FORMAT_SIZE_IEC_UNITS | G_FORMAT_SIZE_ONLY_UNIT), "Mibit");
+
+  if (old_lc_all != NULL)
+    g_setenv ("LC_ALL", old_lc_all, TRUE);
+  else
+    g_unsetenv ("LC_ALL");
+  g_free (old_lc_all);
 }
 
 static void
