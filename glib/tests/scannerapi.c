@@ -380,5 +380,5 @@ main (int   argc,
   g_test_add_func ("/scanner/input-text/frees-values", test_scanner_input_text_frees_values);
   g_test_add_func ("/scanner/input-file/frees-values", test_scanner_input_file_frees_values);
 
-  return g_test_run();
+  return g_test_run ();
 }
