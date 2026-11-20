@@ -290,7 +290,7 @@
 
 struct _GMatchInfo
 {
-  gint ref_count;               /* the ref count (atomic) */
+  gatomicrefcount ref_count;    /* the ref count */
   GRegex *regex;                /* the regex */
   uint32_t match_opts;          /* pcre match options used at match time on the regex */
   gint matches;                 /* number of matching sub patterns, guaranteed to be <= (n_subpatterns + 1) if doing a single match (rather than matching all) */
@@ -882,7 +882,7 @@ match_info_new (const GRegex     *regex,
   GMatchInfo *match_info;
 
   match_info = g_new0 (GMatchInfo, 1);
-  match_info->ref_count = 1;
+  g_atomic_ref_count_init (&match_info->ref_count);
   match_info->regex = g_regex_ref ((GRegex *)regex);
   match_info->string = string;
   match_info->string_len = string_len;
@@ -1088,7 +1088,7 @@ GMatchInfo       *
 g_match_info_ref (GMatchInfo *match_info)
 {
   g_return_val_if_fail (match_info != NULL, NULL);
-  g_atomic_int_inc (&match_info->ref_count);
+  g_atomic_ref_count_inc (&match_info->ref_count);
   return match_info;
 }
 
@@ -1104,7 +1104,7 @@ g_match_info_ref (GMatchInfo *match_info)
 void
 g_match_info_unref (GMatchInfo *match_info)
 {
-  if (g_atomic_int_dec_and_test (&match_info->ref_count))
+  if (g_atomic_ref_count_dec (&match_info->ref_count))
     {
       g_regex_unref (match_info->regex);
       if (match_info->match_context)
