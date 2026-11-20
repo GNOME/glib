@@ -36,9 +36,7 @@
 
 G_BEGIN_DECLS
 
-typedef struct _GScanner        GScanner;
-typedef struct _GScannerConfig  GScannerConfig;
-typedef union  _GTokenValue     GTokenValue;
+typedef struct _GScanner GScanner;
 
 typedef void            (*GScannerMsgFunc)      (GScanner      *scanner,
                                                  gchar         *message,
@@ -110,7 +108,7 @@ typedef enum
   G_TOKEN_LAST
 } GTokenType;
 
-union   _GTokenValue
+typedef union
 {
   gpointer      v_symbol;
   gchar         *v_identifier;
@@ -124,9 +122,9 @@ union   _GTokenValue
   gchar         *v_comment;
   guchar        v_char;
   guint         v_error;
-};
+} GTokenValue;
 
-struct  _GScannerConfig
+typedef struct
 {
   /* Character sets
    */
@@ -166,9 +164,9 @@ struct  _GScannerConfig
 
   /*< private >*/
   guint         padding_dummy;
-};
+} GScannerConfig;
 
-struct  _GScanner
+struct _GScanner
 {
   /* unused fields */
   gpointer              user_data;
