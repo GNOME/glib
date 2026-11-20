@@ -183,7 +183,7 @@ g_scanner_char_2_num (guchar    c,
  * @config field. If you pass %NULL then the default settings
  * are used.
  *
- * Returns: the new #GScanner
+ * Returns: (transfer full): the new #GScanner
  */
 GScanner *
 g_scanner_new (const GScannerConfig *config_templ)
@@ -524,7 +524,7 @@ g_scanner_scope_remove_symbol (GScanner    *scanner,
  * If the symbol is not bound in the current scope, %NULL is
  * returned.
  *
- * Returns: the value of @symbol in the current scope, or %NULL
+ * Returns: (nullable): the value of @symbol in the current scope, or %NULL
  *     if @symbol is not bound in the current scope
  */
 gpointer
@@ -559,7 +559,7 @@ g_scanner_lookup_symbol (GScanner       *scanner,
  * Looks up a symbol in a scope and return its value. If the
  * symbol is not bound in the scope, %NULL is returned.
  *
- * Returns: the value of @symbol in the given scope, or %NULL
+ * Returns: (nullable): the value of @symbol in the given scope, or %NULL
  *     if @symbol is not bound in the given scope.
  *
  */
@@ -1027,17 +1027,17 @@ g_scanner_get_char (GScanner    *scanner,
  * g_scanner_unexp_token:
  * @scanner: a #GScanner
  * @expected_token: the expected token
- * @identifier_spec: a string describing how the scanner's user
+ * @identifier_spec: (nullable): a string describing how the scanner's user
  *     refers to identifiers (%NULL defaults to "identifier").
  *     This is used if @expected_token is %G_TOKEN_IDENTIFIER or
  *     %G_TOKEN_IDENTIFIER_NULL.
- * @symbol_spec: a string describing how the scanner's user refers
+ * @symbol_spec: (nullable): a string describing how the scanner's user refers
  *     to symbols (%NULL defaults to "symbol"). This is used if
  *     @expected_token is %G_TOKEN_SYMBOL or any token value greater
  *     than %G_TOKEN_LAST.
- * @symbol_name: the name of the symbol, if the scanner's current
+ * @symbol_name: (nullable): the name of the symbol, if the scanner's current
  *     token is a symbol.
- * @message: a message string to output at the end of the
+ * @message: (nullable): a message string to output at the end of the
  *     warning/error, or %NULL.
  * @is_error: if %TRUE it is output as an error. If %FALSE it is
  *     output as a warning.
