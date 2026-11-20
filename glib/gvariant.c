@@ -3952,7 +3952,7 @@ G_STATIC_ASSERT (sizeof (struct stack_dict) <= sizeof (GVariantDict));
 struct heap_dict
 {
   struct stack_dict dict;
-  gint ref_count;
+  grefcount ref_count;
   gsize magic;
 };
 
@@ -4040,7 +4040,7 @@ g_variant_dict_new (GVariant *from_asv)
   dict = g_malloc (sizeof (GVariantDict));
   g_variant_dict_init (dict, from_asv);
   GVHD(dict)->magic = GVHD_MAGIC;
-  GVHD(dict)->ref_count = 1;
+  g_ref_count_init (&GVHD(dict)->ref_count);
 
   return dict;
 }
@@ -4363,7 +4363,7 @@ g_variant_dict_ref (GVariantDict *dict)
 {
   g_return_val_if_fail (is_valid_heap_dict (dict), NULL);
 
-  GVHD(dict)->ref_count++;
+  g_ref_count_inc (&GVHD(dict)->ref_count);
 
   return dict;
 }
@@ -4387,7 +4387,7 @@ g_variant_dict_unref (GVariantDict *dict)
 {
   g_return_if_fail (is_valid_heap_dict (dict));
 
-  if (--GVHD(dict)->ref_count == 0)
+  if (g_ref_count_dec (&GVHD(dict)->ref_count))
     {
       g_variant_dict_clear (dict);
       g_free_sized (dict, sizeof (GVariantDict));
