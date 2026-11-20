@@ -176,14 +176,13 @@ g_scanner_char_2_num (guchar    c,
  * g_scanner_new:
  * @config_templ: the initial scanner settings
  *
- * Creates a new #GScanner.
+ * Creates a new lexical scanner.
  *
  * The @config_templ structure specifies the initial settings
- * of the scanner, which are copied into the #GScanner
- * @config field. If you pass %NULL then the default settings
- * are used.
+ * of the scanner, which are copied into the scanner’s @config field. If you
+ * pass `NULL` then the default settings are used.
  *
- * Returns: (transfer full): the new #GScanner
+ * Returns: (transfer full): the new scanner
  */
 GScanner *
 g_scanner_new (const GScannerConfig *config_templ)
@@ -288,9 +287,9 @@ g_scanner_destroy_symbol_table_entry (gpointer _key,
 
 /**
  * g_scanner_destroy:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Frees all memory used by the #GScanner.
+ * Frees all memory used by the @scanner.
  */
 void
 g_scanner_destroy (GScanner *scanner)
@@ -325,11 +324,11 @@ g_scanner_msg_handler (GScanner         *scanner,
 
 /**
  * g_scanner_error:
- * @scanner: a #GScanner
- * @format: the message format. See the printf() documentation
+ * @scanner: a scanner
+ * @format: the message format (as with [`printf()`](man:printf(3)))
  * @...: the parameters to insert into the format string
  *
- * Outputs an error message, via the #GScanner message handler.
+ * Outputs an error message, via the scanner’s message handler.
  */
 void
 g_scanner_error (GScanner       *scanner,
@@ -358,11 +357,11 @@ g_scanner_error (GScanner       *scanner,
 
 /**
  * g_scanner_warn:
- * @scanner: a #GScanner
- * @format: the message format. See the printf() documentation
+ * @scanner: a scanner
+ * @format: the message format (as with [`printf()`](man:printf(3)))
  * @...: the parameters to insert into the format string
  *
- * Outputs a warning message, via the #GScanner message handler.
+ * Outputs a warning message, via the scanner’s message handler.
  */
 void
 g_scanner_warn (GScanner       *scanner,
@@ -444,8 +443,8 @@ g_scanner_lookup_internal (GScanner     *scanner,
 
 /**
  * g_scanner_scope_add_symbol:
- * @scanner: a #GScanner
- * @scope_id: the scope id
+ * @scanner: a scanner
+ * @scope_id: the scope ID
  * @symbol: the symbol to add
  * @value: the value of the symbol
  *
@@ -489,8 +488,8 @@ g_scanner_scope_add_symbol (GScanner    *scanner,
 
 /**
  * g_scanner_scope_remove_symbol:
- * @scanner: a #GScanner
- * @scope_id: the scope id
+ * @scanner: a scanner
+ * @scope_id: the scope ID
  * @symbol: the symbol to remove
  *
  * Removes a symbol from a scope.
@@ -517,15 +516,15 @@ g_scanner_scope_remove_symbol (GScanner    *scanner,
 
 /**
  * g_scanner_lookup_symbol:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @symbol: the symbol to look up
  *
- * Looks up a symbol in the current scope and return its value.
- * If the symbol is not bound in the current scope, %NULL is
- * returned.
+ * Looks up a symbol in the current scope and returns its value.
  *
- * Returns: (nullable): the value of @symbol in the current scope, or %NULL
- *     if @symbol is not bound in the current scope
+ * If the symbol is not bound in the current scope, `NULL` is returned.
+ *
+ * Returns: (nullable): the value of @symbol in the current scope, or `NULL`
+ *   if @symbol is not bound in the current scope
  */
 gpointer
 g_scanner_lookup_symbol (GScanner       *scanner,
@@ -552,16 +551,16 @@ g_scanner_lookup_symbol (GScanner       *scanner,
 
 /**
  * g_scanner_scope_lookup_symbol:
- * @scanner: a #GScanner
- * @scope_id: the scope id
+ * @scanner: a scanner
+ * @scope_id: the scope ID
  * @symbol: the symbol to look up
  *
- * Looks up a symbol in a scope and return its value. If the
- * symbol is not bound in the scope, %NULL is returned.
+ * Looks up a symbol in a scope and returns its value.
  *
- * Returns: (nullable): the value of @symbol in the given scope, or %NULL
- *     if @symbol is not bound in the given scope.
+ * If the symbol is not bound in the scope, `NULL` is returned.
  *
+ * Returns: (nullable): the value of @symbol in the given scope, or `NULL`
+ *   if @symbol is not bound in the given scope
  */
 gpointer
 g_scanner_scope_lookup_symbol (GScanner       *scanner,
@@ -585,12 +584,12 @@ g_scanner_scope_lookup_symbol (GScanner       *scanner,
 
 /**
  * g_scanner_set_scope:
- * @scanner: a #GScanner
- * @scope_id: the new scope id
+ * @scanner: a scanner
+ * @scope_id: the new scope ID
  *
  * Sets the current scope.
  *
- * Returns: the old scope id
+ * Returns: the old scope ID
  */
 guint
 g_scanner_set_scope (GScanner       *scanner,
@@ -629,15 +628,16 @@ g_scanner_foreach_internal (gpointer  _key,
 
 /**
  * g_scanner_scope_foreach_symbol:
- * @scanner: a #GScanner
- * @scope_id: the scope id
+ * @scanner: a scanner
+ * @scope_id: the scope ID
  * @func: (scope call): the function to call for each symbol/value pair
  * @user_data: user data to pass to the function
  *
  * Calls the given function for each of the symbol/value pairs
- * in the given scope of the #GScanner. The function is passed
- * the symbol and value of each pair, and the given @user_data
- * parameter.
+ * in the given scope of the @scanner.
+ *
+ * The function is passed the symbol and value of each pair, and the given
+ * @user_data parameter.
  */
 void
 g_scanner_scope_foreach_symbol (GScanner       *scanner,
@@ -658,14 +658,15 @@ g_scanner_scope_foreach_symbol (GScanner       *scanner,
 
 /**
  * g_scanner_peek_next_token:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
  * Parses the next token, without removing it from the input stream.
+ *
  * The token data is placed in the @next_token, @next_value, @next_line,
- * and @next_position fields of the #GScanner structure.
+ * and @next_position fields of the @scanner.
  *
  * Note that, while the token is not removed from the input stream
- * (i.e. the next call to g_scanner_get_next_token() will return the
+ * (i.e. the next call to [method@GLib.Scanner.get_next_token] will return the
  * same token), it will not be reevaluated. This can lead to surprising
  * results when changing scope or the scanner configuration after peeking
  * the next token. Getting the next token after switching the scope or
@@ -695,12 +696,13 @@ g_scanner_peek_next_token (GScanner     *scanner)
 
 /**
  * g_scanner_get_next_token:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Parses the next token just like g_scanner_peek_next_token()
- * and also removes it from the input stream. The token data is
- * placed in the @token, @value, @line, and @position fields of
- * the #GScanner structure.
+ * Parses the next token (just like [method@GLib.Scanner.peek_next_token])
+ * and also removes it from the input stream.
+ *
+ * The token data is placed in the @token, @value, @line, and @position fields
+ * of the @scanner.
  *
  * Returns: the type of the token
  */
@@ -731,10 +733,11 @@ g_scanner_get_next_token (GScanner      *scanner)
 
 /**
  * g_scanner_cur_token:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Gets the current token type. This is simply the @token
- * field in the #GScanner structure.
+ * Gets the current token type.
+ *
+ * This is simply the @token field in the @scanner.
  *
  * Returns: the current token type
  */
@@ -748,10 +751,11 @@ g_scanner_cur_token (GScanner *scanner)
 
 /**
  * g_scanner_cur_value:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Gets the current token value. This is simply the @value
- * field in the #GScanner structure.
+ * Gets the current token value.
+ *
+ * This is simply the @value field in the @scanner structure.
  *
  * Returns: the current token value
  */
@@ -773,13 +777,14 @@ g_scanner_cur_value (GScanner *scanner)
 
 /**
  * g_scanner_cur_line:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Returns the current line in the input stream (counting
- * from 1). This is the line of the last token parsed via
- * g_scanner_get_next_token().
+ * Returns the current line in the input stream.
  *
- * Returns: the current line
+ * This is the line of the last token parsed via
+ * [method@GLib.Scanner.get_next_token].
+ *
+ * Returns: the current line (1-based)
  */
 guint
 g_scanner_cur_line (GScanner *scanner)
@@ -791,13 +796,14 @@ g_scanner_cur_line (GScanner *scanner)
 
 /**
  * g_scanner_cur_position:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Returns the current position in the current line (counting
- * from 0). This is the position of the last token parsed via
- * g_scanner_get_next_token().
+ * Returns the current position in the current line.
  *
- * Returns: the current position on the line
+ * This is the position of the last token parsed via
+ * [method@GLib.Scanner.get_next_token].
+ *
+ * Returns: the current position on the line (0-based)
  */
 guint
 g_scanner_cur_position (GScanner *scanner)
@@ -809,13 +815,12 @@ g_scanner_cur_position (GScanner *scanner)
 
 /**
  * g_scanner_eof:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Returns %TRUE if the scanner has reached the end of
- * the file or text buffer.
+ * Gets whether the scanner has reached the end of the file or text buffer.
  *
- * Returns: %TRUE if the scanner has reached the end of
- *     the file or text buffer
+ * Returns: true if the scanner has reached the end of the file or text buffer;
+ *   false otherwise
  */
 gboolean
 g_scanner_eof (GScanner *scanner)
@@ -827,7 +832,7 @@ g_scanner_eof (GScanner *scanner)
 
 /**
  * g_scanner_input_file:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @input_fd: a file descriptor
  *
  * Prepares to scan a file.
@@ -858,9 +863,9 @@ g_scanner_input_file (GScanner *scanner,
 
 /**
  * g_scanner_input_text:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @text: the text buffer to scan
- * @text_len: the length of the text buffer
+ * @text_len: the length of the text buffer, in bytes
  *
  * Prepares to scan a text buffer.
  */
@@ -934,12 +939,13 @@ g_scanner_peek_next_char (GScanner *scanner)
 
 /**
  * g_scanner_sync_file_offset:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
- * Rewinds the filedescriptor to the current buffer position
- * and blows the file read ahead buffer. This is useful for
- * third party uses of the scanners filedescriptor, which hooks
- * onto the current scanning position.
+ * Rewinds the file descriptor to the current buffer position
+ * and clears the file read ahead buffer.
+ *
+ * This is useful for third party uses of the scanner’s file descriptor, which
+ * hooks onto the current scanning position.
  */
 void
 g_scanner_sync_file_offset (GScanner *scanner)
@@ -1025,30 +1031,30 @@ g_scanner_get_char (GScanner    *scanner,
 
 /**
  * g_scanner_unexp_token:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @expected_token: the expected token
- * @identifier_spec: (nullable): a string describing how the scanner's user
- *     refers to identifiers (%NULL defaults to "identifier").
- *     This is used if @expected_token is %G_TOKEN_IDENTIFIER or
- *     %G_TOKEN_IDENTIFIER_NULL.
- * @symbol_spec: (nullable): a string describing how the scanner's user refers
- *     to symbols (%NULL defaults to "symbol"). This is used if
- *     @expected_token is %G_TOKEN_SYMBOL or any token value greater
- *     than %G_TOKEN_LAST.
- * @symbol_name: (nullable): the name of the symbol, if the scanner's current
- *     token is a symbol.
+ * @identifier_spec: (nullable): a string describing how the scanner’s user
+ *   refers to identifiers (`NULL` defaults to `identifier`); this is used if
+ *   @expected_token is [enum@GLib.TokenType.IDENTIFIER] or
+ *   [enum@GLib.TokenType.IDENTIFIER_NULL]
+ * @symbol_spec: (nullable): a string describing how the scanner’s user refers
+ *   to symbols (`NULL` defaults to `symbol`); this is used if @expected_token
+ *   is [enum@GLib.TokenType.SYMBOL] or any token value greater than those
+ *   defined in [enum@GLib.TokenType]
+ * @symbol_name: (nullable): the name of the symbol, if the scanner’s current
+ *   token is a symbol, or `NULL` to ignore
  * @message: (nullable): a message string to output at the end of the
- *     warning/error, or %NULL.
- * @is_error: if %TRUE it is output as an error. If %FALSE it is
- *     output as a warning.
+ *   warning/error, or `NULL` for none
+ * @is_error: true to output as an error; false to output as a warning
  *
- * Outputs a message through the scanner's msg_handler,
+ * Outputs a message through the scanner’s @msg_handler,
  * resulting from an unexpected token in the input stream.
- * Note that you should not call g_scanner_peek_next_token()
- * followed by g_scanner_unexp_token() without an intermediate
- * call to g_scanner_get_next_token(), as g_scanner_unexp_token()
- * evaluates the scanner's current token (not the peeked token)
- * to construct part of the message.
+ *
+ * Note that you should not call [method@GLib.Scanner.peek_next_token]
+ * followed by [method@GLib.Scanner.unexp_token] without an intermediate
+ * call to [method@GLib.Scanner.get_next_token], as
+ * [method@GLib.Scanner.unexp_token] evaluates the scanner’s current token (not
+ * the peeked token) to construct part of the message.
  */
 void
 g_scanner_unexp_token (GScanner         *scanner,

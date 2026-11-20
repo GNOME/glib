@@ -40,10 +40,9 @@ typedef struct _GScanner GScanner;
 
 /**
  * GScannerMsgFunc:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @message: the message
- * @error: %TRUE if the message signals an error,
- *     %FALSE if it signals a warning.
+ * @error: true if the message signals an error; false if it signals a warning
  *
  * Specifies the type of the message handler function.
  */
@@ -60,8 +59,9 @@ typedef void            (*GScannerMsgFunc)      (GScanner      *scanner,
  * G_CSET_A_2_Z:
  *
  * The set of uppercase ASCII alphabet characters.
+ *
  * Used for specifying valid identifier characters
- * in #GScannerConfig.
+ * in [type@GLib.ScannerConfig].
  */
 #define G_CSET_A_2_Z    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -69,8 +69,9 @@ typedef void            (*GScannerMsgFunc)      (GScanner      *scanner,
  * G_CSET_a_2_z:
  *
  * The set of lowercase ASCII alphabet characters.
+ *
  * Used for specifying valid identifier characters
- * in #GScannerConfig.
+ * in [type@GLib.ScannerConfig].
  */
 #define G_CSET_a_2_z    "abcdefghijklmnopqrstuvwxyz"
 
@@ -78,8 +79,9 @@ typedef void            (*GScannerMsgFunc)      (GScanner      *scanner,
  * G_CSET_DIGITS:
  *
  * The set of ASCII digits.
+ *
  * Used for specifying valid identifier characters
- * in #GScannerConfig.
+ * in [type@GLib.ScannerConfig].
  */
 #define G_CSET_DIGITS   "0123456789"
 
@@ -88,8 +90,9 @@ typedef void            (*GScannerMsgFunc)      (GScanner      *scanner,
  *
  * The set of uppercase ISO 8859-1 alphabet characters
  * which are not ASCII characters.
+ *
  * Used for specifying valid identifier characters
- * in #GScannerConfig.
+ * in [type@GLib.ScannerConfig].
  */
 #define G_CSET_LATINC   "\300\301\302\303\304\305\306"\
                         "\307\310\311\312\313\314\315\316\317\320"\
@@ -101,8 +104,9 @@ typedef void            (*GScannerMsgFunc)      (GScanner      *scanner,
  *
  * The set of lowercase ISO 8859-1 alphabet characters
  * which are not ASCII characters.
+ *
  * Used for specifying valid identifier characters
- * in #GScannerConfig.
+ * in [type@GLib.ScannerConfig].
  */
 #define G_CSET_LATINS   "\337\340\341\342\343\344\345\346"\
                         "\347\350\351\352\353\354\355\356\357\360"\
@@ -121,7 +125,7 @@ typedef void            (*GScannerMsgFunc)      (GScanner      *scanner,
  * @G_ERR_FLOAT_MALFORMED: malformed floating point number
  *
  * The possible errors, used in the @v_error field
- * of #GTokenValue, when the token is a %G_TOKEN_ERROR.
+ * of [type@GLib.TokenValue], when the token is a [enum@GLib.TokenType.ERROR].
  */
 typedef enum
 {
@@ -138,14 +142,14 @@ typedef enum
 /**
  * GTokenType:
  * @G_TOKEN_EOF: the end of the file
- * @G_TOKEN_LEFT_PAREN: a '(' character
- * @G_TOKEN_LEFT_CURLY: a '{' character
- * @G_TOKEN_LEFT_BRACE: a '[' character
- * @G_TOKEN_RIGHT_CURLY: a '}' character
- * @G_TOKEN_RIGHT_PAREN: a ')' character
- * @G_TOKEN_RIGHT_BRACE: a ']' character
- * @G_TOKEN_EQUAL_SIGN: a '=' character
- * @G_TOKEN_COMMA: a ',' character
+ * @G_TOKEN_LEFT_PAREN: a `(` character
+ * @G_TOKEN_LEFT_CURLY: a `{` character
+ * @G_TOKEN_LEFT_BRACE: a `[` character
+ * @G_TOKEN_RIGHT_CURLY: a `}` character
+ * @G_TOKEN_RIGHT_PAREN: a `)` character
+ * @G_TOKEN_RIGHT_BRACE: a `]` character
+ * @G_TOKEN_EQUAL_SIGN: a `=` character
+ * @G_TOKEN_COMMA: a `,` character
  * @G_TOKEN_NONE: not a token
  * @G_TOKEN_ERROR: an error occurred
  * @G_TOKEN_CHAR: a character
@@ -162,7 +166,7 @@ typedef enum
  * @G_TOKEN_COMMENT_MULTI: multi line comment
  *
  * The possible types of token returned from each
- * g_scanner_get_next_token() call.
+ * [method@GLib.Scanner.get_next_token] call.
  */
 typedef enum
 {
@@ -235,66 +239,65 @@ typedef union
 
 /**
  * GScannerConfig:
- * @cset_skip_characters: specifies which characters should be skipped
- *     by the scanner (the default is the whitespace characters: space,
- *     tab, carriage-return and line-feed).
- * @cset_identifier_first: specifies the characters which can start
- *     identifiers (the default is %G_CSET_a_2_z, "_", and %G_CSET_A_2_Z).
- * @cset_identifier_nth: specifies the characters which can be used
- *     in identifiers, after the first character (the default is
- *     %G_CSET_a_2_z, "_0123456789", %G_CSET_A_2_Z, %G_CSET_LATINS,
- *     %G_CSET_LATINC).
- * @cpair_comment_single: specifies the characters at the start and
- *     end of single-line comments. The default is "#\n" which means
- *     that single-line comments start with a '#' and continue until
- *     a '\n' (end of line).
- * @case_sensitive: specifies if symbols are case sensitive (the
- *     default is %FALSE).
- * @skip_comment_multi: specifies if multi-line comments are skipped
- *     and not returned as tokens (the default is %TRUE).
- * @skip_comment_single: specifies if single-line comments are skipped
- *     and not returned as tokens (the default is %TRUE).
- * @scan_comment_multi: specifies if multi-line comments are recognized
- *     (the default is %TRUE).
- * @scan_identifier: specifies if identifiers are recognized (the
- *     default is %TRUE).
- * @scan_identifier_1char: specifies if single-character
- *     identifiers are recognized (the default is %FALSE).
- * @scan_identifier_NULL: specifies if %NULL is reported as
- *     %G_TOKEN_IDENTIFIER_NULL (the default is %FALSE).
- * @scan_symbols: specifies if symbols are recognized (the default
- *     is %TRUE).
- * @scan_binary: specifies if binary numbers are recognized (the
- *     default is %FALSE).
- * @scan_octal: specifies if octal numbers are recognized (the
- *     default is %TRUE).
- * @scan_float: specifies if floating point numbers are recognized
- *     (the default is %TRUE).
- * @scan_hex: specifies if hexadecimal numbers are recognized (the
- *     default is %TRUE).
- * @scan_hex_dollar: specifies if '$' is recognized as a prefix for
- *     hexadecimal numbers (the default is %FALSE).
- * @scan_string_sq: specifies if strings can be enclosed in single
- *     quotes (the default is %TRUE).
- * @scan_string_dq: specifies if strings can be enclosed in double
- *     quotes (the default is %TRUE).
- * @numbers_2_int: specifies if binary, octal and hexadecimal numbers
- *     are reported as %G_TOKEN_INT (the default is %TRUE).
- * @int_2_float: specifies if all numbers are reported as %G_TOKEN_FLOAT
- *     (the default is %FALSE).
- * @identifier_2_string: specifies if identifiers are reported as strings
- *     (the default is %FALSE).
- * @char_2_token: specifies if characters are reported by setting
- *     `token = ch` or as %G_TOKEN_CHAR (the default is %TRUE).
+ * @cset_skip_characters: specifies which characters should be skipped by the
+ *   scanner (the default is the whitespace characters: space, tab,
+ *   carriage-return and line-feed)
+ * @cset_identifier_first: specifies the characters which can start identifiers
+ *   (the default is [const@GLib.CSET_a_2_z], `_`, and [const@GLib.CSET_A_2_Z])
+ * @cset_identifier_nth: specifies the characters which can be used in
+ *   identifiers, after the first character (the default is
+ *   [const@GLib.CSET_a_2_z], `_0123456789`, [const@GLib.CSET_A_2_Z],
+ *   `G_CSET_LATINS`, `G_CSET_LATINC`)
+ * @cpair_comment_single: specifies the characters at the start and end of
+ *   single-line comments. The default is `#\n` which means that single-line
+ *   comments start with a `#` and continue until a `\n` (end of line)
+ * @case_sensitive: specifies if symbols are case sensitive (the default is
+ *   false)
+ * @skip_comment_multi: specifies if multi-line comments are skipped and not
+ *   returned as tokens (the default is true)
+ * @skip_comment_single: specifies if single-line comments are skipped and not
+ *   returned as tokens (the default is true)
+ * @scan_comment_multi: specifies if multi-line comments are recognized (the
+ *   default is true)
+ * @scan_identifier: specifies if identifiers are recognized (the default is
+ *   true)
+ * @scan_identifier_1char: specifies if single-character identifiers are
+ *   recognized (the default is false)
+ * @scan_identifier_NULL: specifies if `NULL` is reported as
+ *   [enum@GLib.TokenType.IDENTIFIER_NULL] (the default is false)
+ * @scan_symbols: specifies if symbols are recognized (the default is true)
+ * @scan_binary: specifies if binary numbers are recognized (the default is
+ *   false)
+ * @scan_octal: specifies if octal numbers are recognized (the default is true)
+ * @scan_float: specifies if floating point numbers are recognized (the default
+ *   is true)
+ * @scan_hex: specifies if hexadecimal numbers are recognized (the default is
+ *   true)
+ * @scan_hex_dollar: specifies if `$` is recognized as a prefix for hexadecimal
+ *   numbers (the default is false)
+ * @scan_string_sq: specifies if strings can be enclosed in single quotes (the
+ *   default is true)
+ * @scan_string_dq: specifies if strings can be enclosed in double quotes (the
+ *   default is true)
+ * @numbers_2_int: specifies if binary, octal and hexadecimal numbers are
+ *   reported as [enum@GLib.TokenType.INT] (the default is true)
+ * @int_2_float: specifies if all numbers are reported as
+ *   [enum@GLib.TokenType.FLOAT] (the default is false)
+ * @identifier_2_string: specifies if identifiers are reported as strings (the
+ *   default is false)
+ * @char_2_token: specifies if characters are reported by setting `token = ch`
+ *   or as [enum@GLib.TokenType.CHAR] (the default is true)
  * @symbol_2_token: specifies if symbols are reported by setting
- *     `token = v_symbol` or as %G_TOKEN_SYMBOL (the default is %FALSE).
- * @scope_0_fallback: specifies if a symbol is searched for in the
- *     default scope in addition to the current scope (the default is %FALSE).
- * @store_int64: use value.v_int64 rather than v_int
+ *   `token = v_symbol` or as [enum@GLib.TokenType.SYMBOL] (the default is
+ *   false)
+ * @scope_0_fallback: specifies if a symbol is searched for in the default scope
+ *   in addition to the current scope (the default is false)
+ * @store_int64: use `value.v_int64` rather than `v_int`
  *
- * Specifies the #GScanner parser configuration. Most settings can
- * be changed during the parsing phase and will affect the lexical
- * parsing of the next unpeeked token.
+ * Specifies the [type@GLib.Scanner] parser configuration.
+ *
+ * Most settings can be changed during the parsing phase and will affect the
+ * lexical parsing of the next unpeeked token.
  */
 typedef struct
 {
@@ -342,19 +345,25 @@ typedef struct
  * GScanner:
  * @user_data: unused
  * @max_parse_errors: unused
- * @parse_errors: g_scanner_error() increments this field
+ * @parse_errors: [method@GLib.Scanner.error] increments this field
  * @input_name: name of input stream, featured by the default message handler
  * @qdata: quarked data
  * @config: link into the scanner configuration
- * @token: token parsed by the last g_scanner_get_next_token()
- * @value: value of the last token from g_scanner_get_next_token()
- * @line: line number of the last token from g_scanner_get_next_token()
- * @position: char number of the last token from g_scanner_get_next_token()
- * @next_token: token parsed by the last g_scanner_peek_next_token()
- * @next_value: value of the last token from g_scanner_peek_next_token()
- * @next_line: line number of the last token from g_scanner_peek_next_token()
- * @next_position: char number of the last token from g_scanner_peek_next_token()
- * @msg_handler: handler function for _warn and _error
+ * @token: token parsed by the last [method@GLib.Scanner.get_next_token]
+ * @value: value of the last token from [method@GLib.Scanner.get_next_token]
+ * @line: line number of the last token from
+ *   [method@GLib.Scanner.get_next_token]
+ * @position: char number of the last token from
+ *   [method@GLib.Scanner.get_next_token]
+ * @next_token: token parsed by the last
+ *   [method@GLib.Scanner.peek_next_token]
+ * @next_value: value of the last token from
+ *   [method@GLib.Scanner.peek_next_token]
+ * @next_line: line number of the last token from
+ *   [method@GLib.Scanner.peek_next_token]
+ * @next_position: char number of the last token from
+ *   [method@GLib.Scanner.peek_next_token]
+ * @msg_handler: handler function for `_warn` and `_error`
  *
  * `GScanner` provides a general-purpose lexical scanner.
  *
@@ -369,7 +378,7 @@ typedef struct
  *
  * If you want to use your own message handler you can set the
  * @msg_handler field. The type of the message handler function
- * is declared by #GScannerMsgFunc.
+ * is declared by [type@GLib.ScannerMsgFunc].
  */
 struct _GScanner
 {
@@ -487,13 +496,13 @@ void            g_scanner_warn                  (GScanner       *scanner,
 
 /**
  * g_scanner_add_symbol:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @symbol: the symbol to add
  * @value: the value of the symbol
  *
  * Adds a symbol to the default scope.
  *
- * Deprecated: 2.2: Use g_scanner_scope_add_symbol() instead.
+ * Deprecated: 2.2: Use [method@GLib.Scanner.scope_add_symbol] instead.
  */
 #define         g_scanner_add_symbol( scanner, symbol, value )  G_STMT_START { \
   g_scanner_scope_add_symbol ((scanner), 0, (symbol), (value)); \
@@ -501,12 +510,12 @@ void            g_scanner_warn                  (GScanner       *scanner,
 
 /**
  * g_scanner_remove_symbol:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @symbol: the symbol to remove
  *
  * Removes a symbol from the default scope.
  *
- * Deprecated: 2.2: Use g_scanner_scope_remove_symbol() instead.
+ * Deprecated: 2.2: Use [method@GLib.Scanner.scope_remove_symbol] instead.
  */
 #define         g_scanner_remove_symbol( scanner, symbol )      G_STMT_START { \
   g_scanner_scope_remove_symbol ((scanner), 0, (symbol)); \
@@ -514,13 +523,13 @@ void            g_scanner_warn                  (GScanner       *scanner,
 
 /**
  * g_scanner_foreach_symbol:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  * @func: the function to call with each symbol
  * @data: data to pass to the function
  *
  * Calls a function for each symbol in the default scope.
  *
- * Deprecated: 2.2: Use g_scanner_scope_foreach_symbol() instead.
+ * Deprecated: 2.2: Use [method@GLib.Scanner.scope_foreach_symbol] instead.
  */
 #define         g_scanner_foreach_symbol( scanner, func, data ) G_STMT_START { \
   g_scanner_scope_foreach_symbol ((scanner), 0, (func), (data)); \
@@ -531,7 +540,7 @@ void            g_scanner_warn                  (GScanner       *scanner,
 
 /**
  * g_scanner_freeze_symbol_table:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
  * There is no reason to use this macro, since it does nothing.
  *
@@ -541,7 +550,7 @@ void            g_scanner_warn                  (GScanner       *scanner,
 
 /**
  * g_scanner_thaw_symbol_table:
- * @scanner: a #GScanner
+ * @scanner: a scanner
  *
  * There is no reason to use this macro, since it does nothing.
  *
