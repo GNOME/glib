@@ -37,6 +37,7 @@
 #include <errno.h>
 
 #include "giochannel.h"
+#include "grefcount.h"
 
 #include "gstrfuncs.h"
 #include "gtestutils.h"
@@ -176,7 +177,7 @@ static GIOStatus        g_io_channel_read_line_backend  (GIOChannel  *channel,
 void
 g_io_channel_init (GIOChannel *channel)
 {
-  channel->ref_count = 1;
+  g_atomic_ref_count_init (&channel->ref_count);
   channel->encoding = g_strdup ("UTF-8");
   channel->line_term = NULL;
   channel->line_term_len = 0;
@@ -205,7 +206,7 @@ g_io_channel_ref (GIOChannel *channel)
 {
   g_return_val_if_fail (channel != NULL, NULL);
 
-  g_atomic_int_inc (&channel->ref_count);
+  g_atomic_ref_count_inc (&channel->ref_count);
 
   return channel;
 }
@@ -223,7 +224,7 @@ g_io_channel_unref (GIOChannel *channel)
 
   g_return_if_fail (channel != NULL);
 
-  is_zero = g_atomic_int_dec_and_test (&channel->ref_count);
+  is_zero = g_atomic_ref_count_dec (&channel->ref_count);
 
   if (G_UNLIKELY (is_zero))
     {
