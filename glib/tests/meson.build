@@ -125,7 +125,7 @@ glib_tests = {
   },
   'relation' : {},
   'rwlock' : {},
-  'scannerapi' : {},
+  'scanner' : {},
   'search-utils' : {},
   'sequence' : {
     'suite' : ['slow'],
