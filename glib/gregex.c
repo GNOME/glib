@@ -34,6 +34,7 @@
 #include "glibintl.h"
 #include "glist.h"
 #include "gmessages.h"
+#include "grefcount.h"
 #include "gstrfuncs.h"
 #include "gatomic.h"
 #include "gtestutils.h"
@@ -309,7 +310,7 @@ struct _GMatchInfo
 
 struct _GRegex
 {
-  gint ref_count;               /* the ref count for the immutable part (atomic) */
+  gatomicrefcount ref_count;    /* the ref count for the immutable part */
   gchar *pattern;               /* the pattern */
   pcre2_code *pcre_re;          /* compiled form of the pattern */
   uint32_t pcre2_compile_opts;  /* options used at compile time on the pattern, pcre2 values */
@@ -2005,7 +2006,7 @@ GRegex *
 g_regex_ref (GRegex *regex)
 {
   g_return_val_if_fail (regex != NULL, NULL);
-  g_atomic_int_inc (&regex->ref_count);
+  g_atomic_ref_count_inc (&regex->ref_count);
   return regex;
 }
 
@@ -2023,7 +2024,7 @@ g_regex_unref (GRegex *regex)
 {
   g_return_if_fail (regex != NULL);
 
-  if (g_atomic_int_dec_and_test (&regex->ref_count))
+  if (g_atomic_ref_count_dec (&regex->ref_count))
     {
       g_free (regex->pattern);
       if (regex->pcre_re != NULL)
@@ -2123,7 +2124,7 @@ G_GNUC_END_IGNORE_DEPRECATIONS
     get_pcre2_inline_compile_options (re, pcre_compile_options);
 
   regex = g_new0 (GRegex, 1);
-  regex->ref_count = 1;
+  g_atomic_ref_count_init (&regex->ref_count);
   regex->pattern = g_strdup (pattern);
   regex->pcre_re = re;
   regex->pcre2_compile_opts = pcre_compile_options;
