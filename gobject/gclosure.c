@@ -815,6 +815,14 @@ closure_ref_internal (GClosure *closure)
   do
     {
       tmp.atomic_int = old_int;
+
+      /* Check for saturation before the 15-bit field wraps around */
+      if (tmp.flags.ref_count == CLOSURE_MAX_REF_COUNT)
+        {
+          g_critical ("GClosure %p: reference count has reached saturation", closure);
+          return tmp;
+        }
+
       tmp.flags.ref_count += 1;
       success = g_atomic_int_compare_and_exchange_full (&((GClosureFlags *) closure)->atomic_int, old_int, tmp.atomic_int, &old_int);
     }
