@@ -2495,13 +2495,18 @@ g_source_set_name_by_id (guint           tag,
 GSource *
 g_source_ref (GSource *source)
 {
-  int old_ref G_GNUC_UNUSED;
+  int old_ref;
   g_return_val_if_fail (source != NULL, NULL);
 
   old_ref = g_atomic_int_add (&source->ref_count, 1);
   /* We allow ref_count == 0 here to allow the dispose function to resurrect
    * the GSource if needed */
   g_return_val_if_fail (old_ref >= 0, NULL);
+
+  /* The ref_count field is a guint in the public struct, so it cannot be
+   * changed to a gatomicrefcount; report an increment from G_MAXINT here */
+  if (old_ref == G_MAXINT)
+    g_critical ("GSource %p: reference count has reached saturation", source);
 
   return source;
 }
