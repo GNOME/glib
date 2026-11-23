@@ -1850,132 +1850,192 @@ test_format_unrepresentable (void)
     g_test_skip ("locale pl_PL.ISO-8859-2 not available, skipping test");
 }
 
+typedef struct
+{
+  int year, month, day;
+  const char *format;
+  const char *expected;
+} DateFormatTest;
+
+typedef struct
+{
+  int hour, minute, second;
+  const char *format;
+  const char *expected;
+} TimeFormatTest;
+
+static void
+check_dates (const DateFormatTest *tests,
+             gsize                 n_tests)
+{
+  for (gsize i = 0; i < n_tests; i++)
+    TEST_PRINTF_DATE (tests[i].year, tests[i].month, tests[i].day,
+                      tests[i].format, tests[i].expected);
+}
+
+static void
+check_times (const TimeFormatTest *tests,
+             gsize                 n_tests)
+{
+  for (gsize i = 0; i < n_tests; i++)
+    TEST_PRINTF_TIME (tests[i].hour, tests[i].minute, tests[i].second,
+                      tests[i].format, tests[i].expected);
+}
+
 static void
 test_modifiers (void)
 {
-  TEST_PRINTF_DATE (2009, 1,  1,  "%d", "01");
-  TEST_PRINTF_DATE (2009, 1,  1, "%_d", " 1");
-  TEST_PRINTF_DATE (2009, 1,  1, "%-d", "1");
-  TEST_PRINTF_DATE (2009, 1,  1, "%0d", "01");
-  TEST_PRINTF_DATE (2009, 1, 21,  "%d", "21");
-  TEST_PRINTF_DATE (2009, 1, 21, "%_d", "21");
-  TEST_PRINTF_DATE (2009, 1, 21, "%-d", "21");
-  TEST_PRINTF_DATE (2009, 1, 21, "%0d", "21");
+  static const DateFormatTest dates[] = {
+    { 2009, 1, 1, "%d", "01" },
+    { 2009, 1, 1, "%_d", " 1" },
+    { 2009, 1, 1, "%-d", "1" },
+    { 2009, 1, 1, "%0d", "01" },
+    { 2009, 1, 21, "%d", "21" },
+    { 2009, 1, 21, "%_d", "21" },
+    { 2009, 1, 21, "%-d", "21" },
+    { 2009, 1, 21, "%0d", "21" },
 
-  TEST_PRINTF_DATE (2009, 1,  1,  "%e", "\u20071");
-  TEST_PRINTF_DATE (2009, 1,  1, "%_e", " 1");
-  TEST_PRINTF_DATE (2009, 1,  1, "%-e", "1");
-  TEST_PRINTF_DATE (2009, 1,  1, "%0e", "01");
-  TEST_PRINTF_DATE (2009, 1, 21,  "%e", "21");
-  TEST_PRINTF_DATE (2009, 1, 21, "%_e", "21");
-  TEST_PRINTF_DATE (2009, 1, 21, "%-e", "21");
-  TEST_PRINTF_DATE (2009, 1, 21, "%0e", "21");
+    { 2009, 1, 1, "%e", "\u20071" },
+    { 2009, 1, 1, "%_e", " 1" },
+    { 2009, 1, 1, "%-e", "1" },
+    { 2009, 1, 1, "%0e", "01" },
+    { 2009, 1, 21, "%e", "21" },
+    { 2009, 1, 21, "%_e", "21" },
+    { 2009, 1, 21, "%-e", "21" },
+    { 2009, 1, 21, "%0e", "21" },
 
-  TEST_PRINTF_DATE (2009, 1, 1, "%a", "Thu");
-  TEST_PRINTF_DATE (2009, 1, 1, "%^a", "THU");
-  TEST_PRINTF_DATE (2009, 1, 1, "%#a", "THU");
+    { 2009, 1, 1, "%a", "Thu" },
+    { 2009, 1, 1, "%^a", "THU" },
+    { 2009, 1, 1, "%#a", "THU" },
+    { 2009, 1, 1, "%A", "Thursday" },
+    { 2009, 1, 1, "%^A", "THURSDAY" },
+    { 2009, 1, 1, "%#A", "THURSDAY" },
+    { 2009, 1, 1, "%b", "Jan" },
+    { 2009, 1, 1, "%^b", "JAN" },
+    { 2009, 1, 1, "%#b", "JAN" },
+    { 2009, 1, 1, "%B", "January" },
+    { 2009, 1, 1, "%^B", "JANUARY" },
+    { 2009, 1, 1, "%#B", "JANUARY" },
+    { 2009, 1, 1, "%h", "Jan" },
+    { 2009, 1, 1, "%^h", "JAN" },
+    { 2009, 1, 1, "%#h", "JAN" },
+    { 2009, 1, 1, "%Z", "UTC" },
+    { 2009, 1, 1, "%^Z", "UTC" },
+    { 2009, 1, 1, "%#Z", "utc" },
+  };
+  static const TimeFormatTest times[] = {
+    { 1, 0, 0, "%H", "01" },
+    { 1, 0, 0, "%_H", " 1" },
+    { 1, 0, 0, "%-H", "1" },
+    { 1, 0, 0, "%0H", "01" },
+    { 21, 0, 0, "%H", "21" },
+    { 21, 0, 0, "%_H", "21" },
+    { 21, 0, 0, "%-H", "21" },
+    { 21, 0, 0, "%0H", "21" },
+    { 1, 0, 0, "%I", "01" },
+    { 1, 0, 0, "%_I", " 1" },
+    { 1, 0, 0, "%-I", "1" },
+    { 1, 0, 0, "%0I", "01" },
+    { 23, 0, 0, "%I", "11" },
+    { 23, 0, 0, "%_I", "11" },
+    { 23, 0, 0, "%-I", "11" },
+    { 23, 0, 0, "%0I", "11" },
+    { 1, 0, 0, "%k", "\u20071" },
+    { 1, 0, 0, "%_k", " 1" },
+    { 1, 0, 0, "%-k", "1" },
+    { 1, 0, 0, "%0k", "01" },
+    { 1, 0, 0, "%l", "\u20071" },
+    { 1, 0, 0, "%_l", " 1" },
+    { 1, 0, 0, "%-l", "1" },
+    { 1, 0, 0, "%0l", "01" },
+    { 23, 0, 0, "%l", "11" },
+    { 23, 0, 0, "%_l", "11" },
+    { 23, 0, 0, "%-l", "11" },
+    { 23, 0, 0, "%0l", "11" },
+    { 1, 0, 0, "%p", "AM" },
+    { 1, 0, 0, "%^p", "AM" },
+    { 1, 0, 0, "%#p", "am" },
+    { 1, 0, 0, "%P", "am" },
+    { 1, 0, 0, "%^P", "AM" },
+    { 1, 0, 0, "%#P", "am" },
+  };
+  /* The O modifier uses the digits of the locale */
+  static const DateFormatTest fa_IR_dates[] = {
+    { 2011, 7, 1, "%Om", "۰۷" }, /* '07' */
+    { 2011, 7, 1, "%0Om", "۰۷" }, /* '07' */
+    { 2011, 7, 1, "%-Om", "۷" }, /* '7' */
+    { 2011, 7, 1, "%_Om", " ۷" }, /* ' 7' */
+  };
+  static const TimeFormatTest fa_IR_times[] = {
+    { 23, 0, 0, "%OH", "۲۳" }, /* '23' */
+    { 23, 0, 0, "%OI", "۱۱" }, /* '11' */
+    { 23, 0, 0, "%OM", "۰۰" }, /* '00' */
+  };
+  static const DateFormatTest gu_IN_dates[] = {
+    { 2011, 7, 1, "%Om", "૦૭" }, /* '07' */
+    { 2011, 7, 1, "%0Om", "૦૭" }, /* '07' */
+    { 2011, 7, 1, "%-Om", "૭" }, /* '7' */
+    { 2011, 7, 1, "%_Om", " ૭" }, /* ' 7' */
+  };
+  static const TimeFormatTest gu_IN_times[] = {
+    { 23, 0, 0, "%OH", "૨૩" }, /* '23' */
+    { 23, 0, 0, "%OI", "૧૧" }, /* '11' */
+    { 23, 0, 0, "%OM", "૦૦" }, /* '00' */
+  };
+  /* The E modifier gives the same as no modifier in a locale without eras;
+   * %c and %x are in the locale of the platform, see below */
+  static const DateFormatTest en_GB_dates[] = {
+    { 2009, 1, 1, "%C", "20" },
+    { 2009, 1, 1, "%EC", "20" },
+    { 2009, 1, 1, "%y", "09" },
+    { 2009, 1, 1, "%Ey", "09" },
+    { 2009, 1, 1, "%Y", "2009" },
+    { 2009, 1, 1, "%EY", "2009" },
+  };
+  static const TimeFormatTest en_GB_times[] = {
+    { 1, 2, 3, "%X", "01:02:03" },
+    { 1, 2, 3, "%EX", "01:02:03" },
+  };
+  static const struct
+  {
+    const char *locale;
+    const DateFormatTest *dates;
+    gsize n_dates;
+    const TimeFormatTest *times;
+    gsize n_times;
+  } digit_tests[] = {
+    { "fa_IR", fa_IR_dates, G_N_ELEMENTS (fa_IR_dates), fa_IR_times, G_N_ELEMENTS (fa_IR_times) },
+    { "gu_IN", gu_IN_dates, G_N_ELEMENTS (gu_IN_dates), gu_IN_times, G_N_ELEMENTS (gu_IN_times) },
+  };
+  check_dates (dates, G_N_ELEMENTS (dates));
+  check_times (times, G_N_ELEMENTS (times));
 
-  TEST_PRINTF_DATE (2009, 1, 1, "%A", "Thursday");
-  TEST_PRINTF_DATE (2009, 1, 1, "%^A", "THURSDAY");
-  TEST_PRINTF_DATE (2009, 1, 1, "%#A", "THURSDAY");
-
-  TEST_PRINTF_DATE (2009, 1, 1, "%b", "Jan");
-  TEST_PRINTF_DATE (2009, 1, 1, "%^b", "JAN");
-  TEST_PRINTF_DATE (2009, 1, 1, "%#b", "JAN");
-
-  TEST_PRINTF_DATE (2009, 1, 1, "%B", "January");
-  TEST_PRINTF_DATE (2009, 1, 1, "%^B", "JANUARY");
-  TEST_PRINTF_DATE (2009, 1, 1, "%#B", "JANUARY");
-
-  TEST_PRINTF_DATE (2009, 1, 1, "%h", "Jan");
-  TEST_PRINTF_DATE (2009, 1, 1, "%^h", "JAN");
-  TEST_PRINTF_DATE (2009, 1, 1, "%#h", "JAN");
-
-  TEST_PRINTF_DATE (2009, 1, 1, "%Z", "UTC");
-  TEST_PRINTF_DATE (2009, 1, 1, "%^Z", "UTC");
-  TEST_PRINTF_DATE (2009, 1, 1, "%#Z", "utc");
-
-  TEST_PRINTF_TIME ( 1, 0, 0,  "%H", "01");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%_H", " 1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%-H", "1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%0H", "01");
-  TEST_PRINTF_TIME (21, 0, 0,  "%H", "21");
-  TEST_PRINTF_TIME (21, 0, 0, "%_H", "21");
-  TEST_PRINTF_TIME (21, 0, 0, "%-H", "21");
-  TEST_PRINTF_TIME (21, 0, 0, "%0H", "21");
-
-  TEST_PRINTF_TIME ( 1, 0, 0,  "%I", "01");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%_I", " 1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%-I", "1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%0I", "01");
-  TEST_PRINTF_TIME (23, 0, 0,  "%I", "11");
-  TEST_PRINTF_TIME (23, 0, 0, "%_I", "11");
-  TEST_PRINTF_TIME (23, 0, 0, "%-I", "11");
-  TEST_PRINTF_TIME (23, 0, 0, "%0I", "11");
-
-  TEST_PRINTF_TIME ( 1, 0, 0,  "%k", "\u20071");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%_k", " 1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%-k", "1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%0k", "01");
-
-  TEST_PRINTF_TIME ( 1, 0, 0,  "%l", "\u20071");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%_l", " 1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%-l", "1");
-  TEST_PRINTF_TIME ( 1, 0, 0, "%0l", "01");
-  TEST_PRINTF_TIME (23, 0, 0,  "%l", "11");
-  TEST_PRINTF_TIME (23, 0, 0, "%_l", "11");
-  TEST_PRINTF_TIME (23, 0, 0, "%-l", "11");
-  TEST_PRINTF_TIME (23, 0, 0, "%0l", "11");
-
-  TEST_PRINTF_TIME (1, 0, 0, "%p", "AM");
-  TEST_PRINTF_TIME (1, 0, 0, "%^p", "AM");
-  TEST_PRINTF_TIME (1, 0, 0, "%#p", "am");
-
-  TEST_PRINTF_TIME (1, 0, 0, "%P", "am");
-  TEST_PRINTF_TIME (1, 0, 0, "%^P", "AM");
-  TEST_PRINTF_TIME (1, 0, 0, "%#P", "am");
-
-  setlocale (LC_ALL, "fa_IR.utf-8");
-#ifdef HAVE_LANGINFO_OUTDIGIT
-  if (strstr (setlocale (LC_ALL, NULL), "fa_IR") != NULL)
+  for (gsize i = 0; i < G_N_ELEMENTS (digit_tests); i++)
     {
-      TEST_PRINTF_TIME (23, 0, 0, "%OH", "۲۳"); /* '23' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OI", "۱۱"); /* '11' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OM", "۰۰"); /* '00' */
+      gchar *name = g_strconcat (digit_tests[i].locale, ".utf-8", NULL);
 
-      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "۰۷");  /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "۰۷"); /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "۷");  /* '7' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ۷"); /* ' 7' */
-    }
-  else
-    g_test_skip ("locale fa_IR not available, skipping O modifier tests");
-#else
-    g_test_skip ("langinfo not available, skipping O modifier tests");
-#endif
-
-  setlocale (LC_ALL, "gu_IN.utf-8");
+      setlocale (LC_ALL, name);
+      g_free (name);
 #ifdef HAVE_LANGINFO_OUTDIGIT
-  if (strstr (setlocale (LC_ALL, NULL), "gu_IN") != NULL)
-    {
-      TEST_PRINTF_TIME (23, 0, 0, "%OH", "૨૩"); /* '23' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OI", "૧૧"); /* '11' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OM", "૦૦"); /* '00' */
-
-      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "૦૭");  /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "૦૭"); /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "૭");  /* '7' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ૭"); /* ' 7' */
-    }
-  else
-    g_test_skip ("locale gu_IN not available, skipping O modifier tests");
+      if (strstr (setlocale (LC_ALL, NULL), digit_tests[i].locale) != NULL)
+        {
+          check_dates (digit_tests[i].dates, digit_tests[i].n_dates);
+          check_times (digit_tests[i].times, digit_tests[i].n_times);
+        }
+      else
+        g_test_skip ("locale not available, skipping O modifier tests");
 #else
-    g_test_skip ("langinfo not available, skipping O modifier tests");
+      g_test_skip ("langinfo not available, skipping O modifier tests");
 #endif
+    }
 
   setlocale (LC_ALL, "en_GB.utf-8");
   if (strstr (setlocale (LC_ALL, NULL), "en_GB") != NULL)
     {
+      check_dates (en_GB_dates, G_N_ELEMENTS (en_GB_dates));
+      check_times (en_GB_times, G_N_ELEMENTS (en_GB_times));
+
+
 #if defined(__APPLE__)
       /* macOS uses U+2007 FIGURE SPACE to pad the day */
       TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu \u20071 jan 00:00:00 2009");
@@ -1990,9 +2050,6 @@ test_modifiers (void)
       TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu 01 jan 2009 00:00:00 utc");
 #endif
 
-      TEST_PRINTF_DATE (2009, 1, 1, "%C", "20");
-      TEST_PRINTF_DATE (2009, 1, 1, "%EC", "20");
-
 #if defined(__APPLE__)
       TEST_PRINTF_DATE (2009, 1, 2, "%x", "02/01/2009");
       TEST_PRINTF_DATE (2009, 1, 2, "%Ex", "02/01/2009");
@@ -2004,161 +2061,163 @@ test_modifiers (void)
       TEST_PRINTF_DATE (2009, 1, 2, "%x", "02/01/09");
       TEST_PRINTF_DATE (2009, 1, 2, "%Ex", "02/01/09");
 #endif
-
-      TEST_PRINTF_TIME (1, 2, 3, "%X", "01:02:03");
-      TEST_PRINTF_TIME (1, 2, 3, "%EX", "01:02:03");
-
-      TEST_PRINTF_DATE (2009, 1, 1, "%y", "09");
-      TEST_PRINTF_DATE (2009, 1, 1, "%Ey", "09");
-
-      TEST_PRINTF_DATE (2009, 1, 1, "%Y", "2009");
-      TEST_PRINTF_DATE (2009, 1, 1, "%EY", "2009");
     }
   else
     g_test_skip ("locale en_GB not available, skipping E modifier tests");
 }
+
+typedef struct
+{
+  int month;
+  const char *format;
+  const char *expected;
+} MonthNameTest;
+
+typedef struct
+{
+  const char *locale;
+  const char *language;
+  const MonthNameTest *tests;
+  gsize n_tests;
+} MonthNameLocale;
 
 /* Test that the `O` modifier for g_date_time_format() works with %B, %b and %h;
  * i.e. whether genitive month names are supported. */
 static void
 test_month_names (void)
 {
+  /* Make sure that nothing has been changed in western European languages.  */
+  static const MonthNameTest month_name_tests_en_GB[] = {
+    { 1, "%B", "January" },
+    { 2, "%OB", "February" },
+    { 3, "%b", "Mar" },
+    { 4, "%Ob", "Apr" },
+    { 5, "%h", "May" },
+    { 6, "%Oh", "Jun" },
+  };
+  static const MonthNameTest month_name_tests_de_DE[] = {
+    { 7, "%B", "Juli" },
+    { 8, "%OB", "August" },
+    { 9, "%b", "Sep" },
+    { 10, "%Ob", "Okt" },
+    { 11, "%h", "Nov" },
+    { 12, "%Oh", "Dez" },
+  };
+  static const MonthNameTest month_name_tests_es_ES[] = {
+    { 1, "%B", "enero" },
+    { 2, "%OB", "febrero" },
+    { 3, "%b", "mar" },
+    { 4, "%Ob", "abr" },
+    { 5, "%h", "may" },
+    { 6, "%Oh", "jun" },
+  };
+  static const MonthNameTest month_name_tests_fr_FR[] = {
+    { 7, "%B", "juillet" },
+    { 8, "%OB", "août" },
+    { 9, "%b", "sept." },
+    { 10, "%Ob", "oct." },
+    { 11, "%h", "nov." },
+    { 12, "%Oh", "déc." },
+  };
+  /* Make sure that there are visible changes in some European languages.  */
+  static const MonthNameTest month_name_tests_el_GR[] = {
+    { 1, "%B", "Ιανουαρίου" },
+    { 2, "%B", "Φεβρουαρίου" },
+    { 3, "%B", "Μαρτίου" },
+    { 4, "%OB", "Απρίλιος" },
+    { 5, "%OB", "Μάιος" },
+    { 6, "%OB", "Ιούνιος" },
+    { 7, "%b", "Ιουλ" },
+    { 8, "%Ob", "Αύγ" },
+  };
+  static const MonthNameTest month_name_tests_hr_HR[] = {
+    { 5, "%B", "svibnja" },
+    { 6, "%B", "lipnja" },
+    { 7, "%B", "srpnja" },
+    { 8, "%OB", "Kolovoz" },
+    { 9, "%OB", "Rujan" },
+    { 10, "%OB", "Listopad" },
+    { 11, "%b", "Stu" },
+    { 12, "%Ob", "Pro" },
+  };
+  static const MonthNameTest month_name_tests_lt_LT[] = {
+    { 1, "%B", "sausio" },
+    { 2, "%B", "vasario" },
+    { 3, "%B", "kovo" },
+    { 4, "%OB", "balandis" },
+    { 5, "%OB", "gegužė" },
+    { 6, "%OB", "birželis" },
+    { 7, "%b", "liep." },
+    { 8, "%Ob", "rugp." },
+  };
+  static const MonthNameTest month_name_tests_pl_PL[] = {
+    { 5, "%B", "maja" },
+    { 6, "%B", "czerwca" },
+    { 7, "%B", "lipca" },
+    { 8, "%OB", "sierpień" },
+    { 9, "%OB", "wrzesień" },
+    { 10, "%OB", "październik" },
+    { 11, "%b", "lis" },
+    { 12, "%Ob", "gru" },
+  };
+  static const MonthNameTest month_name_tests_ru_RU[] = {
+    { 1, "%B", "января" },
+    { 2, "%B", "февраля" },
+    { 3, "%B", "марта" },
+    { 4, "%OB", "Апрель" },
+    { 5, "%OB", "Май" },
+    { 6, "%OB", "Июнь" },
+    { 7, "%b", "июл" },
+    { 8, "%Ob", "авг" },
+    /* This difference is very important in Russian:  */
+    { 5, "%b", "мая" },
+    { 5, "%Ob", "май" },
+  };
+#define LOCALE_TESTS(code, language) \
+  { #code, language, month_name_tests_##code, G_N_ELEMENTS (month_name_tests_##code) }
+  static const MonthNameLocale locales[] = {
+    LOCALE_TESTS (en_GB, "English"),
+    LOCALE_TESTS (de_DE, "German"),
+    LOCALE_TESTS (es_ES, "Spanish"),
+    LOCALE_TESTS (fr_FR, "French"),
+    LOCALE_TESTS (el_GR, "Greek"),
+    LOCALE_TESTS (hr_HR, "Croatian"),
+    LOCALE_TESTS (lt_LT, "Lithuanian"),
+    LOCALE_TESTS (pl_PL, "Polish"),
+    LOCALE_TESTS (ru_RU, "Russian"),
+  };
+#undef LOCALE_TESTS
+  gsize i, j;
+
   g_test_bug ("http://bugzilla.gnome.org/749206");
 
   if (skip_if_running_uninstalled())
     return;
 
-  /* Make sure that nothing has been changed in western European languages.  */
-  setlocale (LC_ALL, "en_GB.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "en_GB") != NULL)
+  for (i = 0; i < G_N_ELEMENTS (locales); i++)
     {
-      TEST_PRINTF_DATE (2018,  1,  1,  "%B", "January");
-      TEST_PRINTF_DATE (2018,  2,  1, "%OB", "February");
-      TEST_PRINTF_DATE (2018,  3,  1,  "%b", "Mar");
-      TEST_PRINTF_DATE (2018,  4,  1, "%Ob", "Apr");
-      TEST_PRINTF_DATE (2018,  5,  1,  "%h", "May");
-      TEST_PRINTF_DATE (2018,  6,  1, "%Oh", "Jun");
-    }
-  else
-    g_test_skip ("locale en_GB not available, skipping English month names test");
+      gchar *name = g_strconcat (locales[i].locale, ".utf-8", NULL);
 
-  setlocale (LC_ALL, "de_DE.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "de_DE") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  7,  1,  "%B", "Juli");
-      TEST_PRINTF_DATE (2018,  8,  1, "%OB", "August");
-      TEST_PRINTF_DATE (2018,  9,  1,  "%b", "Sep");
-      TEST_PRINTF_DATE (2018, 10,  1, "%Ob", "Okt");
-      TEST_PRINTF_DATE (2018, 11,  1,  "%h", "Nov");
-      TEST_PRINTF_DATE (2018, 12,  1, "%Oh", "Dez");
-    }
-  else
-    g_test_skip ("locale de_DE not available, skipping German month names test");
+      setlocale (LC_ALL, name);
+      g_free (name);
 
-  setlocale (LC_ALL, "es_ES.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "es_ES") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  1,  1,  "%B", "enero");
-      TEST_PRINTF_DATE (2018,  2,  1, "%OB", "febrero");
-      TEST_PRINTF_DATE (2018,  3,  1,  "%b", "mar");
-      TEST_PRINTF_DATE (2018,  4,  1, "%Ob", "abr");
-      TEST_PRINTF_DATE (2018,  5,  1,  "%h", "may");
-      TEST_PRINTF_DATE (2018,  6,  1, "%Oh", "jun");
-    }
-  else
-    g_test_skip ("locale es_ES not available, skipping Spanish month names test");
+      if (strstr (setlocale (LC_ALL, NULL), locales[i].locale) == NULL)
+        {
+          gchar *msg = g_strdup_printf ("locale %s not available, skipping %s month names test",
+                                        locales[i].locale, locales[i].language);
 
-  setlocale (LC_ALL, "fr_FR.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "fr_FR") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  7,  1,  "%B", "juillet");
-      TEST_PRINTF_DATE (2018,  8,  1, "%OB", "août");
-      TEST_PRINTF_DATE (2018,  9,  1,  "%b", "sept.");
-      TEST_PRINTF_DATE (2018, 10,  1, "%Ob", "oct.");
-      TEST_PRINTF_DATE (2018, 11,  1,  "%h", "nov.");
-      TEST_PRINTF_DATE (2018, 12,  1, "%Oh", "déc.");
-    }
-  else
-    g_test_skip ("locale fr_FR not available, skipping French month names test");
+          g_test_skip (msg);
+          g_free (msg);
+          continue;
+        }
 
-  /* Make sure that there are visible changes in some European languages.  */
-  setlocale (LC_ALL, "el_GR.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "el_GR") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  1,  1,  "%B", "Ιανουαρίου");
-      TEST_PRINTF_DATE (2018,  2,  1,  "%B", "Φεβρουαρίου");
-      TEST_PRINTF_DATE (2018,  3,  1,  "%B", "Μαρτίου");
-      TEST_PRINTF_DATE (2018,  4,  1, "%OB", "Απρίλιος");
-      TEST_PRINTF_DATE (2018,  5,  1, "%OB", "Μάιος");
-      TEST_PRINTF_DATE (2018,  6,  1, "%OB", "Ιούνιος");
-      TEST_PRINTF_DATE (2018,  7,  1,  "%b", "Ιουλ");
-      TEST_PRINTF_DATE (2018,  8,  1, "%Ob", "Αύγ");
-    }
-  else
-    g_test_skip ("locale el_GR not available, skipping Greek month names test");
+      for (j = 0; j < locales[i].n_tests; j++)
+        {
+          const MonthNameTest *t = &locales[i].tests[j];
 
-  setlocale (LC_ALL, "hr_HR.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "hr_HR") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  5,  1,  "%B", "svibnja");
-      TEST_PRINTF_DATE (2018,  6,  1,  "%B", "lipnja");
-      TEST_PRINTF_DATE (2018,  7,  1,  "%B", "srpnja");
-      TEST_PRINTF_DATE (2018,  8,  1, "%OB", "Kolovoz");
-      TEST_PRINTF_DATE (2018,  9,  1, "%OB", "Rujan");
-      TEST_PRINTF_DATE (2018, 10,  1, "%OB", "Listopad");
-      TEST_PRINTF_DATE (2018, 11,  1,  "%b", "Stu");
-      TEST_PRINTF_DATE (2018, 12,  1, "%Ob", "Pro");
+          TEST_PRINTF_DATE (2018, t->month, 1, t->format, t->expected);
+        }
     }
-  else
-    g_test_skip ("locale hr_HR not available, skipping Croatian month names test");
-
-  setlocale (LC_ALL, "lt_LT.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "lt_LT") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  1,  1,  "%B", "sausio");
-      TEST_PRINTF_DATE (2018,  2,  1,  "%B", "vasario");
-      TEST_PRINTF_DATE (2018,  3,  1,  "%B", "kovo");
-      TEST_PRINTF_DATE (2018,  4,  1, "%OB", "balandis");
-      TEST_PRINTF_DATE (2018,  5,  1, "%OB", "gegužė");
-      TEST_PRINTF_DATE (2018,  6,  1, "%OB", "birželis");
-      TEST_PRINTF_DATE (2018,  7,  1,  "%b", "liep.");
-      TEST_PRINTF_DATE (2018,  8,  1, "%Ob", "rugp.");
-    }
-  else
-    g_test_skip ("locale lt_LT not available, skipping Lithuanian month names test");
-
-  setlocale (LC_ALL, "pl_PL.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "pl_PL") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  5,  1,  "%B", "maja");
-      TEST_PRINTF_DATE (2018,  6,  1,  "%B", "czerwca");
-      TEST_PRINTF_DATE (2018,  7,  1,  "%B", "lipca");
-      TEST_PRINTF_DATE (2018,  8,  1, "%OB", "sierpień");
-      TEST_PRINTF_DATE (2018,  9,  1, "%OB", "wrzesień");
-      TEST_PRINTF_DATE (2018, 10,  1, "%OB", "październik");
-      TEST_PRINTF_DATE (2018, 11,  1,  "%b", "lis");
-      TEST_PRINTF_DATE (2018, 12,  1, "%Ob", "gru");
-    }
-  else
-    g_test_skip ("locale pl_PL not available, skipping Polish month names test");
-
-  setlocale (LC_ALL, "ru_RU.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "ru_RU") != NULL)
-    {
-      TEST_PRINTF_DATE (2018,  1,  1,  "%B", "января");
-      TEST_PRINTF_DATE (2018,  2,  1,  "%B", "февраля");
-      TEST_PRINTF_DATE (2018,  3,  1,  "%B", "марта");
-      TEST_PRINTF_DATE (2018,  4,  1, "%OB", "Апрель");
-      TEST_PRINTF_DATE (2018,  5,  1, "%OB", "Май");
-      TEST_PRINTF_DATE (2018,  6,  1, "%OB", "Июнь");
-      TEST_PRINTF_DATE (2018,  7,  1,  "%b", "июл");
-      TEST_PRINTF_DATE (2018,  8,  1, "%Ob", "авг");
-      /* This difference is very important in Russian:  */
-      TEST_PRINTF_DATE (2018,  5,  1,  "%b", "мая");
-      TEST_PRINTF_DATE (2018,  5,  1, "%Ob", "май");
-    }
-  else
-    g_test_skip ("locale ru_RU not available, skipping Russian month names test");
 }
 
 static void
