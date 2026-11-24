@@ -153,7 +153,7 @@ process (gint      line,
 
       /* zero-terminate and remove BOM */
       n_chars = bytes_written / 2;
-      if (utf16_expected_tmp[0] == 0xfeff) /* BOM */
+      if (utf16_expected_tmp[0] == 0xFEFF) /* BOM */
         {
           n_chars--;
           utf16_expected = g_new (gunichar2, n_chars + 1);
@@ -163,7 +163,7 @@ process (gint      line,
         {
           /* We expect the result of the conversion
              via iconv() to be native-endian. */
-          g_assert_false (utf16_expected_tmp[0] == 0xfffe);
+          g_assert_false (utf16_expected_tmp[0] == 0xFFFE);
           utf16_expected = g_new (gunichar2, n_chars + 1);
           memcpy (utf16_expected, utf16_expected_tmp, sizeof(gunichar2) * n_chars);
         }

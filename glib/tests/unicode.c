@@ -326,7 +326,7 @@ test_unichar_script (void)
     { G_UNICODE_SCRIPT_SIDDHAM,                0x11580 },
     { G_UNICODE_SCRIPT_TIRHUTA,                0x11480 },
     { G_UNICODE_SCRIPT_WARANG_CITI,            0x118A0 },
-    { G_UNICODE_SCRIPT_CHEROKEE,               0x0AB71 },
+    { G_UNICODE_SCRIPT_CHEROKEE,               0xAB71 },
     { G_UNICODE_SCRIPT_HATRAN,                 0x108E0 },
     { G_UNICODE_SCRIPT_OLD_HUNGARIAN,          0x10C80 },
     { G_UNICODE_SCRIPT_MULTANI,                0x11280 },
@@ -788,10 +788,10 @@ test_space (void)
   g_assert_true (g_unichar_isspace ('\n'));
   g_assert_true (g_unichar_isspace ('\r'));
   g_assert_true (g_unichar_isspace ('\f'));
-  g_assert_false (g_unichar_isspace (0xff41)); /* Unicode fullwidth 'a' */
-  g_assert_true (g_unichar_isspace (0x202F)); /* Unicode space separator */
-  g_assert_true (g_unichar_isspace (0x2028)); /* Unicode line separator */
-  g_assert_true (g_unichar_isspace (0x2029)); /* Unicode paragraph separator */
+  g_assert_false (g_unichar_isspace (0xFF41)); /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_true (g_unichar_isspace (0x202F)); /* U+202F NARROW NO-BREAK SPACE */
+  g_assert_true (g_unichar_isspace (0x2028)); /* U+2028 LINE SEPARATOR */
+  g_assert_true (g_unichar_isspace (0x2029)); /* U+2029 PARAGRAPH SEPARATOR */
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_isspace (0x3FF5));
@@ -819,13 +819,13 @@ test_alnum (void)
   g_assert_true (g_unichar_isalnum ('Z'));
   g_assert_false (g_unichar_isalnum ('-'));
   g_assert_false (g_unichar_isalnum ('*'));
-  g_assert_true (g_unichar_isalnum (0xFF21));  /* Unichar fullwidth 'A' */
-  g_assert_true (g_unichar_isalnum (0xFF3A));  /* Unichar fullwidth 'Z' */
-  g_assert_true (g_unichar_isalnum (0xFF41));  /* Unichar fullwidth 'a' */
-  g_assert_true (g_unichar_isalnum (0xFF5A));  /* Unichar fullwidth 'z' */
-  g_assert_true (g_unichar_isalnum (0xFF10));  /* Unichar fullwidth '0' */
-  g_assert_true (g_unichar_isalnum (0xFF19));  /* Unichar fullwidth '9' */
-  g_assert_false (g_unichar_isalnum (0xFF0A)); /* Unichar fullwidth '*' */
+  g_assert_true (g_unichar_isalnum (0xFF21));  /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_true (g_unichar_isalnum (0xFF3A));  /* U+FF3A FULLWIDTH LATIN CAPITAL LETTER Z */
+  g_assert_true (g_unichar_isalnum (0xFF41));  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_true (g_unichar_isalnum (0xFF5A));  /* U+FF5A FULLWIDTH LATIN SMALL LETTER Z */
+  g_assert_true (g_unichar_isalnum (0xFF10));  /* U+FF10 FULLWIDTH DIGIT ZERO */
+  g_assert_true (g_unichar_isalnum (0xFF19));  /* U+FF19 FULLWIDTH DIGIT NINE */
+  g_assert_false (g_unichar_isalnum (0xFF0A)); /* U+FF0A FULLWIDTH ASTERISK */
 
   /*** Testing TYPE() border cases ***/
   g_assert_true (g_unichar_isalnum (0x3FF5));
@@ -853,13 +853,13 @@ test_alpha (void)
   g_assert_true (g_unichar_isalpha ('Z'));
   g_assert_false (g_unichar_isalpha ('-'));
   g_assert_false (g_unichar_isalpha ('*'));
-  g_assert_true (g_unichar_isalpha (0xFF21));  /* Unichar fullwidth 'A' */
-  g_assert_true (g_unichar_isalpha (0xFF3A));  /* Unichar fullwidth 'Z' */
-  g_assert_true (g_unichar_isalpha (0xFF41));  /* Unichar fullwidth 'a' */
-  g_assert_true (g_unichar_isalpha (0xFF5A));  /* Unichar fullwidth 'z' */
-  g_assert_false (g_unichar_isalpha (0xFF10)); /* Unichar fullwidth '0' */
-  g_assert_false (g_unichar_isalpha (0xFF19)); /* Unichar fullwidth '9' */
-  g_assert_false (g_unichar_isalpha (0xFF0A)); /* Unichar fullwidth '*' */
+  g_assert_true (g_unichar_isalpha (0xFF21));  /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_true (g_unichar_isalpha (0xFF3A));  /* U+FF3A FULLWIDTH LATIN CAPITAL LETTER Z */
+  g_assert_true (g_unichar_isalpha (0xFF41));  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_true (g_unichar_isalpha (0xFF5A));  /* U+FF5A FULLWIDTH LATIN SMALL LETTER Z */
+  g_assert_false (g_unichar_isalpha (0xFF10)); /* U+FF10 FULLWIDTH DIGIT ZERO */
+  g_assert_false (g_unichar_isalpha (0xFF19)); /* U+FF19 FULLWIDTH DIGIT NINE */
+  g_assert_false (g_unichar_isalpha (0xFF0A)); /* U+FF0A FULLWIDTH ASTERISK */
 
   /*** Testing TYPE() border cases ***/
   g_assert_true (g_unichar_isalpha (0x3FF5));
@@ -885,13 +885,13 @@ test_digit (void)
   g_assert_false (g_unichar_isdigit ('A'));
   g_assert_false (g_unichar_isdigit ('-'));
   g_assert_false (g_unichar_isdigit ('*'));
-  g_assert_false (g_unichar_isdigit (0xFF21)); /* Unichar fullwidth 'A' */
-  g_assert_false (g_unichar_isdigit (0xFF3A)); /* Unichar fullwidth 'Z' */
-  g_assert_false (g_unichar_isdigit (0xFF41)); /* Unichar fullwidth 'a' */
-  g_assert_false (g_unichar_isdigit (0xFF5A)); /* Unichar fullwidth 'z' */
-  g_assert_true (g_unichar_isdigit (0xFF10));  /* Unichar fullwidth '0' */
-  g_assert_true (g_unichar_isdigit (0xFF19));  /* Unichar fullwidth '9' */
-  g_assert_false (g_unichar_isdigit (0xFF0A)); /* Unichar fullwidth '*' */
+  g_assert_false (g_unichar_isdigit (0xFF21)); /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_false (g_unichar_isdigit (0xFF3A)); /* U+FF3A FULLWIDTH LATIN CAPITAL LETTER Z */
+  g_assert_false (g_unichar_isdigit (0xFF41)); /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_false (g_unichar_isdigit (0xFF5A)); /* U+FF5A FULLWIDTH LATIN SMALL LETTER Z */
+  g_assert_true (g_unichar_isdigit (0xFF10));  /* U+FF10 FULLWIDTH DIGIT ZERO */
+  g_assert_true (g_unichar_isdigit (0xFF19));  /* U+FF19 FULLWIDTH DIGIT NINE */
+  g_assert_false (g_unichar_isdigit (0xFF0A)); /* U+FF0A FULLWIDTH ASTERISK */
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_isdigit (0x3FF5));
@@ -916,13 +916,17 @@ test_digit_value (void)
   g_assert_cmpint (g_unichar_digit_value ('9'), ==, 9);
   g_assert_cmpint (g_unichar_digit_value ('A'), ==, -1);
   g_assert_cmpint (g_unichar_digit_value ('-'), ==, -1);
-  g_assert_cmpint (g_unichar_digit_value (0xFF21), ==, -1); /* Unichar 'A' */
-  g_assert_cmpint (g_unichar_digit_value (0xFF3A), ==, -1); /* Unichar 'Z' */
-  g_assert_cmpint (g_unichar_digit_value (0xFF41), ==, -1); /* Unichar 'a' */
-  g_assert_cmpint (g_unichar_digit_value (0xFF5A), ==, -1); /* Unichar 'z' */
-  g_assert_cmpint (g_unichar_digit_value (0xFF10), ==, 0);  /* Unichar '0' */
-  g_assert_cmpint (g_unichar_digit_value (0xFF19), ==, 9);  /* Unichar '9' */
-  g_assert_cmpint (g_unichar_digit_value (0xFF0A), ==, -1); /* Unichar '*' */
+  /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_cmpint (g_unichar_digit_value (0xFF21), ==, -1);
+  /* U+FF3A FULLWIDTH LATIN CAPITAL LETTER Z */
+  g_assert_cmpint (g_unichar_digit_value (0xFF3A), ==, -1);
+  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_cmpint (g_unichar_digit_value (0xFF41), ==, -1);
+  /* U+FF5A FULLWIDTH LATIN SMALL LETTER Z */
+  g_assert_cmpint (g_unichar_digit_value (0xFF5A), ==, -1);
+  g_assert_cmpint (g_unichar_digit_value (0xFF10), ==, 0);  /* U+FF10 FULLWIDTH DIGIT ZERO */
+  g_assert_cmpint (g_unichar_digit_value (0xFF19), ==, 9);  /* U+FF19 FULLWIDTH DIGIT NINE */
+  g_assert_cmpint (g_unichar_digit_value (0xFF0A), ==, -1); /* U+FF0A FULLWIDTH ASTERISK */
 
   /*** Testing TYPE() border cases ***/
   g_assert_cmpint (g_unichar_digit_value (0x3FF5), ==, -1);
@@ -954,17 +958,17 @@ test_xdigit (void)
   g_assert_false (g_unichar_isxdigit ('Z'));
   g_assert_false (g_unichar_isxdigit ('-'));
   g_assert_false (g_unichar_isxdigit ('*'));
-  g_assert_true (g_unichar_isxdigit (0xFF21));  /* Unichar fullwidth 'A' */
-  g_assert_true (g_unichar_isxdigit (0xFF26));  /* Unichar fullwidth 'F' */
-  g_assert_false (g_unichar_isxdigit (0xFF27)); /* Unichar fullwidth 'G' */
-  g_assert_false (g_unichar_isxdigit (0xFF3A)); /* Unichar fullwidth 'Z' */
-  g_assert_true (g_unichar_isxdigit (0xFF41));  /* Unichar fullwidth 'a' */
-  g_assert_true (g_unichar_isxdigit (0xFF46));  /* Unichar fullwidth 'f' */
-  g_assert_false (g_unichar_isxdigit (0xFF47)); /* Unichar fullwidth 'g' */
-  g_assert_false (g_unichar_isxdigit (0xFF5A)); /* Unichar fullwidth 'z' */
-  g_assert_true (g_unichar_isxdigit (0xFF10));  /* Unichar fullwidth '0' */
-  g_assert_true (g_unichar_isxdigit (0xFF19));  /* Unichar fullwidth '9' */
-  g_assert_false (g_unichar_isxdigit (0xFF0A)); /* Unichar fullwidth '*' */
+  g_assert_true (g_unichar_isxdigit (0xFF21));  /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_true (g_unichar_isxdigit (0xFF26));  /* U+FF26 FULLWIDTH LATIN CAPITAL LETTER F */
+  g_assert_false (g_unichar_isxdigit (0xFF27)); /* U+FF27 FULLWIDTH LATIN CAPITAL LETTER G */
+  g_assert_false (g_unichar_isxdigit (0xFF3A)); /* U+FF3A FULLWIDTH LATIN CAPITAL LETTER Z */
+  g_assert_true (g_unichar_isxdigit (0xFF41));  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_true (g_unichar_isxdigit (0xFF46));  /* U+FF46 FULLWIDTH LATIN SMALL LETTER F */
+  g_assert_false (g_unichar_isxdigit (0xFF47)); /* U+FF47 FULLWIDTH LATIN SMALL LETTER G */
+  g_assert_false (g_unichar_isxdigit (0xFF5A)); /* U+FF5A FULLWIDTH LATIN SMALL LETTER Z */
+  g_assert_true (g_unichar_isxdigit (0xFF10));  /* U+FF10 FULLWIDTH DIGIT ZERO */
+  g_assert_true (g_unichar_isxdigit (0xFF19));  /* U+FF19 FULLWIDTH DIGIT NINE */
+  g_assert_false (g_unichar_isxdigit (0xFF0A)); /* U+FF0A FULLWIDTH ASTERISK */
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_isxdigit (0x3FF5));
@@ -993,17 +997,25 @@ test_xdigit_value (void)
   g_assert_cmpint (g_unichar_xdigit_value ('F'), ==, 15);
   g_assert_cmpint (g_unichar_xdigit_value ('G'), ==, -1);
   g_assert_cmpint (g_unichar_xdigit_value ('-'), ==, -1);
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF21), ==, 10); /* Unichar 'A' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF26), ==, 15); /* Unichar 'F' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF27), ==, -1); /* Unichar 'G' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF3A), ==, -1); /* Unichar 'Z' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF41), ==, 10); /* Unichar 'a' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF46), ==, 15); /* Unichar 'f' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF47), ==, -1); /* Unichar 'g' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF5A), ==, -1); /* Unichar 'z' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF10), ==, 0);  /* Unichar '0' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF19), ==, 9);  /* Unichar '9' */
-  g_assert_cmpint (g_unichar_xdigit_value (0xFF0A), ==, -1); /* Unichar '*' */
+  /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF21), ==, 10);
+  /* U+FF26 FULLWIDTH LATIN CAPITAL LETTER F */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF26), ==, 15);
+  /* U+FF27 FULLWIDTH LATIN CAPITAL LETTER G */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF27), ==, -1);
+  /* U+FF3A FULLWIDTH LATIN CAPITAL LETTER Z */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF3A), ==, -1);
+  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF41), ==, 10);
+  /* U+FF46 FULLWIDTH LATIN SMALL LETTER F */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF46), ==, 15);
+  /* U+FF47 FULLWIDTH LATIN SMALL LETTER G */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF47), ==, -1);
+  /* U+FF5A FULLWIDTH LATIN SMALL LETTER Z */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF5A), ==, -1);
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF10), ==, 0);  /* U+FF10 FULLWIDTH DIGIT ZERO */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF19), ==, 9);  /* U+FF19 FULLWIDTH DIGIT NINE */
+  g_assert_cmpint (g_unichar_xdigit_value (0xFF0A), ==, -1); /* U+FF0A FULLWIDTH ASTERISK */
 
   /*** Testing TYPE() border cases ***/
   g_assert_cmpint (g_unichar_xdigit_value (0x3FF5), ==, -1);
@@ -1030,9 +1042,9 @@ test_punctuation (void)
   g_assert_true (g_unichar_ispunct (':'));
   g_assert_true (g_unichar_ispunct ('-'));
 
-  g_assert_false (g_unichar_ispunct (0xFF21)); /* Unichar fullwidth 'A' */
-  g_assert_true (g_unichar_ispunct (0x005F));  /* Unichar fullwidth '.' */
-  g_assert_true (g_unichar_ispunct (0x058A));  /* Unichar fullwidth '-' */
+  g_assert_false (g_unichar_ispunct (0xFF21)); /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_true (g_unichar_ispunct (0x005F));  /* U+005F LOW LINE */
+  g_assert_true (g_unichar_ispunct (0x058A));  /* U+058A ARMENIAN HYPHEN */
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_ispunct (0x3FF5));
@@ -1051,10 +1063,10 @@ test_punctuation (void)
 static void
 test_cntrl (void)
 {
-  g_assert_true (g_unichar_iscntrl (0x08));
+  g_assert_true (g_unichar_iscntrl (0x0008));
   g_assert_false (g_unichar_iscntrl ('a'));
-  g_assert_true (g_unichar_iscntrl (0x007F)); /* Unichar fullwidth <del> */
-  g_assert_true (g_unichar_iscntrl (0x009F)); /* Unichar fullwidth control */
+  g_assert_true (g_unichar_iscntrl (0x007F)); /* U+007F DELETE */
+  g_assert_true (g_unichar_iscntrl (0x009F)); /* U+009F APPLICATION PROGRAM COMMAND */
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_iscntrl (0x3FF5));
@@ -1073,7 +1085,7 @@ test_cntrl (void)
 static void
 test_graph (void)
 {
-  g_assert_false (g_unichar_isgraph (0x08));
+  g_assert_false (g_unichar_isgraph (0x0008));
   g_assert_false (g_unichar_isgraph (' '));
   g_assert_true (g_unichar_isgraph ('a'));
   g_assert_true (g_unichar_isgraph ('0'));
@@ -1081,15 +1093,15 @@ test_graph (void)
   g_assert_true (g_unichar_isgraph ('A'));
   g_assert_true (g_unichar_isgraph ('-'));
   g_assert_true (g_unichar_isgraph ('*'));
-  g_assert_true (g_unichar_isgraph (0xFF21));  /* Unichar fullwidth 'A' */
-  g_assert_true (g_unichar_isgraph (0xFF3A));  /* Unichar fullwidth 'Z' */
-  g_assert_true (g_unichar_isgraph (0xFF41));  /* Unichar fullwidth 'a' */
-  g_assert_true (g_unichar_isgraph (0xFF5A));  /* Unichar fullwidth 'z' */
-  g_assert_true (g_unichar_isgraph (0xFF10));  /* Unichar fullwidth '0' */
-  g_assert_true (g_unichar_isgraph (0xFF19));  /* Unichar fullwidth '9' */
-  g_assert_true (g_unichar_isgraph (0xFF0A));  /* Unichar fullwidth '*' */
-  g_assert_false (g_unichar_isgraph (0x007F)); /* Unichar fullwidth <del> */
-  g_assert_false (g_unichar_isgraph (0x009F)); /* Unichar fullwidth control */
+  g_assert_true (g_unichar_isgraph (0xFF21));  /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_true (g_unichar_isgraph (0xFF3A));  /* U+FF3A FULLWIDTH LATIN CAPITAL LETTER Z */
+  g_assert_true (g_unichar_isgraph (0xFF41));  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_true (g_unichar_isgraph (0xFF5A));  /* U+FF5A FULLWIDTH LATIN SMALL LETTER Z */
+  g_assert_true (g_unichar_isgraph (0xFF10));  /* U+FF10 FULLWIDTH DIGIT ZERO */
+  g_assert_true (g_unichar_isgraph (0xFF19));  /* U+FF19 FULLWIDTH DIGIT NINE */
+  g_assert_true (g_unichar_isgraph (0xFF0A));  /* U+FF0A FULLWIDTH ASTERISK */
+  g_assert_false (g_unichar_isgraph (0x007F)); /* U+007F DELETE */
+  g_assert_false (g_unichar_isgraph (0x009F)); /* U+009F APPLICATION PROGRAM COMMAND */
 
   /*** Testing TYPE() border cases ***/
   g_assert_true (g_unichar_isgraph (0x3FF5));
@@ -1117,7 +1129,7 @@ test_zerowidth (void)
   g_assert_false (g_unichar_iszerowidth (0x200A));
   g_assert_true (g_unichar_iszerowidth (0x200B));
   g_assert_true (g_unichar_iszerowidth (0x200C));
-  g_assert_true (g_unichar_iszerowidth (0x591));
+  g_assert_true (g_unichar_iszerowidth (0x0591));
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_iszerowidth (0x3FF5));
@@ -1141,9 +1153,9 @@ test_zerowidth (void)
 static void
 test_title (void)
 {
-  g_assert_true (g_unichar_istitle (0x01c5));
-  g_assert_true (g_unichar_istitle (0x1f88));
-  g_assert_true (g_unichar_istitle (0x1fcc));
+  g_assert_true (g_unichar_istitle (0x01C5));
+  g_assert_true (g_unichar_istitle (0x1F88));
+  g_assert_true (g_unichar_istitle (0x1FCC));
   g_assert_false (g_unichar_istitle ('a'));
   g_assert_false (g_unichar_istitle ('A'));
   g_assert_false (g_unichar_istitle (';'));
@@ -1160,11 +1172,11 @@ test_title (void)
   g_assert_false (g_unichar_istitle (G_UNICODE_LAST_CHAR_PART1 + 1));
 
   g_assert_cmphex (g_unichar_totitle (0x0000), ==, 0x0000);
-  g_assert_cmphex (g_unichar_totitle (0x01c6), ==, 0x01c5);
-  g_assert_cmphex (g_unichar_totitle (0x01c4), ==, 0x01c5);
-  g_assert_cmphex (g_unichar_totitle (0x01c5), ==, 0x01c5);
-  g_assert_cmphex (g_unichar_totitle (0x1f80), ==, 0x1f88);
-  g_assert_cmphex (g_unichar_totitle (0x1f88), ==, 0x1f88);
+  g_assert_cmphex (g_unichar_totitle (0x01C6), ==, 0x01C5);
+  g_assert_cmphex (g_unichar_totitle (0x01C4), ==, 0x01C5);
+  g_assert_cmphex (g_unichar_totitle (0x01C5), ==, 0x01C5);
+  g_assert_cmphex (g_unichar_totitle (0x1F80), ==, 0x1F88);
+  g_assert_cmphex (g_unichar_totitle (0x1F88), ==, 0x1F88);
   g_assert_cmphex (g_unichar_totitle ('a'), ==, 'A');
   g_assert_cmphex (g_unichar_totitle ('A'), ==, 'A');
 
@@ -1194,8 +1206,8 @@ test_upper (void)
   g_assert_false (g_unichar_isupper ('0'));
   g_assert_false (g_unichar_isupper ('a'));
   g_assert_true (g_unichar_isupper ('A'));
-  g_assert_false (g_unichar_isupper (0xff41)); /* Unicode fullwidth 'a' */
-  g_assert_true (g_unichar_isupper (0xff21)); /* Unicode fullwidth 'A' */
+  g_assert_false (g_unichar_isupper (0xFF41)); /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_true (g_unichar_isupper (0xFF21)); /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_isupper (0x3FF5));
@@ -1218,8 +1230,8 @@ test_lower (void)
   g_assert_false (g_unichar_islower ('0'));
   g_assert_true (g_unichar_islower ('a'));
   g_assert_false (g_unichar_islower ('A'));
-  g_assert_true (g_unichar_islower (0xff41)); /* Unicode fullwidth 'a' */
-  g_assert_false (g_unichar_islower (0xff21)); /* Unicode fullwidth 'A' */
+  g_assert_true (g_unichar_islower (0xFF41)); /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_false (g_unichar_islower (0xFF21)); /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
 
   /*** Testing TYPE() border cases ***/
   g_assert_false (g_unichar_islower (0x3FF5));
@@ -1242,8 +1254,8 @@ test_print (void)
   g_assert_true (g_unichar_isprint ('0'));
   g_assert_true (g_unichar_isprint ('a'));
   g_assert_true (g_unichar_isprint ('A'));
-  g_assert_true (g_unichar_isprint (0xff41)); /* Unicode fullwidth 'a' */
-  g_assert_true (g_unichar_isprint (0xff21)); /* Unicode fullwidth 'A' */
+  g_assert_true (g_unichar_isprint (0xFF41)); /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_true (g_unichar_isprint (0xFF21)); /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
 
   /*** Testing TYPE() border cases ***/
   g_assert_true (g_unichar_isprint (0x3FF5));
@@ -1263,22 +1275,24 @@ test_print (void)
 static void
 test_cases (void)
 {
-  g_assert_cmphex (g_unichar_toupper (0x0), ==, 0x0);
-  g_assert_cmphex (g_unichar_tolower (0x0), ==, 0x0);
+  g_assert_cmphex (g_unichar_toupper (0x0000), ==, 0x0000);
+  g_assert_cmphex (g_unichar_tolower (0x0000), ==, 0x0000);
   g_assert_cmphex (g_unichar_toupper ('a'), ==, 'A');
   g_assert_cmphex (g_unichar_toupper ('A'), ==, 'A');
-  /* Unicode fullwidth 'a' == 'A' */
-  g_assert_cmphex (g_unichar_toupper (0xff41), ==, 0xff21);
-  /* Unicode fullwidth 'A' == 'A' */
-  g_assert_cmphex (g_unichar_toupper (0xff21), ==, 0xff21);
+  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A,
+   * U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_cmphex (g_unichar_toupper (0xFF41), ==, 0xFF21);
+  /* U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_cmphex (g_unichar_toupper (0xFF21), ==, 0xFF21);
   g_assert_cmphex (g_unichar_toupper (0x01C5), ==, 0x01C4);
   g_assert_cmphex (g_unichar_toupper (0x01C6), ==, 0x01C4);
   g_assert_cmphex (g_unichar_tolower ('A'), ==, 'a');
   g_assert_cmphex (g_unichar_tolower ('a'), ==, 'a');
-  /* Unicode fullwidth 'A' == 'a' */
-  g_assert_cmphex (g_unichar_tolower (0xff21), ==, 0xff41);
-  /* Unicode fullwidth 'a' == 'a' */
-  g_assert_cmphex (g_unichar_tolower (0xff41), ==, 0xff41);
+  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A,
+   * U+FF21 FULLWIDTH LATIN CAPITAL LETTER A */
+  g_assert_cmphex (g_unichar_tolower (0xFF21), ==, 0xFF41);
+  /* U+FF41 FULLWIDTH LATIN SMALL LETTER A */
+  g_assert_cmphex (g_unichar_tolower (0xFF41), ==, 0xFF41);
   g_assert_cmphex (g_unichar_tolower (0x01C4), ==, 0x01C6);
   g_assert_cmphex (g_unichar_tolower (0x01C5), ==, 0x01C6);
   g_assert_cmphex (g_unichar_tolower (0x1F8A), ==, 0x1F82);
@@ -1288,7 +1302,7 @@ test_cases (void)
   g_assert_cmphex (g_unichar_toupper (0x1FB2), ==, 0x1FB2);
 
   /* U+0130 is a special case, it's a 'I' with a dot on top */
-  g_assert_cmphex (g_unichar_tolower (0x130), ==, 0x69);
+  g_assert_cmphex (g_unichar_tolower (0x0130), ==, 0x0069);
 
   /* Testing ATTTABLE() border cases */
   g_assert_cmphex (g_unichar_toupper (0x1D6FE), ==, 0x1D6FE);
@@ -1455,7 +1469,7 @@ test_unichar_to_utf8 (void)
     }
   vectors[] =
     {
-      { 0x21, 1, "!" },
+      { 0x0021, 1, "!" },
       { 0x00A1, 2, "\u00A1" },
       { 0x0800, 3, "\u0800" },
       { 0x10000, 4, "\U00010000" },
