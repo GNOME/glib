@@ -1769,19 +1769,19 @@ test_non_utf8_printf (void)
   /* These are the outputs that ja_JP.UTF-8 generates; if everything
    * is working then ja_JP.eucjp should generate the same.
    */
-  TEST_PRINTF ("%a", "\345\234\237");
-  TEST_PRINTF ("%A", "\345\234\237\346\233\234\346\227\245");
+  TEST_PRINTF ("%a", "\u571F");
+  TEST_PRINTF ("%A", "\u571F\u66DC\u65E5");
 #ifndef __APPLE__ /* OSX just returns the number */
-  TEST_PRINTF ("%b", "10\346\234\210");
+  TEST_PRINTF ("%b", "10\u6708");
 #endif
-  TEST_PRINTF ("%B", "10\346\234\210");
+  TEST_PRINTF ("%B", "10\u6708");
   TEST_PRINTF ("%c", "2009年10月24日 00時00分00秒");
   TEST_PRINTF ("%C", "20");
   TEST_PRINTF ("%d", "24");
   TEST_PRINTF_DATE (2009, 1, 1, "%d", "01");
   TEST_PRINTF ("%e", "24"); // fixme
 #ifndef __APPLE__ /* OSX just returns the number */
-  TEST_PRINTF ("%h", "10\346\234\210");
+  TEST_PRINTF ("%h", "10\u6708");
 #endif
   TEST_PRINTF ("%H", "00");
   TEST_PRINTF_TIME (15, 0, 0, "%H", "15");
@@ -1798,12 +1798,12 @@ test_non_utf8_printf (void)
   TEST_PRINTF ("%m", "10");
   TEST_PRINTF ("%M", "00");
 #ifndef __APPLE__ /* OSX returns latin "AM", not japanese */
-  TEST_PRINTF ("%p", "\345\215\210\345\211\215");
-  TEST_PRINTF_TIME (13, 13, 13, "%p", "\345\215\210\345\276\214");
-  TEST_PRINTF ("%P", "\345\215\210\345\211\215");
-  TEST_PRINTF_TIME (13, 13, 13, "%P", "\345\215\210\345\276\214");
-  TEST_PRINTF ("%r", "\345\215\210\345\211\21512\346\231\20200\345\210\20600\347\247\222");
-  TEST_PRINTF_TIME (13, 13, 13, "%r", "\345\215\210\345\276\21401\346\231\20213\345\210\20613\347\247\222");
+  TEST_PRINTF ("%p", "\u5348\u524D");
+  TEST_PRINTF_TIME (13, 13, 13, "%p", "\u5348\u5F8C");
+  TEST_PRINTF ("%P", "\u5348\u524D");
+  TEST_PRINTF_TIME (13, 13, 13, "%P", "\u5348\u5F8C");
+  TEST_PRINTF ("%r", "\u5348\u524D12\u664200\u520600\u79D2");
+  TEST_PRINTF_TIME (13, 13, 13, "%r", "\u5348\u5F8C01\u664213\u520613\u79D2");
 #endif
   TEST_PRINTF ("%R", "00:00");
   TEST_PRINTF_TIME (13, 13, 31, "%R", "13:13");
@@ -1811,10 +1811,10 @@ test_non_utf8_printf (void)
   TEST_PRINTF ("%t", "\t");
   TEST_PRINTF ("%u", "6");
 #ifndef __APPLE__ /* OSX returns YYYY/MM/DD in ASCII */
-  TEST_PRINTF ("%x", "2009\345\271\26410\346\234\21024\346\227\245");
+  TEST_PRINTF ("%x", "2009\u5E7410\u670824\u65E5");
 #endif
-  TEST_PRINTF ("%X", "00\346\231\20200\345\210\20600\347\247\222");
-  TEST_PRINTF_TIME (13, 14, 15, "%X", "13\346\231\20214\345\210\20615\347\247\222");
+  TEST_PRINTF ("%X", "00\u664200\u520600\u79D2");
+  TEST_PRINTF_TIME (13, 14, 15, "%X", "13\u664214\u520615\u79D2");
   TEST_PRINTF ("%y", "09");
   TEST_PRINTF ("%Y", "2009");
   TEST_PRINTF ("%%", "%");
@@ -1830,8 +1830,8 @@ test_non_utf8_printf (void)
 #else
   TEST_PRINTF ("%Ec", "2009年10月24日 00時00分00秒");
   TEST_PRINTF ("%EC", "20");
-  TEST_PRINTF ("%Ex", "2009\345\271\26410\346\234\21024\346\227\245");
-  TEST_PRINTF ("%EX", "00\346\231\20200\345\210\20600\347\247\222");
+  TEST_PRINTF ("%Ex", "2009\u5E7410\u670824\u65E5");
+  TEST_PRINTF ("%EX", "00\u664200\u520600\u79D2");
   TEST_PRINTF ("%Ey", "09");
   TEST_PRINTF ("%EY", "2009");
 #endif
@@ -1956,14 +1956,14 @@ test_modifiers (void)
 #ifdef HAVE_LANGINFO_OUTDIGIT
   if (strstr (setlocale (LC_ALL, NULL), "fa_IR") != NULL)
     {
-      TEST_PRINTF_TIME (23, 0, 0, "%OH", "\333\262\333\263");    /* '23' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OI", "\333\261\333\261");    /* '11' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OM", "\333\260\333\260");    /* '00' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OH", "\u06F2\u06F3");    /* '23' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OI", "\u06F1\u06F1");    /* '11' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OM", "\u06F0\u06F0");    /* '00' */
 
-      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "\333\260\333\267");  /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "\333\260\333\267"); /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "\333\267");         /* '7' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " \333\267");        /* ' 7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "\u06F0\u06F7");  /* '07' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "\u06F0\u06F7"); /* '07' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "\u06F7");         /* '7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " \u06F7");        /* ' 7' */
     }
   else
     g_test_skip ("locale fa_IR not available, skipping O modifier tests");
@@ -1995,8 +1995,8 @@ test_modifiers (void)
     {
 #if defined(__APPLE__)
       /* macOS uses a figure space (U+2007) to pad the day */
-      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu " "\xe2\x80\x87" "1 jan 00:00:00 2009");
-      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu " "\xe2\x80\x87" "1 jan 00:00:00 2009");
+      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu " "\u2007" "1 jan 00:00:00 2009");
+      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu " "\u2007" "1 jan 00:00:00 2009");
 #elif !defined(HAVE_LANGINFO_TIME)
       /* Without nl_langinfo() the built-in "%a %b %e %H:%M:%S %Y" format is
        * used, where %e is padded with a figure space (U+2007) */

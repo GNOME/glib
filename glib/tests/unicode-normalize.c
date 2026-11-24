@@ -164,12 +164,12 @@ test_unicode_normalize_invalid (void)
     { 3, "\xF0\x80\x80\x80" },
     { -1, "\xF8\x80\x80\x80" },
     { 4, "\xF8\x80\x80\x80\x80" },
-    { 3, "\x20\xE2\x84\xAA" },
+    { 3, "\x20\u212A" },
     { -1, "\x20\xE2\x00\xAA" },
     { -1, "\xC0\x80\xE0\x80" },
     { 4, "\xC0\x80\xE0\x80\x80" },
     /* input containing invalid multibyte encoding */
-    { -1, "\xED\x85\x9C\xED\x15\x9C\xED\x85\x9C" },
+    { -1, "\uD15C\xED\x15\x9C\uD15C" },
     /* valid prefix followed by overlong encoding */
     { -1, "hello\xC0\x80" },
     { -1, "hello\xF0\x80\x80\x80" },

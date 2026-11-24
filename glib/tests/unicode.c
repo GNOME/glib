@@ -465,8 +465,8 @@ test_strup (void)
 {
   char *str_up = NULL;
   const char *str = "AaZz09x;\x03\x45"
-    "\xEF\xBD\x81"  /* Unichar 'A' (U+FF21) */
-    "\xEF\xBC\xA1"; /* Unichar 'a' (U+FF41) */
+    "\uFF41"  /* Unichar 'A' (U+FF21) */
+    "\uFF21"; /* Unichar 'a' (U+FF41) */
 
   /* Testing degenerated cases */
   if (g_test_undefined ())
@@ -479,7 +479,7 @@ test_strup (void)
 
   str_up = g_utf8_strup (str, strlen (str));
   /* Tricky, comparing two unicode strings with an ASCII function */
-  g_assert_cmpstr (str_up, ==, "AAZZ09X;\003E\357\274\241\357\274\241");
+  g_assert_cmpstr (str_up, ==, "AAZZ09X;\003E\uFF21\uFF21");
   g_free (str_up);
 
   str_up = g_utf8_strup ("", 0);
@@ -494,8 +494,8 @@ test_strdown (void)
 {
   char *str_down = NULL;
   const char *str = "AaZz09x;\x03\x07"
-    "\xEF\xBD\x81"  /* Unichar 'A' (U+FF21) */
-    "\xEF\xBC\xA1"; /* Unichar 'a' (U+FF41) */
+    "\uFF41"  /* Unichar 'A' (U+FF21) */
+    "\uFF21"; /* Unichar 'a' (U+FF41) */
 
   /* Testing degenerated cases */
   if (g_test_undefined ())
@@ -508,7 +508,7 @@ test_strdown (void)
 
   str_down = g_utf8_strdown (str, strlen (str));
   /* Tricky, comparing two unicode strings with an ASCII function */
-  g_assert_cmpstr (str_down, ==, "aazz09x;\003\007\357\275\201\357\275\201");
+  g_assert_cmpstr (str_down, ==, "aazz09x;\003\007\uFF41\uFF41");
   g_free (str_down);
 
   str_down = g_utf8_strdown ("", 0);
@@ -524,9 +524,9 @@ test_turkish_strupdown (void)
   char *str_up = NULL;
   char *str_down = NULL;
   const char *str = "iII"
-                    "\xcc\x87"  /* COMBINING DOT ABOVE (U+307) */
-                    "\xc4\xb1"  /* LATIN SMALL LETTER DOTLESS I (U+131) */
-                    "\xc4\xb0"; /* LATIN CAPITAL LETTER I WITH DOT ABOVE (U+130) */
+                    "\u0307"  /* COMBINING DOT ABOVE (U+307) */
+                    "\u0131"  /* LATIN SMALL LETTER DOTLESS I (U+131) */
+                    "\u0130"; /* LATIN CAPITAL LETTER I WITH DOT ABOVE (U+130) */
   char *oldlocale;
   char *old_lc_all, *old_lc_messages, *old_lang;
 #ifdef G_OS_WIN32
@@ -557,13 +557,13 @@ test_turkish_strupdown (void)
    * I + COMBINING DOT ABOVE => I + COMBINING DOT ABOVE,
    * LATIN SMALL LETTER DOTLESS I => I,
    * LATIN CAPITAL LETTER I WITH DOT ABOVE => LATIN CAPITAL LETTER I WITH DOT ABOVE */
-  g_assert_cmpstr (str_up, ==, "\xc4\xb0II\xcc\x87I\xc4\xb0");
+  g_assert_cmpstr (str_up, ==, "\u0130II\u0307I\u0130");
   /* i => i,
    * I => LATIN SMALL LETTER DOTLESS I,
    * I + COMBINING DOT ABOVE => i,
    * LATIN SMALL LETTER DOTLESS I => LATIN SMALL LETTER DOTLESS I,
    * LATIN CAPITAL LETTER I WITH DOT ABOVE => i */
-  g_assert_cmpstr (str_down, ==, "i\xc4\xb1i\xc4\xb1i");
+  g_assert_cmpstr (str_down, ==, "i\u0131i\u0131i");
   g_free (str_up);
   g_free (str_down);
 
@@ -593,8 +593,8 @@ test_casefold (void)
 {
   char *str_casefold = NULL;
   const char *str = "AaZz09x;"
-    "\xEF\xBD\x81"  /* Unichar 'A' (U+FF21) */
-    "\xEF\xBC\xA1"; /* Unichar 'a' (U+FF41) */
+    "\uFF41"  /* Unichar 'A' (U+FF21) */
+    "\uFF21"; /* Unichar 'a' (U+FF41) */
 
   /* Testing degenerated cases */
   if (g_test_undefined ())
@@ -607,7 +607,7 @@ test_casefold (void)
 
   str_casefold = g_utf8_casefold (str, strlen (str));
   /* Tricky, comparing two unicode strings with an ASCII function */
-  g_assert_cmpstr (str_casefold, ==, "aazz09x;\357\275\201\357\275\201");
+  g_assert_cmpstr (str_casefold, ==, "aazz09x;\uFF41\uFF41");
   g_free (str_casefold);
 
   str_casefold = g_utf8_casefold ("", 0);
@@ -1456,9 +1456,9 @@ test_unichar_to_utf8 (void)
   vectors[] =
     {
       { 0x21, 1, "!" },
-      { 0x00A1, 2, "\xc2\xa1" },
-      { 0x0800, 3, "\xe0\xa0\x80" },
-      { 0x10000, 4, "\xf0\x90\x80\x80" },
+      { 0x00A1, 2, "\u00A1" },
+      { 0x0800, 3, "\u0800" },
+      { 0x10000, 4, "\U00010000" },
       { 0x200000, 5, "\xf8\x88\x80\x80\x80" },
       { 0x4000000, 6, "\xfc\x84\x80\x80\x80\x80" },
     };
@@ -1798,24 +1798,24 @@ test_normalization (void)
     const char *nfc;
   } tests[] = {
     // Singletons
-    { "\xe2\x84\xab", "A\xcc\x8a", "Å" }, // U+212B ANGSTROM SIGN
-    { "\xe2\x84\xa6", "Ω", "Ω" }, // U+2126 OHM SIGN
+    { "\u212B", "A\u030A", "Å" }, // U+212B ANGSTROM SIGN
+    { "\u2126", "Ω", "Ω" }, // U+2126 OHM SIGN
     // Canonical Composites
-    { "Å", "A\xcc\x8a", "Å" }, // U+00C5 LATIN CAPITAL LETTER A WITH RING ABOVE
-    { "ô", "o\xcc\x82", "ô" }, // U+00F4 LATIN SMALL LETTER O WITH CIRCUMFLEX
+    { "Å", "A\u030A", "Å" }, // U+00C5 LATIN CAPITAL LETTER A WITH RING ABOVE
+    { "ô", "o\u0302", "ô" }, // U+00F4 LATIN SMALL LETTER O WITH CIRCUMFLEX
     // Multiple Combining Marks
-    { "\xe1\xb9\xa9", "s\xcc\xa3\xcc\x87", "ṩ" }, // U+1E69 LATIN SMALL LETTER S WITH DOT BELOW AND DOT ABOVE
-    { "\xe1\xb8\x8b\xcc\xa3", "d\xcc\xa3\xcc\x87", "ḍ̇" },
-    { "q\xcc\x87\xcc\xa3", "q\xcc\xa3\xcc\x87", "q̣̇" },
+    { "\u1E69", "s\u0323\u0307", "ṩ" }, // U+1E69 LATIN SMALL LETTER S WITH DOT BELOW AND DOT ABOVE
+    { "\u1E0B\u0323", "d\u0323\u0307", "ḍ̇" },
+    { "q\u0307\u0323", "q\u0323\u0307", "q̣̇" },
     // Compatibility Composites
     { "ﬁ", "ﬁ", "ﬁ" }, // U+FB01 LATIN SMALL LIGATURE FI
-    { "2\xe2\x81\xb5", "2\xe2\x81\xb5", "2⁵" },
-    { "\xe1\xba\x9b\xcc\xa3", "\xc5\xbf\xcc\xa3\xcc\x87", "ẛ̣" },
+    { "2\u2075", "2\u2075", "2⁵" },
+    { "\u1E9B\u0323", "\u017F\u0323\u0307", "ẛ̣" },
 
     // Tests for behavior with reordered marks
-    { "s\xcc\x87\xcc\xa3", "s\xcc\xa3\xcc\x87", "ṩ" },
-    { "α\xcc\x94\xcd\x82", "α\xcc\x94\xcd\x82", "ἇ" },
-    { "α\xcd\x82\xcc\x94", "α\xcd\x82\xcc\x94", "ᾶ\xcc\x94" },
+    { "s\u0307\u0323", "s\u0323\u0307", "ṩ" },
+    { "α\u0314\u0342", "α\u0314\u0342", "ἇ" },
+    { "α\u0342\u0314", "α\u0342\u0314", "ᾶ\u0314" },
   };
   gsize i;
 
@@ -2164,8 +2164,8 @@ test_strupdown_length (void)
    * Verify that a combining mark (U+0308) placed after max_len is not
    * picked up by append_mark().
    */
-  result = g_utf8_strup ("a" "\xCD\x85" "\xCC\x88", 3);
-  g_assert_cmpstr (result, ==, "A" "\xCE\x99");
+  result = g_utf8_strup ("a" "\u0345" "\u0308", 3);
+  g_assert_cmpstr (result, ==, "A" "\u0399");
   g_free (result);
 
   save_and_clear_env ("LC_ALL", &old_lc_all);
@@ -2183,8 +2183,8 @@ test_strupdown_length (void)
       SetThreadLocale (MAKELCID (MAKELANGID (LANG_TURKISH, SUBLANG_TURKISH_TURKEY), SORT_DEFAULT));
 #endif
 
-      result = g_utf8_strdown ("I" "\xCC\x87", 1);
-      g_assert_cmpstr (result, ==, "\xC4\xB1");
+      result = g_utf8_strdown ("I" "\u0307", 1);
+      g_assert_cmpstr (result, ==, "\u0131");
       g_free (result);
 
       setlocale (LC_ALL, oldlocale);
@@ -2205,7 +2205,7 @@ test_strupdown_length (void)
       SetThreadLocale (MAKELCID (MAKELANGID (LANG_LITHUANIAN, SUBLANG_LITHUANIAN), SORT_DEFAULT));
 #endif
 
-      result = g_utf8_strdown ("I" "\xCC\x81", 1);
+      result = g_utf8_strdown ("I" "\u0301", 1);
       g_assert_cmpstr (result, ==, "i");
       g_free (result);
 

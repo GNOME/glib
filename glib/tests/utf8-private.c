@@ -172,10 +172,10 @@ static void
 test_utf8_to_utf16_make_valid_length (void)
 {
   /* Embedded NULs are valid characters when the length is explicit */
-  const char with_nul[] = "a" "\0" "\xce\xb1" "\0" "b";
+  const char with_nul[] = "a" "\0" "\u03B1" "\0" "b";
   /* Truncated sequence at the end of the explicit length, followed by
    * a valid continuation byte that must not be read */
-  const char truncated[] = "a\xe2\x82\xac";
+  const char truncated[] = "a\u20AC";
   gunichar2 buffer[50];
   gunichar2 *utf16;
   size_t utf16_len;

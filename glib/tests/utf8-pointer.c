@@ -83,23 +83,23 @@ test_length (void)
 
   g_assert (g_utf8_strlen (NULL, 0) == 0);
 
-  g_assert (g_utf8_strlen ("a\340\250\201c", -1) == 3);
-  g_assert (g_utf8_strlen ("a\340\250\201c", 1) == 1);
-  g_assert (g_utf8_strlen ("a\340\250\201c", 2) == 1);
-  g_assert (g_utf8_strlen ("a\340\250\201c", 3) == 1);
-  g_assert (g_utf8_strlen ("a\340\250\201c", 4) == 2);
-  g_assert (g_utf8_strlen ("a\340\250\201c", 5) == 3);
+  g_assert (g_utf8_strlen ("a\u0A01c", -1) == 3);
+  g_assert (g_utf8_strlen ("a\u0A01c", 1) == 1);
+  g_assert (g_utf8_strlen ("a\u0A01c", 2) == 1);
+  g_assert (g_utf8_strlen ("a\u0A01c", 3) == 1);
+  g_assert (g_utf8_strlen ("a\u0A01c", 4) == 2);
+  g_assert (g_utf8_strlen ("a\u0A01c", 5) == 3);
 }
 
 static void
 test_find (void)
 {
-  /* U+0B0B Oriya Letter Vocalic R (\340\254\213)
-   * U+10900 Phoenician Letter Alf (\360\220\244\200)
+  /* U+0B0B Oriya Letter Vocalic R (\u0B0B)
+   * U+10900 Phoenician Letter Alf (\U00010900)
    * U+0041 Latin Capital Letter A (\101)
-   * U+1EB6 Latin Capital Letter A With Breve And Dot Below (\341\272\266)
+   * U+1EB6 Latin Capital Letter A With Breve And Dot Below (\u1EB6)
    */
-#define TEST_STR "\340\254\213\360\220\244\200\101\341\272\266\0\101"
+#define TEST_STR "\u0B0B\U00010900\101\u1EB6\0\101"
   const gsize str_size = sizeof TEST_STR;
   const gchar *str = TEST_STR;
   const gchar str_array[] = TEST_STR;
