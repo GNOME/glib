@@ -2416,30 +2416,32 @@ test_date_time_eras_japan (void)
       return;
     }
 
-  /* See https://en.wikipedia.org/wiki/Japanese_era_name
-   * First test the Reiwa era (令和) */
-  TEST_PRINTF_DATE (2023, 06, 01, "%Ec", "令和05年06月01日 00時00分00秒");
-  TEST_PRINTF_DATE (2023, 06, 01, "%EC", "令和");
-  TEST_PRINTF_DATE (2023, 06, 01, "%Ex", "令和05年06月01日");
-  TEST_PRINTF_DATE (2023, 06, 01, "%EX", "00時00分00秒");
-  TEST_PRINTF_DATE (2023, 06, 01, "%Ey", "05");
-  TEST_PRINTF_DATE (2023, 06, 01, "%EY", "令和05年");
+  /* See https://en.wikipedia.org/wiki/Japanese_era_name */
+  static const DateFormatTest dates[] = {
+    /* The Reiwa era (令和) */
+    { 2023, 6, 1, "%Ec", "令和05年06月01日 00時00分00秒" },
+    { 2023, 6, 1, "%EC", "令和" },
+    { 2023, 6, 1, "%Ex", "令和05年06月01日" },
+    { 2023, 6, 1, "%EX", "00時00分00秒" },
+    { 2023, 6, 1, "%Ey", "05" },
+    { 2023, 6, 1, "%EY", "令和05年" },
+    /* The Heisei era (平成) */
+    { 2019, 4, 30, "%Ec", "平成31年04月30日 00時00分00秒" },
+    { 2019, 4, 30, "%EC", "平成" },
+    { 2019, 4, 30, "%Ex", "平成31年04月30日" },
+    { 2019, 4, 30, "%EX", "00時00分00秒" },
+    { 2019, 4, 30, "%Ey", "31" },
+    { 2019, 4, 30, "%EY", "平成31年" },
+    /* The Shōwa era (昭和) */
+    { 1926, 12, 25, "%Ec", "昭和元年12月25日 00時00分00秒" },
+    { 1926, 12, 25, "%EC", "昭和" },
+    { 1926, 12, 25, "%Ex", "昭和元年12月25日" },
+    { 1926, 12, 25, "%EX", "00時00分00秒" },
+    { 1926, 12, 25, "%Ey", "01" },
+    { 1926, 12, 25, "%EY", "昭和元年" },
+  };
 
-  /* Heisei era (平成) */
-  TEST_PRINTF_DATE (2019, 04, 30, "%Ec", "平成31年04月30日 00時00分00秒");
-  TEST_PRINTF_DATE (2019, 04, 30, "%EC", "平成");
-  TEST_PRINTF_DATE (2019, 04, 30, "%Ex", "平成31年04月30日");
-  TEST_PRINTF_DATE (2019, 04, 30, "%EX", "00時00分00秒");
-  TEST_PRINTF_DATE (2019, 04, 30, "%Ey", "31");
-  TEST_PRINTF_DATE (2019, 04, 30, "%EY", "平成31年");
-
-  /* Shōwa era (昭和) */
-  TEST_PRINTF_DATE (1926, 12, 25, "%Ec", "昭和元年12月25日 00時00分00秒");
-  TEST_PRINTF_DATE (1926, 12, 25, "%EC", "昭和");
-  TEST_PRINTF_DATE (1926, 12, 25, "%Ex", "昭和元年12月25日");
-  TEST_PRINTF_DATE (1926, 12, 25, "%EX", "00時00分00秒");
-  TEST_PRINTF_DATE (1926, 12, 25, "%Ey", "01");
-  TEST_PRINTF_DATE (1926, 12, 25, "%EY", "昭和元年");
+  check_dates (dates, G_N_ELEMENTS (dates));
 #else
   g_test_skip ("nl_langinfo(ERA) not supported, skipping era tests");
 #endif
@@ -2457,14 +2459,17 @@ test_date_time_eras_thailand (void)
     }
 
   /* See https://en.wikipedia.org/wiki/Thai_solar_calendar */
-  TEST_PRINTF_DATE (2023, 06, 01, "%Ec", "วันพฤหัสบดีที่  1 มิถุนายน พ.ศ. 2566, 00.00.00 น.");
-  TEST_PRINTF_DATE (2023, 06, 01, "%EC", "พ.ศ.");
-  TEST_PRINTF_DATE (2023, 06, 01, "%Ex", " 1 มิ.ย. 2566");
-  TEST_PRINTF_DATE (2023, 06, 01, "%EX", "00.00.00 น.");
-  TEST_PRINTF_DATE (2023, 06, 01, "%Ey", "2566");
-  TEST_PRINTF_DATE (2023, 06, 01, "%EY", "พ.ศ. 2566");
+  static const DateFormatTest dates[] = {
+    { 2023, 6, 1, "%Ec", "วันพฤหัสบดีที่ \u20071 มิถุนายน พ.ศ. 2566, 00.00.00 น." },
+    { 2023, 6, 1, "%EC", "พ.ศ." },
+    { 2023, 6, 1, "%Ex", "\u20071 มิ.ย. 2566" },
+    { 2023, 6, 1, "%EX", "00.00.00 น." },
+    { 2023, 6, 1, "%Ey", "2566" },
+    { 2023, 6, 1, "%EY", "พ.ศ. 2566" },
+    { 1, 6, 1, "%Ex", "\u20071 มิ.ย. 544" },
+  };
 
-  TEST_PRINTF_DATE (01, 06, 01, "%Ex", " 1 มิ.ย. 544");
+  check_dates (dates, G_N_ELEMENTS (dates));
 #else
   g_test_skip ("nl_langinfo(ERA) not supported, skipping era tests");
 #endif
