@@ -100,13 +100,13 @@ test_utf8_reverse (void)
   g_assert_cmpstr (r, ==, "dcba");
   g_free (r);
 
-  /* U+0B0B Oriya Letter Vocalic R
-   * U+10900 Phoenician Letter Alf
-   * U+0041 Latin Capital Letter A
-   * U+1EB6 Latin Capital Letter A With Breve And Dot Below
+  /* U+0B0B ORIYA LETTER VOCALIC R
+   * U+10900 PHOENICIAN LETTER ALF
+   * U+0041 LATIN CAPITAL LETTER A
+   * U+1EB6 LATIN CAPITAL LETTER A WITH BREVE AND DOT BELOW
    */
-  r = g_utf8_strreverse ("\u0B0B\U00010900\101\u1EB6", -1);
-  g_assert_cmpstr (r, ==, "\u1EB6\101\U00010900\u0B0B");
+  r = g_utf8_strreverse ("\u0B0B\U00010900\x41\u1EB6", -1);
+  g_assert_cmpstr (r, ==, "\u1EB6\x41\U00010900\u0B0B");
   g_free (r);
 }
 

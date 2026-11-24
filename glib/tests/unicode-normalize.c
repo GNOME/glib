@@ -229,7 +229,7 @@ test_unicode_normalize_overflow (void)
       return;
     }
 
-  /* Fill with U+FDFA (UTF-8: EF B7 BA) */
+  /* Fill with U+FDFA ARABIC LIGATURE SALLALLAHOU ALAYHE WASALLAM (UTF-8: EF B7 BA) */
   for (gsize i = 0; i < n_chars; i++)
     {
       input[i * 3]     = '\xEF';

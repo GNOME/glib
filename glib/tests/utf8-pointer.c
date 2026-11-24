@@ -94,12 +94,12 @@ test_length (void)
 static void
 test_find (void)
 {
-  /* U+0B0B Oriya Letter Vocalic R (\u0B0B)
-   * U+10900 Phoenician Letter Alf (\U00010900)
-   * U+0041 Latin Capital Letter A (\101)
-   * U+1EB6 Latin Capital Letter A With Breve And Dot Below (\u1EB6)
+  /* U+0B0B ORIYA LETTER VOCALIC R (\u0B0B)
+   * U+10900 PHOENICIAN LETTER ALF (\U00010900)
+   * U+0041 LATIN CAPITAL LETTER A (\x41)
+   * U+1EB6 LATIN CAPITAL LETTER A WITH BREVE AND DOT BELOW (\u1EB6)
    */
-#define TEST_STR "\u0B0B\U00010900\101\u1EB6\0\101"
+#define TEST_STR "\u0B0B\U00010900\x41\u1EB6\0\x41"
   const gsize str_size = sizeof TEST_STR;
   const gchar *str = TEST_STR;
   const gchar str_array[] = TEST_STR;

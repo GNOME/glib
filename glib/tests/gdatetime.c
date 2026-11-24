@@ -1994,12 +1994,12 @@ test_modifiers (void)
   if (strstr (setlocale (LC_ALL, NULL), "en_GB") != NULL)
     {
 #if defined(__APPLE__)
-      /* macOS uses a figure space (U+2007) to pad the day */
+      /* macOS uses U+2007 FIGURE SPACE to pad the day */
       TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu " "\u2007" "1 jan 00:00:00 2009");
       TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu " "\u2007" "1 jan 00:00:00 2009");
 #elif !defined(HAVE_LANGINFO_TIME)
       /* Without nl_langinfo() the built-in "%a %b %e %H:%M:%S %Y" format is
-       * used, where %e is padded with a figure space (U+2007) */
+       * used, where %e is padded with U+2007 FIGURE SPACE */
       TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu jan \u20071 00:00:00 2009");
       TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu jan \u20071 00:00:00 2009");
 #else
@@ -2864,7 +2864,7 @@ test_strftime (void)
       strftime (c_str, sizeof c_str, TEST_FORMAT, localtime (&t));
 
       /* Ensure the comparison is done insensitively to spaces.
-       * g_date_time_format() sometimes uses figure spaces (U+2007) whereas
+       * g_date_time_format() sometimes uses U+2007 FIGURE SPACE characters whereas
        * strftime() currently doesn’t, and that’s fine. */
       dt_str_replaced = str_utf8_replace (dt_str, 0x2007, 0x20);
       c_str_replaced = str_utf8_replace  (c_str, 0x2007, 0x20);
