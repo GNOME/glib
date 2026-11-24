@@ -1995,8 +1995,8 @@ test_modifiers (void)
     {
 #if defined(__APPLE__)
       /* macOS uses U+2007 FIGURE SPACE to pad the day */
-      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu " "\u2007" "1 jan 00:00:00 2009");
-      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu " "\u2007" "1 jan 00:00:00 2009");
+      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu \u20071 jan 00:00:00 2009");
+      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu \u20071 jan 00:00:00 2009");
 #elif !defined(HAVE_LANGINFO_TIME)
       /* Without nl_langinfo() the built-in "%a %b %e %H:%M:%S %Y" format is
        * used, where %e is padded with U+2007 FIGURE SPACE */

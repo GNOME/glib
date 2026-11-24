@@ -2182,8 +2182,8 @@ test_strupdown_length (void)
    * Verify that a combining mark (U+0308) placed after max_len is not
    * picked up by append_mark().
    */
-  result = g_utf8_strup ("a" "\u0345" "\u0308", 3);
-  g_assert_cmpstr (result, ==, "A" "\u0399");
+  result = g_utf8_strup ("a\u0345\u0308", 3);
+  g_assert_cmpstr (result, ==, "A\u0399");
   g_free (result);
 
   save_and_clear_env ("LC_ALL", &old_lc_all);
@@ -2201,7 +2201,7 @@ test_strupdown_length (void)
       SetThreadLocale (MAKELCID (MAKELANGID (LANG_TURKISH, SUBLANG_TURKISH_TURKEY), SORT_DEFAULT));
 #endif
 
-      result = g_utf8_strdown ("I" "\u0307", 1);
+      result = g_utf8_strdown ("I\u0307", 1);
       g_assert_cmpstr (result, ==, "\u0131");
       g_free (result);
 
@@ -2223,7 +2223,7 @@ test_strupdown_length (void)
       SetThreadLocale (MAKELCID (MAKELANGID (LANG_LITHUANIAN, SUBLANG_LITHUANIAN), SORT_DEFAULT));
 #endif
 
-      result = g_utf8_strdown ("I" "\u0301", 1);
+      result = g_utf8_strdown ("I\u0301", 1);
       g_assert_cmpstr (result, ==, "i");
       g_free (result);
 
