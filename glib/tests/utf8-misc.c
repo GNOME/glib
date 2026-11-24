@@ -147,7 +147,7 @@ test_utf8_make_valid (void)
   g_free (r);
 
   /* invalid UTF8 */
-  r = g_utf8_make_valid ("\u20A0gh\xe2\xffjl", -1);
+  r = g_utf8_make_valid ("\u20A0gh\xE2\xFFjl", -1);
   g_assert_cmpstr (r, ==, "\u20A0gh\uFFFD\uFFFDjl");
   g_free (r);
 
@@ -157,7 +157,7 @@ test_utf8_make_valid (void)
   g_free (r);
 
   /* invalid UTF8 with embedded nul */
-  r = g_utf8_make_valid ("\u20A0gh\xe2\x00jl", 9);
+  r = g_utf8_make_valid ("\u20A0gh\xE2\x00jl", 9);
   g_assert_cmpstr (r, ==, "\u20A0gh\uFFFD\uFFFDjl");
   g_free (r);
 }

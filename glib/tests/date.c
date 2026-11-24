@@ -683,7 +683,7 @@ test_strftime (void)
   gsize i;
   GDate *d;
   gchar buf[101];
-  const gchar invalid[] = "hello\xffworld%x";
+  const gchar invalid[] = "hello\xFFworld%x";
   gchar *oldlocale;
 #ifdef G_OS_WIN32
   LCID old_lcid;
@@ -1061,7 +1061,7 @@ test_parse_invalid (void)
   const gchar * const strs[] =
     {
       /* Incomplete UTF-8 sequence */
-      "\xfd",
+      "\xFD",
       /* Ridiculously long input */
       "12345678901234567890123456789012345678901234567890123456789012345678901234567890"
       "12345678901234567890123456789012345678901234567890123456789012345678901234567890"

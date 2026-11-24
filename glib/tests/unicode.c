@@ -1459,8 +1459,8 @@ test_unichar_to_utf8 (void)
       { 0x00A1, 2, "\u00A1" },
       { 0x0800, 3, "\u0800" },
       { 0x10000, 4, "\U00010000" },
-      { 0x200000, 5, "\xf8\x88\x80\x80\x80" },
-      { 0x4000000, 6, "\xfc\x84\x80\x80\x80\x80" },
+      { 0x200000, 5, "\xF8\x88\x80\x80\x80" },
+      { 0x4000000, 6, "\xFC\x84\x80\x80\x80\x80" },
     };
 
   for (size_t i = 0; i < G_N_ELEMENTS (vectors); i++)
@@ -1797,25 +1797,43 @@ test_normalization (void)
     const char *nfd;
     const char *nfc;
   } tests[] = {
-    // Singletons
-    { "\u212B", "A\u030A", "Å" }, // U+212B ANGSTROM SIGN
-    { "\u2126", "Ω", "Ω" }, // U+2126 OHM SIGN
-    // Canonical Composites
-    { "Å", "A\u030A", "Å" }, // U+00C5 LATIN CAPITAL LETTER A WITH RING ABOVE
-    { "ô", "o\u0302", "ô" }, // U+00F4 LATIN SMALL LETTER O WITH CIRCUMFLEX
-    // Multiple Combining Marks
-    { "\u1E69", "s\u0323\u0307", "ṩ" }, // U+1E69 LATIN SMALL LETTER S WITH DOT BELOW AND DOT ABOVE
-    { "\u1E0B\u0323", "d\u0323\u0307", "ḍ̇" },
-    { "q\u0307\u0323", "q\u0323\u0307", "q̣̇" },
-    // Compatibility Composites
-    { "ﬁ", "ﬁ", "ﬁ" }, // U+FB01 LATIN SMALL LIGATURE FI
-    { "2\u2075", "2\u2075", "2⁵" },
-    { "\u1E9B\u0323", "\u017F\u0323\u0307", "ẛ̣" },
+    /* Singletons */
+    /* U+212B ANGSTROM SIGN */
+    { "\u212B", "A\u030A", "\u00C5" },
+    /* U+2126 OHM SIGN */
+    { "\u2126", "\u03A9", "\u03A9" },
+    /* Canonical Composites */
+    /* U+00C5 LATIN CAPITAL LETTER A WITH RING ABOVE */
+    { "\u00C5", "A\u030A", "\u00C5" },
+    /* U+00F4 LATIN SMALL LETTER O WITH CIRCUMFLEX */
+    { "\u00F4", "o\u0302", "\u00F4" },
+    /* Multiple Combining Marks */
+    /* U+1E69 LATIN SMALL LETTER S WITH DOT BELOW AND DOT ABOVE */
+    { "\u1E69", "s\u0323\u0307", "\u1E69" },
+    /* U+1E0B LATIN SMALL LETTER D WITH DOT ABOVE, U+0323 COMBINING DOT BELOW */
+    { "\u1E0B\u0323", "d\u0323\u0307", "\u1E0D\u0307" },
+    /* U+0071 LATIN SMALL LETTER Q, U+0307 COMBINING DOT ABOVE, U+0323
+     * COMBINING DOT BELOW */
+    { "q\u0307\u0323", "q\u0323\u0307", "q\u0323\u0307" },
+    /* Compatibility Composites */
+    /* U+FB01 LATIN SMALL LIGATURE FI */
+    { "\uFB01", "\uFB01", "\uFB01" },
+    /* U+0032 DIGIT TWO, U+2075 SUPERSCRIPT FIVE */
+    { "2\u2075", "2\u2075", "2\u2075" },
+    /* U+1E9B LATIN SMALL LETTER LONG S WITH DOT ABOVE, U+0323 COMBINING DOT
+     * BELOW */
+    { "\u1E9B\u0323", "\u017F\u0323\u0307", "\u1E9B\u0323" },
 
-    // Tests for behavior with reordered marks
-    { "s\u0307\u0323", "s\u0323\u0307", "ṩ" },
-    { "α\u0314\u0342", "α\u0314\u0342", "ἇ" },
-    { "α\u0342\u0314", "α\u0342\u0314", "ᾶ\u0314" },
+    /* Tests for behavior with reordered marks */
+    /* U+0073 LATIN SMALL LETTER S, U+0307 COMBINING DOT ABOVE, U+0323
+     * COMBINING DOT BELOW */
+    { "s\u0307\u0323", "s\u0323\u0307", "\u1E69" },
+    /* U+03B1 GREEK SMALL LETTER ALPHA, U+0314 COMBINING REVERSED COMMA
+     * ABOVE, U+0342 COMBINING GREEK PERISPOMENI */
+    { "\u03B1\u0314\u0342", "\u03B1\u0314\u0342", "\u1F07" },
+    /* U+03B1 GREEK SMALL LETTER ALPHA, U+0342 COMBINING GREEK PERISPOMENI,
+     * U+0314 COMBINING REVERSED COMMA ABOVE */
+    { "\u03B1\u0342\u0314", "\u03B1\u0342\u0314", "\u1FB6\u0314" },
   };
   gsize i;
 
@@ -2092,8 +2110,8 @@ test_normalize (void)
     const gchar *nfkc;
   } Test;
   Test tests[] = {
-    { "Äffin", "A\u0308ffin", "Äffin", "A\u0308ffin", "Äffin" },
-    { "Ä\uFB03n", "A\u0308\uFB03n", "Ä\uFB03n", "A\u0308ffin", "Äffin" },
+    { "\u00C4ffin", "A\u0308ffin", "\u00C4ffin", "A\u0308ffin", "\u00C4ffin" },
+    { "\u00C4\uFB03n", "A\u0308\uFB03n", "\u00C4\uFB03n", "A\u0308ffin", "\u00C4ffin" },
     { "Henry IV", "Henry IV", "Henry IV", "Henry IV", "Henry IV" },
     { "Henry \u2163", "Henry \u2163", "Henry \u2163", "Henry IV", "Henry IV" },
     { "non-utf\x88", NULL, NULL, NULL, NULL },

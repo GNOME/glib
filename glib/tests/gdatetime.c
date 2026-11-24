@@ -1769,19 +1769,19 @@ test_non_utf8_printf (void)
   /* These are the outputs that ja_JP.UTF-8 generates; if everything
    * is working then ja_JP.eucjp should generate the same.
    */
-  TEST_PRINTF ("%a", "\u571F");
-  TEST_PRINTF ("%A", "\u571F\u66DC\u65E5");
+  TEST_PRINTF ("%a", "土");
+  TEST_PRINTF ("%A", "土曜日");
 #ifndef __APPLE__ /* OSX just returns the number */
-  TEST_PRINTF ("%b", "10\u6708");
+  TEST_PRINTF ("%b", "10月");
 #endif
-  TEST_PRINTF ("%B", "10\u6708");
+  TEST_PRINTF ("%B", "10月");
   TEST_PRINTF ("%c", "2009年10月24日 00時00分00秒");
   TEST_PRINTF ("%C", "20");
   TEST_PRINTF ("%d", "24");
   TEST_PRINTF_DATE (2009, 1, 1, "%d", "01");
   TEST_PRINTF ("%e", "24"); // fixme
 #ifndef __APPLE__ /* OSX just returns the number */
-  TEST_PRINTF ("%h", "10\u6708");
+  TEST_PRINTF ("%h", "10月");
 #endif
   TEST_PRINTF ("%H", "00");
   TEST_PRINTF_TIME (15, 0, 0, "%H", "15");
@@ -1798,12 +1798,12 @@ test_non_utf8_printf (void)
   TEST_PRINTF ("%m", "10");
   TEST_PRINTF ("%M", "00");
 #ifndef __APPLE__ /* OSX returns latin "AM", not japanese */
-  TEST_PRINTF ("%p", "\u5348\u524D");
-  TEST_PRINTF_TIME (13, 13, 13, "%p", "\u5348\u5F8C");
-  TEST_PRINTF ("%P", "\u5348\u524D");
-  TEST_PRINTF_TIME (13, 13, 13, "%P", "\u5348\u5F8C");
-  TEST_PRINTF ("%r", "\u5348\u524D12\u664200\u520600\u79D2");
-  TEST_PRINTF_TIME (13, 13, 13, "%r", "\u5348\u5F8C01\u664213\u520613\u79D2");
+  TEST_PRINTF ("%p", "午前");
+  TEST_PRINTF_TIME (13, 13, 13, "%p", "午後");
+  TEST_PRINTF ("%P", "午前");
+  TEST_PRINTF_TIME (13, 13, 13, "%P", "午後");
+  TEST_PRINTF ("%r", "午前12時00分00秒");
+  TEST_PRINTF_TIME (13, 13, 13, "%r", "午後01時13分13秒");
 #endif
   TEST_PRINTF ("%R", "00:00");
   TEST_PRINTF_TIME (13, 13, 31, "%R", "13:13");
@@ -1811,10 +1811,10 @@ test_non_utf8_printf (void)
   TEST_PRINTF ("%t", "\t");
   TEST_PRINTF ("%u", "6");
 #ifndef __APPLE__ /* OSX returns YYYY/MM/DD in ASCII */
-  TEST_PRINTF ("%x", "2009\u5E7410\u670824\u65E5");
+  TEST_PRINTF ("%x", "2009年10月24日");
 #endif
-  TEST_PRINTF ("%X", "00\u664200\u520600\u79D2");
-  TEST_PRINTF_TIME (13, 14, 15, "%X", "13\u664214\u520615\u79D2");
+  TEST_PRINTF ("%X", "00時00分00秒");
+  TEST_PRINTF_TIME (13, 14, 15, "%X", "13時14分15秒");
   TEST_PRINTF ("%y", "09");
   TEST_PRINTF ("%Y", "2009");
   TEST_PRINTF ("%%", "%");
@@ -1830,8 +1830,8 @@ test_non_utf8_printf (void)
 #else
   TEST_PRINTF ("%Ec", "2009年10月24日 00時00分00秒");
   TEST_PRINTF ("%EC", "20");
-  TEST_PRINTF ("%Ex", "2009\u5E7410\u670824\u65E5");
-  TEST_PRINTF ("%EX", "00\u664200\u520600\u79D2");
+  TEST_PRINTF ("%Ex", "2009年10月24日");
+  TEST_PRINTF ("%EX", "00時00分00秒");
   TEST_PRINTF ("%Ey", "09");
   TEST_PRINTF ("%EY", "2009");
 #endif
@@ -1956,14 +1956,14 @@ test_modifiers (void)
 #ifdef HAVE_LANGINFO_OUTDIGIT
   if (strstr (setlocale (LC_ALL, NULL), "fa_IR") != NULL)
     {
-      TEST_PRINTF_TIME (23, 0, 0, "%OH", "\u06F2\u06F3");    /* '23' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OI", "\u06F1\u06F1");    /* '11' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OM", "\u06F0\u06F0");    /* '00' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OH", "۲۳"); /* '23' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OI", "۱۱"); /* '11' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OM", "۰۰"); /* '00' */
 
-      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "\u06F0\u06F7");  /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "\u06F0\u06F7"); /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "\u06F7");         /* '7' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " \u06F7");        /* ' 7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "۰۷");  /* '07' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "۰۷"); /* '07' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "۷");  /* '7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ۷"); /* ' 7' */
     }
   else
     g_test_skip ("locale fa_IR not available, skipping O modifier tests");
@@ -1975,14 +1975,14 @@ test_modifiers (void)
 #ifdef HAVE_LANGINFO_OUTDIGIT
   if (strstr (setlocale (LC_ALL, NULL), "gu_IN") != NULL)
     {
-      TEST_PRINTF_TIME (23, 0, 0, "%OH", "૨૩");    /* '23' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OI", "૧૧");    /* '11' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OM", "૦૦");    /* '00' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OH", "૨૩"); /* '23' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OI", "૧૧"); /* '11' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OM", "૦૦"); /* '00' */
 
       TEST_PRINTF_DATE (2011, 7, 1, "%Om", "૦૭");  /* '07' */
       TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "૦૭"); /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "૭");         /* '7' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ૭");        /* ' 7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "૭");  /* '7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ૭"); /* ' 7' */
     }
   else
     g_test_skip ("locale gu_IN not available, skipping O modifier tests");

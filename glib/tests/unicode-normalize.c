@@ -191,7 +191,7 @@ test_unicode_normalize_invalid (void)
 static void
 test_unicode_normalize_bad_length (void)
 {
-  const char *input = "fórmula, vol. 2 (deluxe edition)";
+  const char *input = "f\u00F3rmula, vol. 2 (deluxe edition)";
   gsize len = 2;
   char *output;
 
@@ -232,9 +232,9 @@ test_unicode_normalize_overflow (void)
   /* Fill with U+FDFA (UTF-8: EF B7 BA) */
   for (gsize i = 0; i < n_chars; i++)
     {
-      input[i * 3]     = '\xef';
-      input[i * 3 + 1] = '\xb7';
-      input[i * 3 + 2] = '\xba';
+      input[i * 3]     = '\xEF';
+      input[i * 3 + 1] = '\xB7';
+      input[i * 3 + 2] = '\xBA';
     }
   input[n_chars * 3] = '\0';
 
