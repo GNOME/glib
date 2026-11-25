@@ -25,6 +25,22 @@
 
 #include "glib.h"
 
+/* The tests write characters as \u and \U escapes, which the C standard
+ * converts to the execution character set, which is implementation-defined.
+ * GLib needs it to be UTF-8 (the build passes /utf-8 to MSVC), so check it. */
+static void
+test_utf8_universal_character_names (void)
+{
+  g_assert_cmpstr ("\u00E4", ==, "\xC3\xA4"); /* U+00E4 LATIN SMALL LETTER A WITH DIAERESIS */
+  g_assert_cmpstr ("\u20AC", ==, "\xE2\x82\xAC"); /* U+20AC EURO SIGN */
+  g_assert_cmpstr ("\U00010000", ==, "\xF0\x90\x80\x80"); /* U+10000 LINEAR B SYLLABLE B008 A */
+  /* A character after a \x escape is not part of it */
+  g_assert_cmpstr ("\x41\u00E4", ==, "A\xC3\xA4");
+
+  g_assert_true (g_utf8_validate ("\u00E4\u20AC\U00010000", -1, NULL));
+  g_assert_cmpint (g_utf8_strlen ("\u00E4\u20AC\U00010000", -1), ==, 3);
+}
+
 static void
 test_utf8_strlen (void)
 {
@@ -220,6 +236,7 @@ main (int   argc,
 {
   g_test_init (&argc, &argv, NULL);
 
+  g_test_add_func ("/utf8/universal-character-names", test_utf8_universal_character_names);
   g_test_add_func ("/utf8/strlen", test_utf8_strlen);
   g_test_add_func ("/utf8/strncpy", test_utf8_strncpy);
   g_test_add_func ("/utf8/strrchr", test_utf8_strrchr);
