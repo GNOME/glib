@@ -3249,6 +3249,44 @@ g_date_time_format_locale (GDateTime   *datetime,
   return success;
 }
 
+/* g_date_time_format() subroutine for %c, %x and %X (@specifier), and for
+ * %Ec, %Ex and %EX if @alt_era: the preferred representation of the locale. */
+static gboolean
+g_date_time_format_preferred (GDateTime *datetime,
+                              gchar      specifier,
+                              gboolean   alt_era,
+                              GString   *outstr,
+                              gboolean   locale_is_utf8)
+{
+  const char *subformat = NULL;
+
+  /* nl_langinfo() may return a shared buffer, so ask for one item at a time */
+  if (alt_era)
+    {
+      switch (specifier)
+        {
+        case 'c': subformat = PREFERRED_ERA_DATE_TIME_FMT; break;
+        case 'x': subformat = PREFERRED_ERA_DATE_FMT; break;
+        default: subformat = PREFERRED_ERA_TIME_FMT; break;
+        }
+    }
+
+  if (g_strcmp0 (subformat, "") == 0 || subformat == NULL)
+    {
+      switch (specifier)
+        {
+        case 'c': subformat = PREFERRED_DATE_TIME_FMT; break;
+        case 'x': subformat = PREFERRED_DATE_FMT; break;
+        default: subformat = PREFERRED_TIME_FMT; break;
+        }
+    }
+
+  if (g_strcmp0 (subformat, "") == 0)
+    return FALSE;
+
+  return g_date_time_format_locale (datetime, subformat, outstr, locale_is_utf8);
+}
+
 static inline gboolean
 string_append (GString     *string,
                const gchar *s,
@@ -3385,19 +3423,9 @@ g_date_time_format_utf8 (GDateTime   *datetime,
 
           break;
         case 'c':
-          {
-            const char *subformat = alt_era ? PREFERRED_ERA_DATE_TIME_FMT : PREFERRED_DATE_TIME_FMT;
-
-            /* Fallback */
-            if (alt_era && g_strcmp0 (subformat, "") == 0)
-              subformat = PREFERRED_DATE_TIME_FMT;
-
-            if (g_strcmp0 (subformat, "") == 0)
-              return FALSE;
-            if (!g_date_time_format_locale (datetime, subformat,
-                                            outstr, locale_is_utf8))
-              return FALSE;
-          }
+          if (!g_date_time_format_preferred (datetime, 'c', alt_era,
+                                             outstr, locale_is_utf8))
+            return FALSE;
           break;
         case 'C':
           if (alt_era)
@@ -3546,34 +3574,14 @@ g_date_time_format_utf8 (GDateTime   *datetime,
                          g_date_time_get_day_of_week (datetime) % 7);
           break;
         case 'x':
-          {
-            const char *subformat = alt_era ? PREFERRED_ERA_DATE_FMT : PREFERRED_DATE_FMT;
-
-            /* Fallback */
-            if (alt_era && g_strcmp0 (subformat, "") == 0)
-              subformat = PREFERRED_DATE_FMT;
-
-            if (g_strcmp0 (subformat, "") == 0)
-              return FALSE;
-            if (!g_date_time_format_locale (datetime, subformat,
-                                            outstr, locale_is_utf8))
-              return FALSE;
-          }
+          if (!g_date_time_format_preferred (datetime, 'x', alt_era,
+                                             outstr, locale_is_utf8))
+            return FALSE;
           break;
         case 'X':
-          {
-            const char *subformat = alt_era ? PREFERRED_ERA_TIME_FMT : PREFERRED_TIME_FMT;
-
-            /* Fallback */
-            if (alt_era && g_strcmp0 (subformat, "") == 0)
-              subformat = PREFERRED_TIME_FMT;
-
-            if (g_strcmp0 (subformat, "") == 0)
-              return FALSE;
-            if (!g_date_time_format_locale (datetime, subformat,
-                                            outstr, locale_is_utf8))
-              return FALSE;
-          }
+          if (!g_date_time_format_preferred (datetime, 'X', alt_era,
+                                             outstr, locale_is_utf8))
+            return FALSE;
           break;
         case 'y':
           if (alt_era)
