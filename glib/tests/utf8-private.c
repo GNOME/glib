@@ -38,9 +38,9 @@ test_utf8_to_utf16_make_valid (void)
     glong       utf16_length;
   } strings[] = {
     MAKE_VALID_UTF8_ENTRY ("hello"),
-    MAKE_INVALID_UTF8_ENTRY ("\xf4\xf4\xf4"),
+    MAKE_INVALID_UTF8_ENTRY ("\xF4\xF4\xF4"),
     MAKE_VALID_UTF8_ENTRY ("world"),
-    MAKE_INVALID_UTF8_ENTRY ("\xf4\xf4\xf4"),
+    MAKE_INVALID_UTF8_ENTRY ("\xF4\xF4\xF4"),
     MAKE_VALID_UTF8_ENTRY ("絵文字"),
     MAKE_VALID_UTF8_ENTRY (" 🚀"),
   };
@@ -130,7 +130,7 @@ test_utf8_to_utf16_make_valid_backtrack (void)
     "α" /* 2 bytes => 1 gunichar2 */
     "⍺" /* 3 bytes => 1 gunichar2 */
     "𝐀" /* 4 bytes => 2 gunichar2 */
-    "\xf4\xf4"; /* invalid sequence of 2 bytes => 2 gunichar2 */
+    "\xF4\xF4"; /* invalid sequence of 2 bytes => 2 gunichar2 */
   gunichar2 buffer[50];
   gunichar2 *utf16;
   size_t utf8_offset = 0;
@@ -172,10 +172,10 @@ static void
 test_utf8_to_utf16_make_valid_length (void)
 {
   /* Embedded NULs are valid characters when the length is explicit */
-  const char with_nul[] = "a" "\0" "\xce\xb1" "\0" "b";
+  const char with_nul[] = "a\0\u03B1\0b";
   /* Truncated sequence at the end of the explicit length, followed by
    * a valid continuation byte that must not be read */
-  const char truncated[] = "a\xe2\x82\xac";
+  const char truncated[] = "a\u20AC";
   gunichar2 buffer[50];
   gunichar2 *utf16;
   size_t utf16_len;
@@ -226,13 +226,13 @@ test_utf8_to_utf16_make_valid_truncated (void)
     const char *utf8;
     size_t len;
   } tests[] = {
-    { "x" "\xc3", 2 },                     /* 2-byte sequence cut after 1 */
-    { "x" "\xe2", 2 },                     /* 3-byte sequence cut after 1 */
-    { "x" "\xe2\x82", 3 },                 /* 3-byte sequence cut after 2 */
-    { "x" "\xf0", 2 },                     /* 4-byte sequence cut after 1 */
-    { "x" "\xf0\x9f", 3 },                 /* 4-byte sequence cut after 2 */
-    { "x" "\xf0\x9f\x9a", 4 },             /* 4-byte sequence cut after 3 */
-    { "x" "\x80", 2 },                     /* stray continuation byte */
+    { "x\xC3", 2 },                        /* 2-byte sequence cut after 1 */
+    { "x\xE2", 2 },                        /* 3-byte sequence cut after 1 */
+    { "x\xE2\x82", 3 },                    /* 3-byte sequence cut after 2 */
+    { "x\xF0", 2 },                        /* 4-byte sequence cut after 1 */
+    { "x\xF0\x9F", 3 },                    /* 4-byte sequence cut after 2 */
+    { "x\xF0\x9F\x9A", 4 },                /* 4-byte sequence cut after 3 */
+    { "x\x80", 2 },                        /* stray continuation byte */
   };
   gunichar2 buffer[50];
   gunichar2 reference[50];
@@ -285,7 +285,7 @@ test_utf8_to_utf16_make_valid_supplementary (void)
    * the rest of the string as invalid. */
   const char *utf8 =
     "x"
-    "\xf4"  /* invalid byte => U+FFFD */
+    "\xF4"  /* invalid byte => U+FFFD */
     "🚀"  /* U+1F680 ROCKET => 2 gunichar2 */
     "y";
   gunichar2 buffer[50];

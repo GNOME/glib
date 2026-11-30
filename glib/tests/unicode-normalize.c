@@ -164,12 +164,12 @@ test_unicode_normalize_invalid (void)
     { 3, "\xF0\x80\x80\x80" },
     { -1, "\xF8\x80\x80\x80" },
     { 4, "\xF8\x80\x80\x80\x80" },
-    { 3, "\x20\xE2\x84\xAA" },
+    { 3, "\x20\u212A" },
     { -1, "\x20\xE2\x00\xAA" },
     { -1, "\xC0\x80\xE0\x80" },
     { 4, "\xC0\x80\xE0\x80\x80" },
     /* input containing invalid multibyte encoding */
-    { -1, "\xED\x85\x9C\xED\x15\x9C\xED\x85\x9C" },
+    { -1, "\uD15C\xED\x15\x9C\uD15C" },
     /* valid prefix followed by overlong encoding */
     { -1, "hello\xC0\x80" },
     { -1, "hello\xF0\x80\x80\x80" },
@@ -191,7 +191,7 @@ test_unicode_normalize_invalid (void)
 static void
 test_unicode_normalize_bad_length (void)
 {
-  const char *input = "fórmula, vol. 2 (deluxe edition)";
+  const char *input = "f\u00F3rmula, vol. 2 (deluxe edition)";
   gsize len = 2;
   char *output;
 
@@ -229,12 +229,12 @@ test_unicode_normalize_overflow (void)
       return;
     }
 
-  /* Fill with U+FDFA (UTF-8: EF B7 BA) */
+  /* Fill with U+FDFA ARABIC LIGATURE SALLALLAHOU ALAYHE WASALLAM (UTF-8: EF B7 BA) */
   for (gsize i = 0; i < n_chars; i++)
     {
-      input[i * 3]     = '\xef';
-      input[i * 3 + 1] = '\xb7';
-      input[i * 3 + 2] = '\xba';
+      input[i * 3]     = '\xEF';
+      input[i * 3 + 1] = '\xB7';
+      input[i * 3 + 2] = '\xBA';
     }
   input[n_chars * 3] = '\0';
 

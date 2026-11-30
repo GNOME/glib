@@ -1769,19 +1769,19 @@ test_non_utf8_printf (void)
   /* These are the outputs that ja_JP.UTF-8 generates; if everything
    * is working then ja_JP.eucjp should generate the same.
    */
-  TEST_PRINTF ("%a", "\345\234\237");
-  TEST_PRINTF ("%A", "\345\234\237\346\233\234\346\227\245");
+  TEST_PRINTF ("%a", "土");
+  TEST_PRINTF ("%A", "土曜日");
 #ifndef __APPLE__ /* OSX just returns the number */
-  TEST_PRINTF ("%b", "10\346\234\210");
+  TEST_PRINTF ("%b", "10月");
 #endif
-  TEST_PRINTF ("%B", "10\346\234\210");
+  TEST_PRINTF ("%B", "10月");
   TEST_PRINTF ("%c", "2009年10月24日 00時00分00秒");
   TEST_PRINTF ("%C", "20");
   TEST_PRINTF ("%d", "24");
   TEST_PRINTF_DATE (2009, 1, 1, "%d", "01");
   TEST_PRINTF ("%e", "24"); // fixme
 #ifndef __APPLE__ /* OSX just returns the number */
-  TEST_PRINTF ("%h", "10\346\234\210");
+  TEST_PRINTF ("%h", "10月");
 #endif
   TEST_PRINTF ("%H", "00");
   TEST_PRINTF_TIME (15, 0, 0, "%H", "15");
@@ -1798,12 +1798,12 @@ test_non_utf8_printf (void)
   TEST_PRINTF ("%m", "10");
   TEST_PRINTF ("%M", "00");
 #ifndef __APPLE__ /* OSX returns latin "AM", not japanese */
-  TEST_PRINTF ("%p", "\345\215\210\345\211\215");
-  TEST_PRINTF_TIME (13, 13, 13, "%p", "\345\215\210\345\276\214");
-  TEST_PRINTF ("%P", "\345\215\210\345\211\215");
-  TEST_PRINTF_TIME (13, 13, 13, "%P", "\345\215\210\345\276\214");
-  TEST_PRINTF ("%r", "\345\215\210\345\211\21512\346\231\20200\345\210\20600\347\247\222");
-  TEST_PRINTF_TIME (13, 13, 13, "%r", "\345\215\210\345\276\21401\346\231\20213\345\210\20613\347\247\222");
+  TEST_PRINTF ("%p", "午前");
+  TEST_PRINTF_TIME (13, 13, 13, "%p", "午後");
+  TEST_PRINTF ("%P", "午前");
+  TEST_PRINTF_TIME (13, 13, 13, "%P", "午後");
+  TEST_PRINTF ("%r", "午前12時00分00秒");
+  TEST_PRINTF_TIME (13, 13, 13, "%r", "午後01時13分13秒");
 #endif
   TEST_PRINTF ("%R", "00:00");
   TEST_PRINTF_TIME (13, 13, 31, "%R", "13:13");
@@ -1811,10 +1811,10 @@ test_non_utf8_printf (void)
   TEST_PRINTF ("%t", "\t");
   TEST_PRINTF ("%u", "6");
 #ifndef __APPLE__ /* OSX returns YYYY/MM/DD in ASCII */
-  TEST_PRINTF ("%x", "2009\345\271\26410\346\234\21024\346\227\245");
+  TEST_PRINTF ("%x", "2009年10月24日");
 #endif
-  TEST_PRINTF ("%X", "00\346\231\20200\345\210\20600\347\247\222");
-  TEST_PRINTF_TIME (13, 14, 15, "%X", "13\346\231\20214\345\210\20615\347\247\222");
+  TEST_PRINTF ("%X", "00時00分00秒");
+  TEST_PRINTF_TIME (13, 14, 15, "%X", "13時14分15秒");
   TEST_PRINTF ("%y", "09");
   TEST_PRINTF ("%Y", "2009");
   TEST_PRINTF ("%%", "%");
@@ -1830,8 +1830,8 @@ test_non_utf8_printf (void)
 #else
   TEST_PRINTF ("%Ec", "2009年10月24日 00時00分00秒");
   TEST_PRINTF ("%EC", "20");
-  TEST_PRINTF ("%Ex", "2009\345\271\26410\346\234\21024\346\227\245");
-  TEST_PRINTF ("%EX", "00\346\231\20200\345\210\20600\347\247\222");
+  TEST_PRINTF ("%Ex", "2009年10月24日");
+  TEST_PRINTF ("%EX", "00時00分00秒");
   TEST_PRINTF ("%Ey", "09");
   TEST_PRINTF ("%EY", "2009");
 #endif
@@ -1956,14 +1956,14 @@ test_modifiers (void)
 #ifdef HAVE_LANGINFO_OUTDIGIT
   if (strstr (setlocale (LC_ALL, NULL), "fa_IR") != NULL)
     {
-      TEST_PRINTF_TIME (23, 0, 0, "%OH", "\333\262\333\263");    /* '23' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OI", "\333\261\333\261");    /* '11' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OM", "\333\260\333\260");    /* '00' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OH", "۲۳"); /* '23' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OI", "۱۱"); /* '11' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OM", "۰۰"); /* '00' */
 
-      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "\333\260\333\267");  /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "\333\260\333\267"); /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "\333\267");         /* '7' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " \333\267");        /* ' 7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%Om", "۰۷");  /* '07' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "۰۷"); /* '07' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "۷");  /* '7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ۷"); /* ' 7' */
     }
   else
     g_test_skip ("locale fa_IR not available, skipping O modifier tests");
@@ -1975,14 +1975,14 @@ test_modifiers (void)
 #ifdef HAVE_LANGINFO_OUTDIGIT
   if (strstr (setlocale (LC_ALL, NULL), "gu_IN") != NULL)
     {
-      TEST_PRINTF_TIME (23, 0, 0, "%OH", "૨૩");    /* '23' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OI", "૧૧");    /* '11' */
-      TEST_PRINTF_TIME (23, 0, 0, "%OM", "૦૦");    /* '00' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OH", "૨૩"); /* '23' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OI", "૧૧"); /* '11' */
+      TEST_PRINTF_TIME (23, 0, 0, "%OM", "૦૦"); /* '00' */
 
       TEST_PRINTF_DATE (2011, 7, 1, "%Om", "૦૭");  /* '07' */
       TEST_PRINTF_DATE (2011, 7, 1, "%0Om", "૦૭"); /* '07' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "૭");         /* '7' */
-      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ૭");        /* ' 7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%-Om", "૭");  /* '7' */
+      TEST_PRINTF_DATE (2011, 7, 1, "%_Om", " ૭"); /* ' 7' */
     }
   else
     g_test_skip ("locale gu_IN not available, skipping O modifier tests");
@@ -1994,12 +1994,12 @@ test_modifiers (void)
   if (strstr (setlocale (LC_ALL, NULL), "en_GB") != NULL)
     {
 #if defined(__APPLE__)
-      /* macOS uses a figure space (U+2007) to pad the day */
-      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu " "\xe2\x80\x87" "1 jan 00:00:00 2009");
-      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu " "\xe2\x80\x87" "1 jan 00:00:00 2009");
+      /* macOS uses U+2007 FIGURE SPACE to pad the day */
+      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu \u20071 jan 00:00:00 2009");
+      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu \u20071 jan 00:00:00 2009");
 #elif !defined(HAVE_LANGINFO_TIME)
       /* Without nl_langinfo() the built-in "%a %b %e %H:%M:%S %Y" format is
-       * used, where %e is padded with a figure space (U+2007) */
+       * used, where %e is padded with U+2007 FIGURE SPACE */
       TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu jan \u20071 00:00:00 2009");
       TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu jan \u20071 00:00:00 2009");
 #else
@@ -2915,7 +2915,7 @@ test_strftime (void)
       strftime (c_str, sizeof c_str, TEST_FORMAT, localtime (&t));
 
       /* Ensure the comparison is done insensitively to spaces.
-       * g_date_time_format() sometimes uses figure spaces (U+2007) whereas
+       * g_date_time_format() sometimes uses U+2007 FIGURE SPACE characters whereas
        * strftime() currently doesn’t, and that’s fine. */
       dt_str_replaced = str_utf8_replace (dt_str, 0x2007, 0x20);
       c_str_replaced = str_utf8_replace  (c_str, 0x2007, 0x20);

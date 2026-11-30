@@ -25,10 +25,26 @@
 
 #include "glib.h"
 
+/* The tests write characters as \u and \U escapes, which the C standard
+ * converts to the execution character set, which is implementation-defined.
+ * GLib needs it to be UTF-8 (the build passes /utf-8 to MSVC), so check it. */
+static void
+test_utf8_universal_character_names (void)
+{
+  g_assert_cmpstr ("\u00E4", ==, "\xC3\xA4"); /* U+00E4 LATIN SMALL LETTER A WITH DIAERESIS */
+  g_assert_cmpstr ("\u20AC", ==, "\xE2\x82\xAC"); /* U+20AC EURO SIGN */
+  g_assert_cmpstr ("\U00010000", ==, "\xF0\x90\x80\x80"); /* U+10000 LINEAR B SYLLABLE B008 A */
+  /* A character after a \x escape is not part of it */
+  g_assert_cmpstr ("\x41\u00E4", ==, "A\xC3\xA4");
+
+  g_assert_true (g_utf8_validate ("\u00E4\u20AC\U00010000", -1, NULL));
+  g_assert_cmpint (g_utf8_strlen ("\u00E4\u20AC\U00010000", -1), ==, 3);
+}
+
 static void
 test_utf8_strlen (void)
 {
-  const gchar *string = "\xe2\x82\xa0gh\xe2\x82\xa4jl";
+  const gchar *string = "\u20A0gh\u20A4jl";
 
   g_assert_cmpint (g_utf8_strlen (string, -1), ==, 6);
   g_assert_cmpint (g_utf8_strlen (string, 0), ==, 0);
@@ -47,38 +63,38 @@ test_utf8_strlen (void)
 static void
 test_utf8_strncpy (void)
 {
-  const gchar *string = "\xe2\x82\xa0gh\xe2\x82\xa4jl";
+  const gchar *string = "\u20A0gh\u20A4jl";
   gchar dest[20];
 
   g_utf8_strncpy (dest, string, 0);
   g_assert_cmpstr (dest, ==, "");
 
   g_utf8_strncpy (dest, string, 1);
-  g_assert_cmpstr (dest, ==, "\xe2\x82\xa0");
+  g_assert_cmpstr (dest, ==, "\u20A0");
 
   g_utf8_strncpy (dest, string, 2);
-  g_assert_cmpstr (dest, ==, "\xe2\x82\xa0g");
+  g_assert_cmpstr (dest, ==, "\u20A0g");
 
   g_utf8_strncpy (dest, string, 3);
-  g_assert_cmpstr (dest, ==, "\xe2\x82\xa0gh");
+  g_assert_cmpstr (dest, ==, "\u20A0gh");
 
   g_utf8_strncpy (dest, string, 4);
-  g_assert_cmpstr (dest, ==, "\xe2\x82\xa0gh\xe2\x82\xa4");
+  g_assert_cmpstr (dest, ==, "\u20A0gh\u20A4");
 
   g_utf8_strncpy (dest, string, 5);
-  g_assert_cmpstr (dest, ==, "\xe2\x82\xa0gh\xe2\x82\xa4j");
+  g_assert_cmpstr (dest, ==, "\u20A0gh\u20A4j");
 
   g_utf8_strncpy (dest, string, 6);
-  g_assert_cmpstr (dest, ==, "\xe2\x82\xa0gh\xe2\x82\xa4jl");
+  g_assert_cmpstr (dest, ==, "\u20A0gh\u20A4jl");
 
   g_utf8_strncpy (dest, string, 20);
-  g_assert_cmpstr (dest, ==, "\xe2\x82\xa0gh\xe2\x82\xa4jl");
+  g_assert_cmpstr (dest, ==, "\u20A0gh\u20A4jl");
 }
 
 static void
 test_utf8_strrchr (void)
 {
-  const gchar *string = "\xe2\x82\xa0gh\xe2\x82\xa4jl\xe2\x82\xa4jl";
+  const gchar *string = "\u20A0gh\u20A4jl\u20A4jl";
 
   g_assert (g_utf8_strrchr (string, -1, 'j') == string + 13);
   g_assert (g_utf8_strrchr (string, -1, 8356) == string + 10);
@@ -100,13 +116,13 @@ test_utf8_reverse (void)
   g_assert_cmpstr (r, ==, "dcba");
   g_free (r);
 
-  /* U+0B0B Oriya Letter Vocalic R
-   * U+10900 Phoenician Letter Alf
-   * U+0041 Latin Capital Letter A
-   * U+1EB6 Latin Capital Letter A With Breve And Dot Below
+  /* U+0B0B ORIYA LETTER VOCALIC R
+   * U+10900 PHOENICIAN LETTER ALF
+   * U+0041 LATIN CAPITAL LETTER A
+   * U+1EB6 LATIN CAPITAL LETTER A WITH BREVE AND DOT BELOW
    */
-  r = g_utf8_strreverse ("\340\254\213\360\220\244\200\101\341\272\266", -1);
-  g_assert_cmpstr (r, ==, "\341\272\266\101\360\220\244\200\340\254\213");
+  r = g_utf8_strreverse ("\u0B0B\U00010900\x41\u1EB6", -1);
+  g_assert_cmpstr (r, ==, "\u1EB6\x41\U00010900\u0B0B");
   g_free (r);
 }
 
@@ -127,8 +143,8 @@ test_utf8_substring (void)
   g_assert_cmpstr (r, ==, "");
   g_free (r);
 
-  r = g_utf8_substring ("abc\xe2\x82\xa0gh\xe2\x82\xa4", 2, 5);
-  g_assert_cmpstr (r, ==, "c\xe2\x82\xa0g");
+  r = g_utf8_substring ("abc\u20A0gh\u20A4", 2, 5);
+  g_assert_cmpstr (r, ==, "c\u20A0g");
   g_free (r);
 
   r = g_utf8_substring ("abcd", 1, -1);
@@ -142,23 +158,23 @@ test_utf8_make_valid (void)
   gchar *r;
 
   /* valid UTF8 */
-  r = g_utf8_make_valid ("\xe2\x82\xa0gh\xe2\x82\xa4jl", -1);
-  g_assert_cmpstr (r, ==, "\xe2\x82\xa0gh\xe2\x82\xa4jl");
+  r = g_utf8_make_valid ("\u20A0gh\u20A4jl", -1);
+  g_assert_cmpstr (r, ==, "\u20A0gh\u20A4jl");
   g_free (r);
 
   /* invalid UTF8 */
-  r = g_utf8_make_valid ("\xe2\x82\xa0gh\xe2\xffjl", -1);
-  g_assert_cmpstr (r, ==, "\xe2\x82\xa0gh\xef\xbf\xbd\xef\xbf\xbdjl");
+  r = g_utf8_make_valid ("\u20A0gh\xE2\xFFjl", -1);
+  g_assert_cmpstr (r, ==, "\u20A0gh\uFFFD\uFFFDjl");
   g_free (r);
 
   /* invalid UTF8 without nul terminator followed by something unfortunate */
-  r = g_utf8_make_valid ("Bj\xc3\xb8", 3);
-  g_assert_cmpstr (r, ==, "Bj\xef\xbf\xbd");
+  r = g_utf8_make_valid ("Bj\u00F8", 3);
+  g_assert_cmpstr (r, ==, "Bj\uFFFD");
   g_free (r);
 
   /* invalid UTF8 with embedded nul */
-  r = g_utf8_make_valid ("\xe2\x82\xa0gh\xe2\x00jl", 9);
-  g_assert_cmpstr (r, ==, "\xe2\x82\xa0gh\xef\xbf\xbd\xef\xbf\xbdjl");
+  r = g_utf8_make_valid ("\u20A0gh\xE2\x00jl", 9);
+  g_assert_cmpstr (r, ==, "\u20A0gh\uFFFD\uFFFDjl");
   g_free (r);
 }
 
@@ -220,6 +236,7 @@ main (int   argc,
 {
   g_test_init (&argc, &argv, NULL);
 
+  g_test_add_func ("/utf8/universal-character-names", test_utf8_universal_character_names);
   g_test_add_func ("/utf8/strlen", test_utf8_strlen);
   g_test_add_func ("/utf8/strncpy", test_utf8_strncpy);
   g_test_add_func ("/utf8/strrchr", test_utf8_strrchr);
