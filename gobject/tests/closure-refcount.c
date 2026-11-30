@@ -327,6 +327,33 @@ test_closure_refcount (void)
   g_assert_true (test_data.seen_cleanup);
 }
 
+/* Test that a reference at the maximum of the 15-bit closure reference
+ * count emits a critical instead of wrapping the count around to 0 */
+static void
+test_closure_refcount_saturation (void)
+{
+  if (g_test_subprocess ())
+    {
+      GClosure *closure;
+      guint i;
+
+      closure = g_closure_new_simple (sizeof (GClosure), NULL);
+      g_closure_ref (closure);
+      g_closure_sink (closure);
+
+      /* Take the count from 1 to its maximum, then one more */
+      for (i = 1; i < (1 << 15) - 1; i++)
+        g_closure_ref (closure);
+      g_closure_ref (closure);
+
+      return;
+    }
+
+  g_test_trap_subprocess (NULL, 0, G_TEST_SUBPROCESS_DEFAULT);
+  g_test_trap_assert_failed ();
+  g_test_trap_assert_stderr ("*GClosure*saturation*");
+}
+
 int
 main (int argc,
       char *argv[])
@@ -334,6 +361,7 @@ main (int argc,
   g_test_init (&argc, &argv, NULL);
 
   g_test_add_func ("/closure/refcount", test_closure_refcount);
+  g_test_add_func ("/closure/refcount/saturation", test_closure_refcount_saturation);
 
   return g_test_run ();
 }

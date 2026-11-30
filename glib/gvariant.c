@@ -32,6 +32,7 @@
 #include <glib/gslice.h>
 #include <glib/ghash.h>
 #include <glib/gmem.h>
+#include <glib/grefcount.h>
 
 #include <string.h>
 
@@ -3222,7 +3223,7 @@ struct heap_builder
   GVariantBuilder builder;
   gsize magic;
 
-  gint ref_count;
+  grefcount ref_count;
 };
 
 #define GVSB(b)                  ((struct stack_builder *) (b))
@@ -3303,7 +3304,7 @@ g_variant_builder_new (const GVariantType *type)
   builder = (GVariantBuilder *) g_slice_new (struct heap_builder);
   g_variant_builder_init (builder, type);
   GVHB(builder)->magic = GVHB_MAGIC;
-  GVHB(builder)->ref_count = 1;
+  g_ref_count_init (&GVHB(builder)->ref_count);
 
   return builder;
 }
@@ -3327,7 +3328,7 @@ g_variant_builder_unref (GVariantBuilder *builder)
 {
   g_return_if_fail (is_valid_heap_builder (builder));
 
-  if (--GVHB(builder)->ref_count)
+  if (!g_ref_count_dec (&GVHB(builder)->ref_count))
     return;
 
   g_variant_builder_clear (builder);
@@ -3354,7 +3355,7 @@ g_variant_builder_ref (GVariantBuilder *builder)
 {
   g_return_val_if_fail (is_valid_heap_builder (builder), NULL);
 
-  GVHB(builder)->ref_count++;
+  g_ref_count_inc (&GVHB(builder)->ref_count);
 
   return builder;
 }
@@ -3951,7 +3952,7 @@ G_STATIC_ASSERT (sizeof (struct stack_dict) <= sizeof (GVariantDict));
 struct heap_dict
 {
   struct stack_dict dict;
-  gint ref_count;
+  grefcount ref_count;
   gsize magic;
 };
 
@@ -4039,7 +4040,7 @@ g_variant_dict_new (GVariant *from_asv)
   dict = g_malloc (sizeof (GVariantDict));
   g_variant_dict_init (dict, from_asv);
   GVHD(dict)->magic = GVHD_MAGIC;
-  GVHD(dict)->ref_count = 1;
+  g_ref_count_init (&GVHD(dict)->ref_count);
 
   return dict;
 }
@@ -4362,7 +4363,7 @@ g_variant_dict_ref (GVariantDict *dict)
 {
   g_return_val_if_fail (is_valid_heap_dict (dict), NULL);
 
-  GVHD(dict)->ref_count++;
+  g_ref_count_inc (&GVHD(dict)->ref_count);
 
   return dict;
 }
@@ -4386,7 +4387,7 @@ g_variant_dict_unref (GVariantDict *dict)
 {
   g_return_if_fail (is_valid_heap_dict (dict));
 
-  if (--GVHD(dict)->ref_count == 0)
+  if (g_ref_count_dec (&GVHD(dict)->ref_count))
     {
       g_variant_dict_clear (dict);
       g_free_sized (dict, sizeof (GVariantDict));

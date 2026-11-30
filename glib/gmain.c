@@ -498,6 +498,12 @@ g_main_context_ref (GMainContext *context)
   old_ref_count = g_atomic_int_add (&context->ref_count, 1);
   g_return_val_if_fail (old_ref_count > 0, NULL);
 
+  /* g_main_context_unref() handles resurrection with its own decrement
+   * loop, so keep the plain integer and report an increment from
+   * G_MAXINT here */
+  if (old_ref_count == G_MAXINT)
+    g_critical ("GMainContext %p: reference count has reached saturation", context);
+
   return context;
 }
 
@@ -1395,14 +1401,19 @@ static GMainContext *
 source_dup_main_context (GSource *source)
 {
   GMainContext *ret = NULL;
+  int old_ref_count = 0;
 
   g_rw_lock_reader_lock (&source_destroy_lock);
 
   ret = source->context;
   if (ret)
-    g_atomic_int_inc (&ret->ref_count);
+    old_ref_count = g_atomic_int_add (&ret->ref_count, 1);
 
   g_rw_lock_reader_unlock (&source_destroy_lock);
+
+  /* Report outside the lock, in case a log writer attaches a source */
+  if (old_ref_count == G_MAXINT)
+    g_critical ("GMainContext %p: reference count has reached saturation", ret);
 
   return ret;
 }
@@ -2484,13 +2495,18 @@ g_source_set_name_by_id (guint           tag,
 GSource *
 g_source_ref (GSource *source)
 {
-  int old_ref G_GNUC_UNUSED;
+  int old_ref;
   g_return_val_if_fail (source != NULL, NULL);
 
   old_ref = g_atomic_int_add (&source->ref_count, 1);
   /* We allow ref_count == 0 here to allow the dispose function to resurrect
    * the GSource if needed */
   g_return_val_if_fail (old_ref >= 0, NULL);
+
+  /* The ref_count field is a guint in the public struct, so it cannot be
+   * changed to a gatomicrefcount; report an increment from G_MAXINT here */
+  if (old_ref == G_MAXINT)
+    g_critical ("GSource %p: reference count has reached saturation", source);
 
   return source;
 }
