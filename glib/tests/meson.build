@@ -274,6 +274,7 @@ if host_machine.system() == 'windows'
     'win32-private' : {
       'dependencies' : [winsock2],
     },
+    'win32-locale-private' : {},
     'win32-helper-path-private' : {
       'source' : 'win32-helper-path.c',
     },

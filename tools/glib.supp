@@ -1118,6 +1118,17 @@
 	fun:g_dbus_error_quark
 }
 
+# name_from_crt_locked() keeps a table of the locale names it has mapped
+# until the process exits.
+{
+	g_win32_locale_name_from_crt
+	Memcheck:Leak
+	match-leak-kinds:reachable,definite
+	fun:malloc
+	...
+	fun:g_win32_locale_name_from_crt
+}
+
 # g_win32_registry_get_os_dirs_w*() caches an array of strings that is allocated only once.
 {
 	g_win32_registry_get_os_dirs

@@ -43,6 +43,9 @@
 
 #include <winsock2.h>
 #include <windows.h>
+
+#include "gwin32locale.h"
+
 #ifndef G_WITH_CYGWIN
 #include <direct.h>
 #endif
@@ -105,23 +108,11 @@ g_win32_ftruncate (gint  fd,
  * Returns: newly-allocated locale name.
  **/
 
-#ifndef SUBLANG_SERBIAN_LATIN_BA
-#define SUBLANG_SERBIAN_LATIN_BA 0x06
-#endif
-
 gchar *
 g_win32_getlocale (void)
 {
-  gchar *result;
-  LCID lcid;
-  LANGID langid;
+  wchar_t name[LOCALE_NAME_MAX_LENGTH];
   const gchar *ev;
-  gint primary, sub;
-  WCHAR iso639[10];
-  gchar *iso639_utf8;
-  WCHAR iso3166[10];
-  gchar *iso3166_utf8;
-  const gchar *script = NULL;
 
   /* Let the user override the system settings through environment
    * variables, as on POSIX systems. Note that in GTK applications
@@ -133,64 +124,10 @@ g_win32_getlocale (void)
       || ((ev = g_getenv ("LANG")) != NULL && ev[0] != '\0'))
     return g_strdup (ev);
 
-  lcid = GetThreadLocale ();
-
-  if (!GetLocaleInfoW (lcid, LOCALE_SISO639LANGNAME, iso639, sizeof (iso639)) ||
-      !GetLocaleInfoW (lcid, LOCALE_SISO3166CTRYNAME, iso3166, sizeof (iso3166)))
+  if (LCIDToLocaleName (GetThreadLocale (), name, LOCALE_NAME_MAX_LENGTH, 0) <= 1)
     return g_strdup ("C");
-  
-  /* Strip off the sorting rules, keep only the language part.  */
-  langid = LANGIDFROMLCID (lcid);
 
-  /* Split into language and territory part.  */
-  primary = PRIMARYLANGID (langid);
-  sub = SUBLANGID (langid);
-
-  /* Handle special cases */
-  switch (primary)
-    {
-    case LANG_AZERI:
-      switch (sub)
-        {
-        case SUBLANG_AZERI_LATIN:
-          script = "@Latn";
-          break;
-        case SUBLANG_AZERI_CYRILLIC:
-          script = "@Cyrl";
-          break;
-        }
-      break;
-    case LANG_SERBIAN:          /* LANG_CROATIAN == LANG_SERBIAN */
-      switch (sub)
-        {
-        case SUBLANG_SERBIAN_LATIN:
-        case 0x06: /* Serbian (Latin) - Bosnia and Herzegovina */
-          script = "@Latn";
-          break;
-        }
-      break;
-    case LANG_UZBEK:
-      switch (sub)
-        {
-        case SUBLANG_UZBEK_LATIN:
-          script = "@Latn";
-          break;
-        case SUBLANG_UZBEK_CYRILLIC:
-          script = "@Cyrl";
-          break;
-        }
-      break;
-    }
-
-  iso639_utf8 = g_utf16_to_utf8 (iso639, -1, NULL, NULL, NULL);
-  iso3166_utf8 = g_utf16_to_utf8 (iso3166, -1, NULL, NULL, NULL);
-
-  result = g_strconcat (iso639_utf8, "_", iso3166_utf8, script, NULL);
-
-  g_free (iso3166_utf8);
-  g_free (iso639_utf8);
-
-  return result;
+  return g_win32_locale_name_to_posix (name);
 }
 
 /**

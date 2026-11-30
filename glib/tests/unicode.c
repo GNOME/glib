@@ -531,7 +531,7 @@ test_turkish_strupdown (void)
   LCID old_lcid;
 #endif
 
-  /* interferes with g_win32_getlocale() */
+  /* the environment takes precedence over the C runtime locale */
   save_and_clear_env ("LC_ALL", &old_lc_all);
   save_and_clear_env ("LC_MESSAGES", &old_lc_messages);
   save_and_clear_env ("LANG", &old_lang);
@@ -633,7 +633,7 @@ test_casemap_and_casefold (void)
   old_lcid = GetThreadLocale ();
 #endif
 
-  /* interferes with g_win32_getlocale() */
+  /* the environment takes precedence over the C runtime locale */
   save_and_clear_env ("LC_ALL", &old_lc_all);
   save_and_clear_env ("LC_MESSAGES", &old_lc_messages);
   save_and_clear_env ("LANG", &old_lang);
