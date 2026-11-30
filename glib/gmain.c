@@ -498,6 +498,12 @@ g_main_context_ref (GMainContext *context)
   old_ref_count = g_atomic_int_add (&context->ref_count, 1);
   g_return_val_if_fail (old_ref_count > 0, NULL);
 
+  /* g_main_context_unref() handles resurrection with its own decrement
+   * loop, so keep the plain integer and report an increment from
+   * G_MAXINT here */
+  if (old_ref_count == G_MAXINT)
+    g_critical ("GMainContext %p: reference count has reached saturation", context);
+
   return context;
 }
 
@@ -1395,14 +1401,19 @@ static GMainContext *
 source_dup_main_context (GSource *source)
 {
   GMainContext *ret = NULL;
+  int old_ref_count = 0;
 
   g_rw_lock_reader_lock (&source_destroy_lock);
 
   ret = source->context;
   if (ret)
-    g_atomic_int_inc (&ret->ref_count);
+    old_ref_count = g_atomic_int_add (&ret->ref_count, 1);
 
   g_rw_lock_reader_unlock (&source_destroy_lock);
+
+  /* Report outside the lock, in case a log writer attaches a source */
+  if (old_ref_count == G_MAXINT)
+    g_critical ("GMainContext %p: reference count has reached saturation", ret);
 
   return ret;
 }
