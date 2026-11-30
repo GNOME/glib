@@ -1000,9 +1000,10 @@ gi_base_info_iterate_attributes (GIBaseInfo       *info,
  *
  * The container is the parent `GIBaseInfo`. For instance, the parent of a
  * [class@GIRepository.FunctionInfo] is an [class@GIRepository.ObjectInfo] or
- * [class@GIRepository.InterfaceInfo].
+ * [class@GIRepository.InterfaceInfo]. Top-level metadata entries do not have
+ * parents.
  *
- * Returns: (transfer none): the container
+ * Returns: (nullable) (transfer none): the container, or `NULL` if there is none
  * Since: 2.80
  */
 GIBaseInfo *
