@@ -1038,12 +1038,18 @@ handle_overwrite_open (const char    *filename,
     {
       char *dirname, *tmp_filename;
       int tmpfd;
+      int tmp_mode;
       
       dirname = g_path_get_dirname (filename);
       tmp_filename = g_build_filename (dirname, ".goutputstream-XXXXXX", NULL);
       g_free (dirname);
 
-      tmpfd = g_mkstemp_full (tmp_filename, (readable ? O_RDWR : O_WRONLY) | O_BINARY | O_CLOEXEC, mode);
+      if (!replace_destination_set)
+        tmp_mode = _g_stat_mode (&original_stat) & ~S_IFMT;
+      else
+        tmp_mode = mode;
+
+      tmpfd = g_mkstemp_full (tmp_filename, (readable ? O_RDWR : O_WRONLY) | O_BINARY | O_CLOEXEC, tmp_mode);
       if (tmpfd == -1)
         {
           g_free (tmp_filename);
