@@ -1748,8 +1748,8 @@ test_non_utf8_printf (void)
   if (skip_if_running_uninstalled())
     return;
 
-  setlocale (LC_ALL, "ja_JP.eucjp");
-  if (strstr (setlocale (LC_ALL, NULL), "ja_JP") == NULL)
+  if (setlocale (LC_ALL, "ja_JP.eucjp") == NULL ||
+      strstr (setlocale (LC_ALL, NULL), "ja_JP") == NULL)
     {
       g_test_skip ("locale ja_JP.eucjp not available, skipping non-UTF8 tests");
       return;
@@ -1982,8 +1982,7 @@ test_modifiers (void)
     { 23, 0, 0, "%OI", "૧૧" }, /* '11' */
     { 23, 0, 0, "%OM", "૦૦" }, /* '00' */
   };
-  /* The E modifier gives the same as no modifier in a locale without eras;
-   * %c and %x are in the locale of the platform, see below */
+  /* The E modifier gives the same as no modifier in a locale without eras */
   static const DateFormatTest en_GB_dates[] = {
     { 2009, 1, 1, "%C", "20" },
     { 2009, 1, 1, "%EC", "20" },
@@ -1996,74 +1995,78 @@ test_modifiers (void)
     { 1, 2, 3, "%X", "01:02:03" },
     { 1, 2, 3, "%EX", "01:02:03" },
   };
+  /* %c and %x come from the platform: the C library on macOS and Linux, the
+   * built-in formats when there is no nl_langinfo() */
+  static const DateFormatTest en_GB_platform_dates[] = {
+#if defined(__APPLE__)
+    /* macOS uses a figure space (U+2007) to pad the day */
+    { 2009, 1, 1, "%c", "thu \u20071 jan 00:00:00 2009" },
+    { 2009, 1, 1, "%Ec", "thu \u20071 jan 00:00:00 2009" },
+    { 2009, 1, 2, "%x", "02/01/2009" },
+    { 2009, 1, 2, "%Ex", "02/01/2009" },
+#elif !defined(HAVE_LANGINFO_TIME)
+    /* The built-in "%a %b %e %H:%M:%S %Y" and "%m/%d/%y"; %e is padded with
+     * a figure space (U+2007) */
+    { 2009, 1, 1, "%c", "thu jan \u20071 00:00:00 2009" },
+    { 2009, 1, 1, "%Ec", "thu jan \u20071 00:00:00 2009" },
+    { 2009, 1, 2, "%x", "01/02/09" },
+    { 2009, 1, 2, "%Ex", "01/02/09" },
+#else
+    { 2009, 1, 1, "%c", "thu 01 jan 2009 00:00:00 utc" },
+    { 2009, 1, 1, "%Ec", "thu 01 jan 2009 00:00:00 utc" },
+    { 2009, 1, 2, "%x", "02/01/09" },
+    { 2009, 1, 2, "%Ex", "02/01/09" },
+#endif
+  };
   static const struct
   {
     const char *locale;
+    gboolean needs_outdigit;
     const DateFormatTest *dates;
     gsize n_dates;
     const TimeFormatTest *times;
     gsize n_times;
-  } digit_tests[] = {
-    { "fa_IR", fa_IR_dates, G_N_ELEMENTS (fa_IR_dates), fa_IR_times, G_N_ELEMENTS (fa_IR_times) },
-    { "gu_IN", gu_IN_dates, G_N_ELEMENTS (gu_IN_dates), gu_IN_times, G_N_ELEMENTS (gu_IN_times) },
+    const DateFormatTest *platform_dates;
+    gsize n_platform_dates;
+  } locale_tests[] = {
+    { "fa_IR", TRUE, fa_IR_dates, G_N_ELEMENTS (fa_IR_dates), fa_IR_times, G_N_ELEMENTS (fa_IR_times), NULL, 0 },
+    { "gu_IN", TRUE, gu_IN_dates, G_N_ELEMENTS (gu_IN_dates), gu_IN_times, G_N_ELEMENTS (gu_IN_times), NULL, 0 },
+    { "en_GB", FALSE, en_GB_dates, G_N_ELEMENTS (en_GB_dates), en_GB_times, G_N_ELEMENTS (en_GB_times),
+      en_GB_platform_dates, G_N_ELEMENTS (en_GB_platform_dates) },
   };
+#ifdef HAVE_LANGINFO_OUTDIGIT
+  const gboolean have_outdigit = TRUE;
+#else
+  const gboolean have_outdigit = FALSE;
+#endif
+
   check_dates (dates, G_N_ELEMENTS (dates));
   check_times (times, G_N_ELEMENTS (times));
 
-  for (gsize i = 0; i < G_N_ELEMENTS (digit_tests); i++)
+  for (gsize i = 0; i < G_N_ELEMENTS (locale_tests); i++)
     {
-      gchar *name = g_strconcat (digit_tests[i].locale, ".utf-8", NULL);
+      const char *locale = locale_tests[i].locale;
+      gchar *name = g_strconcat (locale, ".utf-8", NULL);
 
       setlocale (LC_ALL, name);
       g_free (name);
-#ifdef HAVE_LANGINFO_OUTDIGIT
-      if (strstr (setlocale (LC_ALL, NULL), digit_tests[i].locale) != NULL)
+
+      if (strstr (setlocale (LC_ALL, NULL), locale) == NULL)
         {
-          check_dates (digit_tests[i].dates, digit_tests[i].n_dates);
-          check_times (digit_tests[i].times, digit_tests[i].n_times);
+          g_test_skip ("locale not available, skipping modifier tests");
+          continue;
         }
-      else
-        g_test_skip ("locale not available, skipping O modifier tests");
-#else
-      g_test_skip ("langinfo not available, skipping O modifier tests");
-#endif
+
+      if (locale_tests[i].needs_outdigit && !have_outdigit)
+        {
+          g_test_skip ("langinfo not available, skipping O modifier tests");
+          continue;
+        }
+
+      check_dates (locale_tests[i].dates, locale_tests[i].n_dates);
+      check_times (locale_tests[i].times, locale_tests[i].n_times);
+      check_dates (locale_tests[i].platform_dates, locale_tests[i].n_platform_dates);
     }
-
-  setlocale (LC_ALL, "en_GB.utf-8");
-  if (strstr (setlocale (LC_ALL, NULL), "en_GB") != NULL)
-    {
-      check_dates (en_GB_dates, G_N_ELEMENTS (en_GB_dates));
-      check_times (en_GB_times, G_N_ELEMENTS (en_GB_times));
-
-
-#if defined(__APPLE__)
-      /* macOS uses U+2007 FIGURE SPACE to pad the day */
-      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu \u20071 jan 00:00:00 2009");
-      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu \u20071 jan 00:00:00 2009");
-#elif !defined(HAVE_LANGINFO_TIME)
-      /* Without nl_langinfo() the built-in "%a %b %e %H:%M:%S %Y" format is
-       * used, where %e is padded with U+2007 FIGURE SPACE */
-      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu jan \u20071 00:00:00 2009");
-      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu jan \u20071 00:00:00 2009");
-#else
-      TEST_PRINTF_DATE (2009, 1, 1, "%c", "thu 01 jan 2009 00:00:00 utc");
-      TEST_PRINTF_DATE (2009, 1, 1, "%Ec", "thu 01 jan 2009 00:00:00 utc");
-#endif
-
-#if defined(__APPLE__)
-      TEST_PRINTF_DATE (2009, 1, 2, "%x", "02/01/2009");
-      TEST_PRINTF_DATE (2009, 1, 2, "%Ex", "02/01/2009");
-#elif !defined(HAVE_LANGINFO_TIME)
-      /* Built-in "%m/%d/%y" format used without nl_langinfo() */
-      TEST_PRINTF_DATE (2009, 1, 2, "%x", "01/02/09");
-      TEST_PRINTF_DATE (2009, 1, 2, "%Ex", "01/02/09");
-#else
-      TEST_PRINTF_DATE (2009, 1, 2, "%x", "02/01/09");
-      TEST_PRINTF_DATE (2009, 1, 2, "%Ex", "02/01/09");
-#endif
-    }
-  else
-    g_test_skip ("locale en_GB not available, skipping E modifier tests");
 }
 
 typedef struct
