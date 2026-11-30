@@ -1852,6 +1852,24 @@ void
                     }
                 }
             }
+
+#ifdef G_OS_WIN32
+          /* On Windows GIO keeps the keyring of the D-Bus authentication in the
+           * profile folder of the user, and not in the home directory, so give
+           * the tests a keyring of their own. */
+            {
+              gchar *keyring_dir = g_build_filename (test_isolate_dirs_tmpdir,
+                                                     "dbus-keyrings", NULL);
+
+              if (!g_setenv ("G_DBUS_COOKIE_SHA1_KEYRING_DIR", keyring_dir, TRUE))
+                {
+                  g_printerr ("%s: Failed to set environment variable ‘%s’\n",
+                              (*argv)[0], "G_DBUS_COOKIE_SHA1_KEYRING_DIR");
+                  exit (1);
+                }
+              g_free (keyring_dir);
+            }
+#endif
         }
 
       /* Cache this for the remainder of this process’ lifetime. */
