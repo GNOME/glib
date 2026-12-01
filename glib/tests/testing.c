@@ -2938,6 +2938,56 @@ test_init_no_argv0 (void)
   g_ptr_array_unref (argv);
 }
 
+/* The locale of the C library is saved before and restored after each test
+ * case, so the second test checks what the first one left behind. */
+static char *locale_restore_all = NULL;
+static char *locale_restore_numeric = NULL;
+
+static void
+test_locale_restore_change (void)
+{
+  const char *candidates[] = { "C.UTF-8", "en_US.UTF-8", "de_DE.UTF-8", "German", "C" };
+  gsize i;
+
+  g_test_summary ("Change the locale of one category, to be checked by the next test");
+
+  locale_restore_all = g_strdup (setlocale (LC_ALL, NULL));
+  locale_restore_numeric = g_strdup (setlocale (LC_NUMERIC, NULL));
+
+  for (i = 0; i < G_N_ELEMENTS (candidates); i++)
+    {
+      if (g_strcmp0 (locale_restore_numeric, candidates[i]) != 0 &&
+          setlocale (LC_NUMERIC, candidates[i]) != NULL)
+        {
+          /* LC_ALL is now a mix of two locales */
+          g_assert_cmpstr (setlocale (LC_ALL, NULL), !=, locale_restore_all);
+          return;
+        }
+    }
+
+  g_clear_pointer (&locale_restore_all, g_free);
+  g_clear_pointer (&locale_restore_numeric, g_free);
+  g_test_skip ("No other locale available");
+}
+
+static void
+test_locale_restore_check (void)
+{
+  g_test_summary ("Check that the locale changed by the previous test was restored");
+
+  if (locale_restore_all == NULL)
+    {
+      g_test_skip ("The locale was not changed");
+      return;
+    }
+
+  g_assert_cmpstr (setlocale (LC_NUMERIC, NULL), ==, locale_restore_numeric);
+  g_assert_cmpstr (setlocale (LC_ALL, NULL), ==, locale_restore_all);
+
+  g_clear_pointer (&locale_restore_all, g_free);
+  g_clear_pointer (&locale_restore_numeric, g_free);
+}
+
 int
 main (int   argc,
       char *argv[])
@@ -3052,6 +3102,9 @@ main (int   argc,
   g_test_add_func ("/tap/subtest/error-and-pass", test_tap_subtest_error_and_pass);
 
   g_test_add_func ("/init/no_argv0", test_init_no_argv0);
+
+  g_test_add_func ("/misc/locale-restore/change", test_locale_restore_change);
+  g_test_add_func ("/misc/locale-restore/check", test_locale_restore_check);
 
   ret = g_test_run ();
 

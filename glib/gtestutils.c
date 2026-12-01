@@ -33,6 +33,7 @@
 #ifdef HAVE_FTW_H
 #include <ftw.h>
 #endif
+#include <locale.h>
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -2350,6 +2351,10 @@ g_test_get_root (void)
  *
  * The toplevel suite can be retrieved with [func@GLib.test_get_root].
  *
+ * Since GLib 2.92, the locale of the C library (see [`setlocale()`](man:setlocale(3))) is
+ * restored after each test case, each category on its own, so a test can
+ * change it without affecting the next ones.
+ *
  * Similar to [func@GLib.test_run_suite], the test cases to be run are
  * filtered according to test path arguments (`-p testpath` and `-s testpath`)
  * as parsed by [func@GLib.test_init]. [func@GLib.test_run_suite] or
@@ -3081,6 +3086,57 @@ test_has_prefix (gconstpointer a,
 static gboolean test_should_run (const char *test_path,
                                  const char *cmp_path);
 
+/* The categories of setlocale() are restored one by one: a test can change
+ * some of them, such as LC_TIME or LC_MESSAGES, and not the others.  These are
+ * the ones of the C standard, which the C runtime of Windows supports (not
+ * LC_MESSAGES: its setlocale() terminates the process on it), and the ones that
+ * POSIX and glibc add. */
+static const int test_locale_categories[] =
+{
+  LC_CTYPE, LC_NUMERIC, LC_TIME, LC_COLLATE, LC_MONETARY,
+#if defined (LC_MESSAGES) && !defined (G_OS_WIN32)
+  LC_MESSAGES,
+#endif
+#ifdef LC_PAPER
+  LC_PAPER,
+#endif
+#ifdef LC_NAME
+  LC_NAME,
+#endif
+#ifdef LC_ADDRESS
+  LC_ADDRESS,
+#endif
+#ifdef LC_TELEPHONE
+  LC_TELEPHONE,
+#endif
+#ifdef LC_MEASUREMENT
+  LC_MEASUREMENT,
+#endif
+#ifdef LC_IDENTIFICATION
+  LC_IDENTIFICATION,
+#endif
+};
+
+static void
+test_save_locales (char *locales[G_N_ELEMENTS (test_locale_categories)])
+{
+  for (size_t i = 0; i < G_N_ELEMENTS (test_locale_categories); i++)
+    locales[i] = g_strdup (setlocale (test_locale_categories[i], NULL));
+}
+
+/* Leaves a category alone if the test did not change it */
+static void
+test_restore_locales (char *locales[G_N_ELEMENTS (test_locale_categories)])
+{
+  for (size_t i = 0; i < G_N_ELEMENTS (test_locale_categories); i++)
+    {
+      if (locales[i] != NULL &&
+          g_strcmp0 (setlocale (test_locale_categories[i], NULL), locales[i]) != 0)
+        setlocale (test_locale_categories[i], locales[i]);
+      g_free (locales[i]);
+    }
+}
+
 static gboolean
 test_case_run (GTestCase  *tc,
                const char *test_run_name,
@@ -3112,6 +3168,8 @@ test_case_run (GTestCase  *tc,
       GTimer *test_run_timer = g_timer_new();
       long double largs[G_TEST_CASE_LARGS_MAX];
       void *fixture;
+      char *old_locales[G_N_ELEMENTS (test_locale_categories)];
+      test_save_locales (old_locales);
       g_test_log (G_TEST_LOG_START_CASE, test_run_name, NULL, 0, NULL);
       test_run_forks = 0;
       test_run_success = G_TEST_RUN_SUCCESS;
@@ -3155,6 +3213,9 @@ test_case_run (GTestCase  *tc,
 
           test_rm_isolate_dirs ();
         }
+
+      test_restore_locales (old_locales);
+
       success = test_run_success;
       test_run_success = G_TEST_RUN_FAILURE;
       largs[G_TEST_CASE_LARGS_RESULT] = success; /* OK */
