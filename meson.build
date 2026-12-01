@@ -5,12 +5,12 @@ project('glib', 'c',
   default_options : [
     'buildtype=debugoptimized',
     'warning_level=3',
-    # FIXME: After https://github.com/mesonbuild/meson/issues/13639 is
-    # fixed, change this to
-    # meson.version().version_compare('>=FIXED_MESON_VERSION') ? 'c_std=gnu11,c11' : 'c_std=gnu11'
-    # to avoid a warning on MSVC.
+  # https://github.com/mesonbuild/meson/issues/13639
+  ] + (meson.version().version_compare('>=1.8.0') ? [
+    'c_std=gnu11,c11',
+  ] : [
     'c_std=gnu11',
-  ]
+  ])
 )
 
 fs = import('fs')
