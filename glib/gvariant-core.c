@@ -1508,7 +1508,7 @@ g_variant_is_normal_form (GVariant *value)
   if (value->state & STATE_SERIALISED)
     {
       if (g_variant_serialised_is_normal (g_variant_to_serialised (value)))
-        value->state |= STATE_TRUSTED;
+        g_atomic_int_or ((guint *) &value->state, STATE_TRUSTED);
     }
   else
     {
@@ -1519,7 +1519,7 @@ g_variant_is_normal_form (GVariant *value)
         normal &= g_variant_is_normal_form (value->contents.tree.children[i]);
 
       if (normal)
-        value->state |= STATE_TRUSTED;
+        g_atomic_int_or ((guint *) &value->state, STATE_TRUSTED);
     }
 
   g_variant_unlock (value);
