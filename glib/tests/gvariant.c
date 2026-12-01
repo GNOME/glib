@@ -6210,6 +6210,193 @@ test_g_variant_type_hash (void)
                    g_variant_type_hash ((const GVariantType *)mas));
 }
 
+/* A minimal reusable barrier, so threads in the test below can be released
+ * together and block (rather than spin) between rounds. */
+typedef struct
+{
+  GMutex mutex;
+  GCond cond;
+  unsigned int n_threads;
+  unsigned int n_waiting;
+  unsigned int generation;
+} TestBarrier;
+
+static void
+test_barrier_init (TestBarrier  *barrier,
+                   unsigned int  n_threads)
+{
+  g_mutex_init (&barrier->mutex);
+  g_cond_init (&barrier->cond);
+  barrier->n_threads = n_threads;
+  barrier->n_waiting = 0;
+  barrier->generation = 0;
+}
+
+static void
+test_barrier_clear (TestBarrier *barrier)
+{
+  g_assert (barrier->n_waiting == 0);
+  g_mutex_clear (&barrier->mutex);
+  g_cond_clear (&barrier->cond);
+}
+
+static void
+test_barrier_wait (TestBarrier *barrier)
+{
+  unsigned int generation;
+
+  g_mutex_lock (&barrier->mutex);
+  generation = barrier->generation;
+
+  if (++barrier->n_waiting == barrier->n_threads)
+    {
+      barrier->n_waiting = 0;
+      barrier->generation++;
+      g_cond_broadcast (&barrier->cond);
+    }
+  else
+    {
+      while (generation == barrier->generation)
+        g_cond_wait (&barrier->cond, &barrier->mutex);
+    }
+
+  g_mutex_unlock (&barrier->mutex);
+}
+
+typedef struct
+{
+  TestBarrier start;
+  TestBarrier end;
+  GVariant *value;  /* (atomic) (nullable) (owned by leader) */
+  uint64_t end_time;
+  unsigned int n_rounds;
+} ConcurrentSerialisationGroup;
+
+static gpointer
+concurrent_serialisation_worker (gpointer user_data)
+{
+  ConcurrentSerialisationGroup *group = user_data;
+
+  while (TRUE)
+    {
+      GVariant *value;
+      const char *interface_name = NULL;
+      GVariant *changed_properties = NULL;
+      const char **invalidated_properties = NULL;
+
+      test_barrier_wait (&group->start);
+
+      value = g_atomic_pointer_get (&group->value);
+      if (value == NULL)
+        break;
+
+      /* The `&` conversions make g_variant_get() flatten @value, so both
+       * workers race to serialise the same tree-form value. This is the format
+       * string libnm uses on PropertiesChanged signal parameters. */
+      g_variant_get (value, "(&s@a{sv}^a&s)",
+                     &interface_name, &changed_properties, &invalidated_properties);
+      g_assert_cmpstr (interface_name, ==, "org.gtk.Test");
+      g_assert_cmpuint (g_variant_n_children (changed_properties), ==, 1);
+      g_assert_nonnull (invalidated_properties);
+      g_assert_null (invalidated_properties[0]);
+
+      g_variant_unref (changed_properties);
+      g_free (invalidated_properties);
+
+      test_barrier_wait (&group->end);
+    }
+
+  return NULL;
+}
+
+static gpointer
+concurrent_serialisation_leader (gpointer user_data)
+{
+  ConcurrentSerialisationGroup *group = user_data;
+  GThread *workers[2];
+  size_t i;
+
+  test_barrier_init (&group->start, G_N_ELEMENTS (workers) + 1);
+  test_barrier_init (&group->end, G_N_ELEMENTS (workers) + 1);
+
+  for (i = 0; i < G_N_ELEMENTS (workers); i++)
+    workers[i] = g_thread_new ("gvariant-serialise", concurrent_serialisation_worker, group);
+
+  while ((uint64_t) g_get_monotonic_time () < group->end_time)
+    {
+      GVariantBuilder builder;
+      GVariant *value;
+
+      /* Same shape as org.freedesktop.DBus.Properties.PropertiesChanged
+       * parameters. g_variant_new() builds it in tree form, like GDBus does
+       * when parsing a message body. */
+      g_variant_builder_init_static (&builder, G_VARIANT_TYPE ("a{sv}"));
+      g_variant_builder_add (&builder, "{sv}", "Strength", g_variant_new_byte (79));
+      value = g_variant_ref_sink (g_variant_new ("(s@a{sv}@as)",
+                                                 "org.gtk.Test",
+                                                 g_variant_builder_end (&builder),
+                                                 g_variant_new_strv (NULL, 0)));
+
+      g_atomic_pointer_set (&group->value, value);
+      test_barrier_wait (&group->start);
+      test_barrier_wait (&group->end);
+
+      g_variant_unref (value);
+      group->n_rounds++;
+    }
+
+  g_atomic_pointer_set (&group->value, NULL);
+  test_barrier_wait (&group->start);
+
+  for (i = 0; i < G_N_ELEMENTS (workers); i++)
+    g_thread_join (workers[i]);
+
+  test_barrier_clear (&group->start);
+  test_barrier_clear (&group->end);
+
+  return NULL;
+}
+
+/* Test that a tree-form GVariant can be serialised by one thread while another
+ * thread reads it. STATE_SERIALISED used to be set with a plain store, which
+ * the compiler could reorder before the stores to contents.serialised, so a
+ * concurrent lock-free reader could read tree.n_children as the data pointer
+ * and abort in g_variant_serialised_check().
+ *
+ * This is a race, so the test cannot reliably fail without the fix. It only
+ * shows up in optimised builds where the stores are reordered (seen with GCC
+ * -O2 -flto on x86_64). There, without the fix, about one in five runs with
+ * `-m slow` aborted. */
+static void
+test_concurrent_serialisation (void)
+{
+  ConcurrentSerialisationGroup groups[4];
+  GThread *leaders[G_N_ELEMENTS (groups)];
+  uint64_t duration = g_test_slow () ? 60 * G_USEC_PER_SEC : G_USEC_PER_SEC / 2;
+  unsigned int n_rounds = 0;
+  size_t i;
+
+  g_test_summary ("Test that serialising a GVariant is safe against concurrent readers");
+  g_test_bug ("https://gitlab.gnome.org/GNOME/glib/-/issues/4140");
+
+  for (i = 0; i < G_N_ELEMENTS (groups); i++)
+    {
+      groups[i].value = NULL;
+      groups[i].end_time = (uint64_t) g_get_monotonic_time () + duration;
+      groups[i].n_rounds = 0;
+      leaders[i] = g_thread_new ("gvariant-leader", concurrent_serialisation_leader, &groups[i]);
+    }
+
+  for (i = 0; i < G_N_ELEMENTS (groups); i++)
+    {
+      g_thread_join (leaders[i]);
+      n_rounds += groups[i].n_rounds;
+    }
+
+  g_test_message ("Completed %u rounds", n_rounds);
+  g_assert_cmpuint (n_rounds, >, 0);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -6334,6 +6521,9 @@ main (int argc, char **argv)
 
   g_test_add_func ("/gvarianttype/hash",
                    test_g_variant_type_hash);
+
+  g_test_add_func ("/gvariant/concurrent-serialisation",
+                   test_concurrent_serialisation);
 
   return g_test_run ();
 }
