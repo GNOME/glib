@@ -551,7 +551,11 @@ g_variant_ensure_serialised (GVariant *value)
       value->contents.serialised.bytes = bytes;
       value->contents.serialised.ordered_offsets_up_to = G_MAXSIZE;
       value->contents.serialised.checked_offsets_up_to = G_MAXSIZE;
-      value->state |= STATE_SERIALISED;
+      /* Readers check STATE_SERIALISED without holding the lock (see
+       * g_variant_is_serialised()), so it must only become visible after
+       * the contents.serialised fields above. A plain store could be
+       * reordered before them by the compiler or CPU. */
+      g_atomic_int_or ((guint *) &value->state, STATE_SERIALISED);
       TRACE(GLIB_VARIANT_END_SERIALISE(value, value->type_info));
     }
 }
