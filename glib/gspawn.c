@@ -418,7 +418,8 @@ g_spawn_async_with_pipes (const gchar          *working_directory,
  * 2. %G_SPAWN_LEAVE_DESCRIPTORS_OPEN is set, or we can use
  *    `posix_spawn_file_actions_addclosefrom_np()` and there are no FD mappings
  * 3. %G_SPAWN_SEARCH_PATH_FROM_ENVP is not set
- * 4. @working_directory is %NULL
+ * 4. @working_directory is %NULL, or we can use
+ *    `posix_spawn_file_actions_addchdir_np()`
  * 5. @child_setup is %NULL
  * 6. The program is of a recognised binary format, or has a shebang.
  *    Otherwise, GLib will have to execute the program through the
