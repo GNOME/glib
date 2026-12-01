@@ -1037,6 +1037,7 @@ read_ints (int      fd,
 static gboolean
 do_posix_spawn (const gchar * const *argv,
                 const gchar * const *envp,
+                const char          *working_directory,
                 gboolean             close_descriptors,
                 gboolean             search_path,
                 gboolean             stdout_to_null,
@@ -1068,6 +1069,9 @@ do_posix_spawn (const gchar * const *argv,
   g_assert (!close_descriptors || n_fds == 0);
 #ifndef HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCLOSEFROM_NP
   g_assert (!close_descriptors);
+#endif
+#ifndef HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR_NP
+  g_assert (working_directory == NULL);
 #endif
 
   if (*argv[0] == '\0')
@@ -1109,6 +1113,15 @@ do_posix_spawn (const gchar * const *argv,
   r = posix_spawn_file_actions_init (&file_actions);
   if (r != 0)
     goto out_free_spawnattr;
+
+#ifdef HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR_NP
+  if (working_directory != NULL)
+    {
+      r = posix_spawn_file_actions_addchdir_np (&file_actions, working_directory);
+      if (r != 0)
+        goto out_close_fds;
+    }
+#endif
 
   if (child_close_fds != NULL)
     {
@@ -1345,6 +1358,7 @@ fork_exec (gboolean              intermediate_child,
   gint *source_fds_copy = NULL;
 #ifdef POSIX_SPAWN_AVAILABLE
   gboolean can_close_descriptors = !close_descriptors;
+  gboolean can_chdir = working_directory == NULL;
   gboolean can_search_path;
   gboolean needs_standard_fd_relocation;
 #endif
@@ -1398,6 +1412,10 @@ fork_exec (gboolean              intermediate_child,
     can_close_descriptors = n_fds == 0;
 #endif
 
+#ifdef HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR_NP
+  can_chdir = TRUE;
+#endif
+
   needs_standard_fd_relocation =
       (IS_STD_FILENO (stdin_fd) && stdin_fd != STDIN_FILENO) ||
       (IS_STD_FILENO (stdout_fd) && stdout_fd != STDOUT_FILENO);
@@ -1413,7 +1431,7 @@ fork_exec (gboolean              intermediate_child,
         needs_standard_fd_relocation = TRUE;
     }
 
-  if (!intermediate_child && working_directory == NULL && can_close_descriptors &&
+  if (!intermediate_child && can_chdir && can_close_descriptors &&
       !search_path_from_envp && can_search_path && child_setup == NULL &&
       !needs_standard_fd_relocation)
     {
@@ -1423,6 +1441,7 @@ fork_exec (gboolean              intermediate_child,
 
       status = do_posix_spawn (argv,
                                envp,
+                               working_directory,
                                close_descriptors,
                                search_path,
                                stdout_to_null,
@@ -1442,9 +1461,10 @@ fork_exec (gboolean              intermediate_child,
 
       /* addclosefrom_np() may fail if close_range() or /proc/self/fd is
        * unavailable. We cannot distinguish that from an exec error, so
-       * retry with fork().
+       * retry with fork(). Likewise, retry with fork() after addchdir_np()
+       * to distinguish chdir errors from exec errors.
        */
-      if (status != ENOEXEC && !close_descriptors)
+      if (status != ENOEXEC && !close_descriptors && working_directory == NULL)
         {
           g_set_error (error,
                        G_SPAWN_ERROR,
@@ -1468,7 +1488,7 @@ fork_exec (gboolean              intermediate_child,
                     "GLib", "fork",
                     "posix_spawn avoided %s%s%s%s%s%s%s",
                     !intermediate_child ? "" : "(automatic reaping requested) ",
-                    working_directory == NULL ? "" : "(workdir specified) ",
+                    can_chdir ? "" : "(workdir specified) ",
                     can_close_descriptors ? "" : "(fd close requested) ",
                     !search_path_from_envp ? "" : "(using envp for search path) ",
                     can_search_path ? "" : "(using default search path) ",

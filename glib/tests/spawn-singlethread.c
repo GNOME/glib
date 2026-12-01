@@ -473,6 +473,55 @@ test_posix_spawn (void)
 }
 
 static void
+test_posix_spawn_chdir (void)
+{
+#ifdef G_OS_UNIX
+  GSpawnFlags flags = G_SPAWN_LEAVE_DESCRIPTORS_OPEN;
+  char *directory;
+  char *basename;
+  char *program;
+  char *output = NULL;
+  GError *error = NULL;
+  char *argv[] = { NULL, "working directory", NULL };
+  int wait_status = -1;
+
+  directory = g_path_get_dirname (echo_prog_path);
+  basename = g_path_get_basename (echo_prog_path);
+  /* Use a relative path so spawning the program also checks that the child
+   * changed directory before executing it.
+   */
+  program = g_build_filename (".", basename, NULL);
+  argv[0] = program;
+
+  g_assert_true (g_spawn_sync (directory, argv, NULL, flags, NULL, NULL,
+                               &output, NULL, &wait_status, &error));
+  g_assert_no_error (error);
+  g_assert_true (g_spawn_check_wait_status (wait_status, &error));
+  g_assert_no_error (error);
+  g_assert_cmpstr (output, ==, "working directory");
+
+#if defined (ENABLE_VALGRIND)
+  if (RUNNING_ON_VALGRIND)
+    g_test_message ("Skipping chdir failure check under Valgrind; see #4127");
+  else
+#endif
+    {
+      g_assert_false (g_spawn_sync ("", argv, NULL, flags, NULL, NULL,
+                                    NULL, NULL, NULL, &error));
+      g_assert_error (error, G_SPAWN_ERROR, G_SPAWN_ERROR_CHDIR);
+      g_clear_error (&error);
+    }
+
+  g_free (output);
+  g_free (program);
+  g_free (basename);
+  g_free (directory);
+#else
+  g_test_skip ("POSIX spawn is only available on Unix");
+#endif
+}
+
+static void
 test_spawn_script (void)
 {
   GError *error = NULL;
@@ -623,6 +672,7 @@ main (int   argc,
   g_test_add_func ("/gthread/spawn-script", test_spawn_script);
   g_test_add_func ("/gthread/spawn/nonexistent", test_spawn_nonexistent);
   g_test_add_func ("/gthread/spawn-posix-spawn", test_posix_spawn);
+  g_test_add_func ("/gthread/spawn-posix-spawn-chdir", test_posix_spawn_chdir);
   g_test_add_func ("/gthread/spawn/fd-assignment-clash", test_spawn_fd_assignment_clash);
 
   ret = g_test_run();
