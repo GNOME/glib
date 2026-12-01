@@ -1503,7 +1503,10 @@ g_variant_is_normal_form (GVariant *value)
   g_variant_lock (value);
 
   if (value->depth >= G_VARIANT_MAX_RECURSION_DEPTH)
-    return FALSE;
+    {
+      g_variant_unlock (value);
+      return FALSE;
+    }
 
   if (value->state & STATE_SERIALISED)
     {
