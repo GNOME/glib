@@ -779,9 +779,7 @@ vs2019-x64:
   script:
     # FIXME: These should use --wrap-mode=nodownload but the Windows CI machines
     # aren’t currently set up for that.
-    # FIXME: Use --meson-fatal-warnings once we've enabled c_std=gnu99,c99
-    # for the runner's Meson version.
-    - .gitlab-ci/test-msvc.bat --buildtype debug
+    - .gitlab-ci/test-msvc.bat ${MESON_COMMON_OPTIONS}
                                --wrap-mode=default
                                --python.platlibdir=C:\Python37\site-packages
                                --python.purelibdir=C:\Python37\site-packages
@@ -815,9 +813,7 @@ vs2019-x64-static:
   script:
     # FIXME: These should use --wrap-mode=nodownload but the Windows CI machines
     # aren’t currently set up for that.
-    # FIXME: Use --meson-fatal-warnings once we've enabled c_std=gnu99,c99
-    # for the runner's Meson version.
-    - .gitlab-ci/test-msvc.bat --buildtype debug
+    - .gitlab-ci/test-msvc.bat ${MESON_COMMON_OPTIONS}
                                --wrap-mode=default
                                --default-library=static
                                --python.platlibdir=C:\Python37\site-packages
