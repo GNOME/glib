@@ -388,7 +388,7 @@ test_auth_server_read_limit (void)
 
 typedef struct
 {
-  GSocketListener *listener;
+  int fd;
   GAsyncQueue *done_queue;
 } AuthReadLimitData;
 
@@ -396,15 +396,18 @@ static gpointer
 test_auth_client_read_limit_server_thread (gpointer user_data)
 {
   AuthReadLimitData *data = user_data;
+  GSocket *socket = NULL;
   GSocketConnection *connection;
   GOutputStream *output_stream;
   GError *error = NULL;
   gchar *response;
   gsize bytes_written;
 
-  connection = g_socket_listener_accept (data->listener, NULL, NULL, &error);
+  socket = g_socket_new_from_fd (data->fd, &error);
   g_assert_no_error (error);
+  connection = g_socket_connection_factory_create_connection (socket);
   g_assert_nonnull (connection);
+  g_clear_object (&socket);
 
   output_stream = g_io_stream_get_output_stream (G_IO_STREAM (connection));
   response = g_strdup_printf ("REJECTED %0*d\r\n", 5000, 0);
@@ -431,39 +434,32 @@ test_auth_client_read_limit_server_thread (gpointer user_data)
 static void
 test_auth_client_read_limit (void)
 {
-  GSocketListener *listener;
-  GSocketClient *socket_client;
+  GSocket *socket = NULL;
   GSocketConnection *socket_connection;
   GDBusConnection *connection;
   GThread *server_thread;
   AuthReadLimitData data;
+  int sv[2];
   GError *error = NULL;
-  guint16 port;
 
   g_test_summary ("Test that GDBus clients limit the lengths of reads they do "
                   "during authentication");
 
-  listener = g_socket_listener_new ();
-  port = g_socket_listener_add_any_inet_port (listener, NULL, &error);
+  g_assert_cmpint (socketpair (AF_UNIX, SOCK_STREAM, 0, sv), ==, 0);
+
+  socket = g_socket_new_from_fd (sv[0], &error);
   g_assert_no_error (error);
-  g_assert_cmpuint (port, !=, 0);
+  socket_connection = g_socket_connection_factory_create_connection (socket);
+  g_assert_nonnull (socket_connection);
+  g_clear_object (&socket);
 
   /* Set up synchronization between the client and server threads. */
-  data.listener = listener;
+  data.fd = sv[1];
   data.done_queue = g_async_queue_new ();
 
   server_thread = g_thread_new ("gdbus-auth-server",
                                 test_auth_client_read_limit_server_thread,
                                 &data);
-
-  socket_client = g_socket_client_new ();
-  socket_connection = g_socket_client_connect_to_host (socket_client,
-                                                       "localhost",
-                                                       port,
-                                                       NULL,
-                                                       &error);
-  g_assert_no_error (error);
-  g_assert_nonnull (socket_connection);
 
   connection = g_dbus_connection_new_sync (G_IO_STREAM (socket_connection),
                                            NULL,
@@ -482,12 +478,9 @@ test_auth_client_read_limit (void)
 
   g_clear_error (&error);
   g_clear_object (&socket_connection);
-  g_clear_object (&socket_client);
 
   g_thread_join (server_thread);
   g_async_queue_unref (data.done_queue);
-
-  g_clear_object (&listener);
 }
 
 /* ---------------------------------------------------------------------------------------------------- */
