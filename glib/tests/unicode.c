@@ -525,7 +525,7 @@ test_turkish_strupdown (void)
                     "\u0307"  /* U+0307 COMBINING DOT ABOVE */
                     "\u0131"  /* U+0131 LATIN SMALL LETTER DOTLESS I */
                     "\u0130"; /* U+0130 LATIN CAPITAL LETTER I WITH DOT ABOVE */
-  char *oldlocale;
+  gboolean locale_set;
   char *old_lc_all, *old_lc_messages, *old_lang;
 
   /* the environment takes precedence over the C runtime locale */
@@ -533,13 +533,13 @@ test_turkish_strupdown (void)
   save_and_clear_env ("LC_MESSAGES", &old_lc_messages);
   save_and_clear_env ("LANG", &old_lang);
 
-  oldlocale = g_strdup (setlocale (LC_ALL, "tr_TR"));
+  locale_set = setlocale (LC_ALL, "tr_TR") != NULL;
 #ifdef G_OS_WIN32
   /* "tr_TR" is only known to the UCRT, "Turkish" to every C runtime */
-  if (oldlocale == NULL)
-    oldlocale = g_strdup (setlocale (LC_ALL, "Turkish"));
+  if (!locale_set)
+    locale_set = setlocale (LC_ALL, "Turkish") != NULL;
 #endif
-  if (oldlocale == NULL)
+  if (!locale_set)
     {
       g_test_skip ("locale tr_TR not available");
       goto out;
@@ -563,9 +563,6 @@ test_turkish_strupdown (void)
   g_free (str_down);
 
 out:
-  if (oldlocale != NULL)
-    setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
   if (old_lc_all)
     g_setenv ("LC_ALL", old_lc_all, TRUE);
   if (old_lc_messages)
@@ -2098,7 +2095,6 @@ static void
 test_strupdown_length (void)
 {
   char *result;
-  char *oldlocale;
   char *old_lc_all, *old_lc_messages, *old_lang;
 
   /* U+0345 COMBINING GREEK YPOGEGRAMMENI triggers append_mark() in strup.
@@ -2117,36 +2113,28 @@ test_strupdown_length (void)
    * combining dot is within max_len.  With max_len=1 the dot is past
    * the limit, so I should become U+0131 LATIN SMALL LETTER DOTLESS I instead of i.
    */
-  oldlocale = g_strdup (setlocale (LC_ALL, "tr_TR"));
-  if (oldlocale != NULL)
+  if (setlocale (LC_ALL, "tr_TR") != NULL)
     {
       result = g_utf8_strdown ("I\u0307", 1);
       g_assert_cmpstr (result, ==, "\u0131");
       g_free (result);
-
-      setlocale (LC_ALL, oldlocale);
     }
   else
     g_test_message ("locale tr_TR not available, skipping Turkic test");
-  g_free (oldlocale);
 
   /* Lithuanian locale: I + COMBINING ACUTE ACCENT (class 230) makes
    * has_more_above() return TRUE and inserts a dot above.  With
    * max_len=1 the accent is past the limit, so the result should be
    * just a plain lowercase 'i'.
    */
-  oldlocale = g_strdup (setlocale (LC_ALL, "lt_LT"));
-  if (oldlocale != NULL)
+  if (setlocale (LC_ALL, "lt_LT") != NULL)
     {
       result = g_utf8_strdown ("I\u0301", 1);
       g_assert_cmpstr (result, ==, "i");
       g_free (result);
-
-      setlocale (LC_ALL, oldlocale);
     }
   else
     g_test_message ("locale lt_LT not available, skipping Lithuanian test");
-  g_free (oldlocale);
 
   if (old_lc_all)
     g_setenv ("LC_ALL", old_lc_all, TRUE);

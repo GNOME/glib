@@ -798,7 +798,6 @@ static void
 test_locale_string (void)
 {
   GKeyFile *keyfile;
-  gchar *old_locale;
 
   const gchar *data =
     "[valid]\n"
@@ -825,7 +824,6 @@ test_locale_string (void)
 
   /* now test that translations are thrown away */
 
-  old_locale = g_strdup (setlocale (LC_ALL, NULL));
   g_setenv ("LANGUAGE", "de", TRUE);
   setlocale (LC_ALL, "");
 
@@ -841,12 +839,8 @@ test_locale_string (void)
 
   g_key_file_free (keyfile);
 
-  setlocale (LC_ALL, old_locale);
-  g_free (old_locale);
-
   /* test that C locale is handled properly (as gettext does) */
 
-  old_locale = g_strdup (setlocale (LC_ALL, NULL));
   keyfile = load_data (data, G_KEY_FILE_KEEP_TRANSLATIONS);
 
   g_key_file_set_locale_string (keyfile, "valid", "key1", "C", "v1_C");
@@ -875,8 +869,6 @@ test_locale_string (void)
   check_string_locale_value (keyfile, "valid", "key1", NULL, "de");
 
   g_key_file_free (keyfile);
-  setlocale (LC_ALL, old_locale);
-  g_free (old_locale);
 }
 
 static void
@@ -884,7 +876,6 @@ test_locale_string_multiple_loads (void)
 {
   GKeyFile *keyfile = NULL;
   GError *local_error = NULL;
-  gchar *old_locale = NULL;
   guint i;
   const gchar *data =
     "[valid]\n"
@@ -899,7 +890,6 @@ test_locale_string_multiple_loads (void)
   g_test_summary ("Check that loading with translations multiple times works");
   g_test_bug ("https://gitlab.gnome.org/GNOME/glib/-/issues/2361");
 
-  old_locale = g_strdup (setlocale (LC_ALL, NULL));
   g_setenv ("LANGUAGE", "de", TRUE);
   setlocale (LC_ALL, "");
 
@@ -916,9 +906,6 @@ test_locale_string_multiple_loads (void)
     }
 
   g_key_file_free (keyfile);
-
-  setlocale (LC_ALL, old_locale);
-  g_free (old_locale);
 }
 
 static void

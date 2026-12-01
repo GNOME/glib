@@ -1745,24 +1745,18 @@ test_GDateTime_printf (void)
 static void
 test_non_utf8_printf (void)
 {
-  gchar *oldlocale;
-
   if (skip_if_running_uninstalled())
     return;
 
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
   setlocale (LC_ALL, "ja_JP.eucjp");
   if (strstr (setlocale (LC_ALL, NULL), "ja_JP") == NULL)
     {
       g_test_skip ("locale ja_JP.eucjp not available, skipping non-UTF8 tests");
-      g_free (oldlocale);
       return;
     }
   if (g_get_charset (NULL))
     {
       g_test_skip ("locale ja_JP.eucjp may be available, but glib seems to think that it's equivalent to UTF-8, skipping non-UTF-8 tests. This is a known issue on Darwin");
-      setlocale (LC_ALL, oldlocale);
-      g_free (oldlocale);
       return;
     }
 
@@ -1835,9 +1829,6 @@ test_non_utf8_printf (void)
   TEST_PRINTF ("%Ey", "09");
   TEST_PRINTF ("%EY", "2009");
 #endif
-
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 }
 
 /* Checks that it is possible to use format string that
@@ -1845,7 +1836,6 @@ test_non_utf8_printf (void)
 static void
 test_format_unrepresentable (void)
 {
-  gchar *oldlocale = g_strdup (setlocale (LC_ALL, NULL));
   setlocale (LC_ALL, "POSIX");
 
   TEST_PRINTF ("ąśćł", "ąśćł");
@@ -1858,16 +1848,11 @@ test_format_unrepresentable (void)
     TEST_PRINTF_TIME (23, 15, 0, "%H∶%M", "23∶15");
   else
     g_test_skip ("locale pl_PL.ISO-8859-2 not available, skipping test");
-
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 }
 
 static void
 test_modifiers (void)
 {
-  gchar *oldlocale;
-
   TEST_PRINTF_DATE (2009, 1,  1,  "%d", "01");
   TEST_PRINTF_DATE (2009, 1,  1, "%_d", " 1");
   TEST_PRINTF_DATE (2009, 1,  1, "%-d", "1");
@@ -1950,8 +1935,6 @@ test_modifiers (void)
   TEST_PRINTF_TIME (1, 0, 0, "%^P", "AM");
   TEST_PRINTF_TIME (1, 0, 0, "%#P", "am");
 
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
-
   setlocale (LC_ALL, "fa_IR.utf-8");
 #ifdef HAVE_LANGINFO_OUTDIGIT
   if (strstr (setlocale (LC_ALL, NULL), "fa_IR") != NULL)
@@ -2033,9 +2016,6 @@ test_modifiers (void)
     }
   else
     g_test_skip ("locale en_GB not available, skipping E modifier tests");
-
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 }
 
 /* Test that the `O` modifier for g_date_time_format() works with %B, %b and %h;
@@ -2043,14 +2023,10 @@ test_modifiers (void)
 static void
 test_month_names (void)
 {
-  gchar *oldlocale;
-
   g_test_bug ("http://bugzilla.gnome.org/749206");
 
   if (skip_if_running_uninstalled())
     return;
-
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
 
   /* Make sure that nothing has been changed in western European languages.  */
   setlocale (LC_ALL, "en_GB.utf-8");
@@ -2183,9 +2159,6 @@ test_month_names (void)
     }
   else
     g_test_skip ("locale ru_RU not available, skipping Russian month names test");
-
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 }
 
 static void
@@ -2377,14 +2350,10 @@ static void
 test_date_time_eras_japan (void)
 {
 #if defined(HAVE_LANGINFO_ERA) && (G_BYTE_ORDER == G_LITTLE_ENDIAN || GLIB_SIZEOF_VOID_P == 4)
-  gchar *oldlocale;
-
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
   setlocale (LC_ALL, "ja_JP.utf-8");
   if (strstr (setlocale (LC_ALL, NULL), "ja_JP") == NULL)
     {
       g_test_skip ("locale ja_JP.utf-8 not available, skipping Japanese era tests");
-      g_free (oldlocale);
       return;
     }
 
@@ -2412,9 +2381,6 @@ test_date_time_eras_japan (void)
   TEST_PRINTF_DATE (1926, 12, 25, "%EX", "00時00分00秒");
   TEST_PRINTF_DATE (1926, 12, 25, "%Ey", "01");
   TEST_PRINTF_DATE (1926, 12, 25, "%EY", "昭和元年");
-
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 #else
   g_test_skip ("nl_langinfo(ERA) not supported, skipping era tests");
 #endif
@@ -2424,14 +2390,10 @@ static void
 test_date_time_eras_thailand (void)
 {
 #if defined(HAVE_LANGINFO_ERA) && (G_BYTE_ORDER == G_LITTLE_ENDIAN || GLIB_SIZEOF_VOID_P == 4)
-  gchar *oldlocale;
-
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
   setlocale (LC_ALL, "th_TH.utf-8");
   if (strstr (setlocale (LC_ALL, NULL), "th_TH") == NULL)
     {
       g_test_skip ("locale th_TH.utf-8 not available, skipping Thai era tests");
-      g_free (oldlocale);
       return;
     }
 
@@ -2444,9 +2406,6 @@ test_date_time_eras_thailand (void)
   TEST_PRINTF_DATE (2023, 06, 01, "%EY", "พ.ศ. 2566");
 
   TEST_PRINTF_DATE (01, 06, 01, "%Ex", " 1 มิ.ย. 544");
-
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 #else
   g_test_skip ("nl_langinfo(ERA) not supported, skipping era tests");
 #endif
@@ -2806,52 +2765,28 @@ test_format_time_mixed_utf8 (gconstpointer data)
   g_test_skip ("setlocale (LC_MESSAGES) asserts on ucrt");
 #else
   const MixedUtf8TestData *test_data;
-  gchar *old_time_locale;
-  gchar *old_messages_locale;
   g_test_bug ("https://gitlab.gnome.org/GNOME/glib/-/issues/2055");
 
   test_data = (MixedUtf8TestData *) data;
-  old_time_locale = g_strdup (setlocale (LC_TIME, NULL));
-  old_messages_locale = g_strdup (setlocale (LC_MESSAGES, NULL));
   if (test_data->utf8_time)
     {
       if (!check_and_set_locale (LC_TIME, "C.UTF-8"))
-        {
-          g_free (old_time_locale);
-          setlocale (LC_MESSAGES, old_messages_locale);
-          g_free (old_messages_locale);
-          return;
-        }
+        return;
     }
   else
     {
       if (!check_and_set_locale (LC_TIME, "de_DE.iso88591"))
-        {
-          g_free (old_time_locale);
-          setlocale (LC_MESSAGES, old_messages_locale);
-          g_free (old_messages_locale);
-          return;
-        }
+        return;
     }
   if (test_data->utf8_messages)
     {
       if (!check_and_set_locale (LC_MESSAGES, "C.UTF-8"))
-        {
-          g_free (old_messages_locale);
-          setlocale (LC_TIME, old_time_locale);
-          g_free (old_time_locale);
-          return;
-        }
+        return;
     }
   else
     {
       if (!check_and_set_locale (LC_MESSAGES, "de_DE.iso88591"))
-        {
-          g_free (old_messages_locale);
-          setlocale (LC_TIME, old_time_locale);
-          g_free (old_time_locale);
-          return;
-        }
+        return;
     }
 
   if (!test_data->utf8_time)
@@ -2865,11 +2800,6 @@ test_format_time_mixed_utf8 (gconstpointer data)
       TEST_PRINTF_DATE (2020, 3, 1, "%b", "mar");
       TEST_PRINTF_DATE (2020, 3, 1, "%B", "march");
     }
-
-  setlocale (LC_TIME, old_time_locale);
-  setlocale (LC_MESSAGES, old_messages_locale);
-  g_free (old_time_locale);
-  g_free (old_messages_locale);
 #endif
 }
 
@@ -2936,7 +2866,6 @@ test_strftime (void)
 static void
 test_GDateTime_strftime_error_handling (void)
 {
-  gchar *oldlocale;
 #ifdef G_OS_WIN32
   LCID old_lcid;
 #endif
@@ -2949,7 +2878,6 @@ test_GDateTime_strftime_error_handling (void)
   SetThreadLocale (MAKELCID (MAKELANGID (LANG_GERMAN, SUBLANG_GERMAN), SORT_DEFAULT));
 #endif
 
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
   setlocale (LC_ALL, "de_DE.utf-8");
   if (strstr (setlocale (LC_ALL, NULL), "de_DE") != NULL)
     {
@@ -2959,8 +2887,6 @@ test_GDateTime_strftime_error_handling (void)
     }
   else
     g_test_skip ("locale de_DE not available, skipping error handling tests");
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 
 #ifdef G_OS_WIN32
   SetThreadLocale (old_lcid);
