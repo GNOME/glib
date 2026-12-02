@@ -1162,6 +1162,31 @@ g_thread_pool_move_to_front (GThreadPool *pool,
 }
 
 /**
+ * g_thread_pool_remove:
+ * @pool: a #GThreadPool
+ * @data: an unprocessed task in the pool
+ *
+ * Removes the given task from the pool if it has not started yet.
+ *
+ * Returns: true if the task was removed
+ *
+ * Since: 2.92
+ */
+gboolean
+g_thread_pool_remove (GThreadPool *pool,
+                      gpointer     data)
+{
+  GRealThreadPool *real;
+
+  real = (GRealThreadPool*) pool;
+
+  g_return_val_if_fail (real, FALSE);
+  g_return_val_if_fail (real->running, FALSE);
+
+  return g_async_queue_remove (real->queue, data);
+}
+
+/**
  * g_thread_pool_set_max_idle_time:
  * @interval: the maximum @interval (in milliseconds)
  *     a thread can be idle
