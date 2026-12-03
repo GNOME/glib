@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: glib master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/glib/-/issues\n"
-"POT-Creation-Date: 2026-11-30 16:30+0000\n"
-"PO-Revision-Date: 2026-11-30 17:37+0100\n"
+"POT-Creation-Date: 2026-12-02 17:10+0000\n"
+"PO-Revision-Date: 2026-12-03 23:43+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -3314,9 +3314,9 @@ msgstr "Napaka med premikanjem datoteke %s: %s"
 msgid "Can’t move directory over directory"
 msgstr "Ni mogoče premakniti mape čez mapo"
 
-#: gio/glocalfile.c:2775 gio/glocalfileoutputstream.c:1113
-#: gio/glocalfileoutputstream.c:1127 gio/glocalfileoutputstream.c:1142
-#: gio/glocalfileoutputstream.c:1159 gio/glocalfileoutputstream.c:1179
+#: gio/glocalfile.c:2775 gio/glocalfileoutputstream.c:1126
+#: gio/glocalfileoutputstream.c:1140 gio/glocalfileoutputstream.c:1155
+#: gio/glocalfileoutputstream.c:1172 gio/glocalfileoutputstream.c:1192
 msgid "Backup file creation failed"
 msgstr "Ustvarjanje varnostne kopije je spodletelo."
 
@@ -3478,7 +3478,7 @@ msgid "Error closing file: %s"
 msgstr "Napaka med zapiranjem datoteke: %s"
 
 #: gio/glocalfileinputstream.c:274 gio/glocalfileoutputstream.c:565
-#: gio/glocalfileoutputstream.c:1197
+#: gio/glocalfileoutputstream.c:1210
 #, c-format
 msgid "Error seeking in file: %s"
 msgstr "Napaka med iskanjem v datoteki: %s"
@@ -3508,13 +3508,13 @@ msgstr "Napaka med ustvarjanjem varnostne kopije: %s"
 msgid "Error renaming temporary file: %s"
 msgstr "Napaka med preimenovanjem začasne datoteke: %s"
 
-#: gio/glocalfileoutputstream.c:611 gio/glocalfileoutputstream.c:1250
+#: gio/glocalfileoutputstream.c:611 gio/glocalfileoutputstream.c:1227
 #, c-format
 msgid "Error truncating file: %s"
 msgstr "Napaka med obrezovanjem datoteke: %s"
 
 #: gio/glocalfileoutputstream.c:664 gio/glocalfileoutputstream.c:912
-#: gio/glocalfileoutputstream.c:1231 gio/gsubprocess.c:233
+#: gio/gsubprocess.c:233
 #, c-format
 msgid "Error opening file “%s”: %s"
 msgstr "Napaka med odpiranjem datoteke »%s«: %s"
@@ -3531,10 +3531,10 @@ msgstr "Ciljna datoteka ni običajna datoteka"
 msgid "The file was externally modified"
 msgstr "Datoteka je bila zunanje spremenjena"
 
-#: gio/glocalfileoutputstream.c:1213
+#: gio/glocalfileoutputstream.c:1060
 #, c-format
-msgid "Error removing old file: %s"
-msgstr "Napaka med odstranjevanjem datoteke: %s"
+msgid "Error creating temporary file: %s"
+msgstr "Napaka pri ustvarjanju začasne datoteke: %s"
 
 #: gio/gmemoryinputstream.c:473 gio/gmemoryoutputstream.c:751
 msgid "Invalid GSeekType supplied"
@@ -6313,52 +6313,52 @@ msgstr "Podrejeni proces se je zaključil nenaravno"
 msgid "Failed to read from child pipe (%s)"
 msgstr "Ni mogoče prebrati iz cevi podrejenega procesa (%s)"
 
-#: glib/gspawn-posix.c:1452
+#: glib/gspawn-posix.c:1472
 #, c-format
 msgid "Failed to spawn child process “%s” (%s)"
 msgstr "Ni mogoče ustvariti podrejenega opravila »%s« (%s)"
 
-#: glib/gspawn-posix.c:1578
+#: glib/gspawn-posix.c:1598
 #, c-format
 msgid "Failed to fork (%s)"
 msgstr "Ni mogoča razvejitev (%s)"
 
-#: glib/gspawn-posix.c:1739 glib/gspawn-win32.c:481
+#: glib/gspawn-posix.c:1759 glib/gspawn-win32.c:481
 #, c-format
 msgid "Failed to change to directory “%s” (%s)"
 msgstr "Ni mogoče spremeniti v mapo »%s« (%s)"
 
-#: glib/gspawn-posix.c:1749
+#: glib/gspawn-posix.c:1769
 #, c-format
 msgid "Failed to execute child process “%s” (%s)"
 msgstr "Ni mogoče izvesti podrejenega opravila »%s« (%s)"
 
-#: glib/gspawn-posix.c:1759
+#: glib/gspawn-posix.c:1779
 #, c-format
 msgid "Failed to open file to remap file descriptor (%s)"
 msgstr "Ni mogoče odpreti datoteke za preslikavo opisnika datoteke (%s)"
 
-#: glib/gspawn-posix.c:1767
+#: glib/gspawn-posix.c:1787
 #, c-format
 msgid "Failed to duplicate file descriptor for child process (%s)"
 msgstr "Ni mogoče podvojiti opisnika datoteke podrejenega procesa (%s)"
 
-#: glib/gspawn-posix.c:1776
+#: glib/gspawn-posix.c:1796
 #, c-format
 msgid "Failed to fork child process (%s)"
 msgstr "Ni mogoče razvejiti podrejenega procesa (%s)"
 
-#: glib/gspawn-posix.c:1784
+#: glib/gspawn-posix.c:1804
 #, c-format
 msgid "Failed to close file descriptor for child process (%s)"
 msgstr "Ni mogoče zapreti opisnika datoteke podrejenega procesa (%s)"
 
-#: glib/gspawn-posix.c:1792
+#: glib/gspawn-posix.c:1812
 #, c-format
 msgid "Unknown error executing child process “%s”"
 msgstr "Neznana napaka med izvajanjem podrejenega opravila »%s«"
 
-#: glib/gspawn-posix.c:1816
+#: glib/gspawn-posix.c:1836
 #, c-format
 msgid "Failed to read enough data from child pid pipe (%s)"
 msgstr "Ni mogoče prebrati dovolj podatkov iz cevi podrejenega procesa (%s)"
