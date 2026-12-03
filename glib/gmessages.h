@@ -418,8 +418,12 @@ void g_log_structured_standard (const gchar    *log_domain,
                                        format)
 #endif
 #else   /* no varargs macros */
-G_NORETURN static void g_error (const gchar *format, ...) G_ANALYZER_NORETURN;
-static void g_critical (const gchar *format, ...) G_ANALYZER_NORETURN;
+G_NORETURN static void g_error (const gchar *format, ...) G_ANALYZER_NORETURN G_GNUC_PRINTF (1, 2);
+static void g_message (const gchar *format, ...) G_GNUC_PRINTF (1, 2);
+static void g_critical (const gchar *format, ...) G_ANALYZER_NORETURN G_GNUC_PRINTF (1, 2);
+static void g_warning (const gchar *format, ...) G_GNUC_PRINTF (1, 2);
+static void g_info (const gchar *format, ...) G_GNUC_PRINTF (1, 2);
+static void g_debug (const gchar *format, ...) G_GNUC_PRINTF (1, 2);
 
 static inline void
 g_error (const gchar *format,
