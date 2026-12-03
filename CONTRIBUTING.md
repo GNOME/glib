@@ -71,6 +71,11 @@ For small issues, such as:
 or for self-contained bug fixes where you have implemented and tested a solution
 already, you should directly open a merge request instead of filing a new issue.
 
+Please do not attach patches inline in an issue; always use a merge request if
+you want to submit a change. Merge requests are easy to test and review, and
+retain correct attribution for you. There is an exception in the case of
+confidential issues; see the [`SECURITY.md` documentation](./SECURITY.md).
+
 ### Features and enhancements
 
 Feature discussion can be open ended and require high bandwidth channels; if
