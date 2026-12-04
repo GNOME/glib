@@ -200,7 +200,6 @@ libgirepository = library('girepository-2.0',
     libglib_dep,
     libgobject_dep,
     libgmodule_dep,
-    libgio_dep,
     libgirepository_internals_dep,
   ],
   install: true,
@@ -208,7 +207,7 @@ libgirepository = library('girepository-2.0',
 
 libgirepository_dep = declare_dependency(
   link_with: libgirepository,
-  dependencies: [libglib_dep, libgobject_dep, libgio_dep, libgmodule_dep],
+  dependencies: [libglib_dep, libgobject_dep, libgmodule_dep],
   sources: [gi_visibility_h],
   include_directories: [girepoinc],
   variables: {
