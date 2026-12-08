@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: glib 2.8\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/glib/-/issues\n"
 "POT-Creation-Date: 2026-11-25 13:45+0000\n"
-"PO-Revision-Date: 2026-12-03 11:24+0000\n"
+"PO-Revision-Date: 2026-12-08 22:40+0000\n"
 "Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
 "Language-Team: Xavi Ivars\n"
 "Language: ca@valencia\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Minairó 1.17.0\n"
+"X-Generator: Minairó 1.18.0\n"
 "X-Project-Style: gnome\n"
 
 #: gio/gappinfo.c:376
@@ -43,8 +43,8 @@ msgstr "L'extensió de fitxer «%s» no és vàlida"
 #, c-format
 msgid "Failed to find default application for content type ‘%s’"
 msgstr ""
-"No s'ha pogut trobar l'aplicació predeterminada per al tipus de contingut «%s"
-"»"
+"No s'ha pogut trobar l'aplicació predeterminada per al tipus de contingut "
+"«%s»"
 
 #: gio/gappinfo.c:1073
 #, c-format
@@ -399,7 +399,7 @@ msgstr "GCredentials conté dades no vàlides"
 
 #: gio/gcredentials.c:387 gio/gcredentials.c:682
 msgid "GCredentials is not implemented on this OS"
-msgstr "Aquest sistema operatiu no implementa les GCredentials"
+msgstr "Este sistema operatiu no implementa les GCredentials"
 
 #: gio/gcredentials.c:546 gio/gcredentials.c:564
 msgid "There is no GCredentials support for your platform"
@@ -408,12 +408,12 @@ msgstr "La vostra plataforma no implementa les GCredentials"
 #: gio/gcredentials.c:622
 msgid "GCredentials does not contain a process ID on this OS"
 msgstr ""
-"Les GCredentials no contenen cap identificador de procés en aquest sistema "
+"Les GCredentials no contenen cap identificador de procés en este sistema "
 "operatiu"
 
 #: gio/gcredentials.c:676
 msgid "Credentials spoofing is not possible on this OS"
-msgstr "Aquest sistema operatiu no implementa el falsejament de credencials"
+msgstr "Este sistema operatiu no implementa el falsejament de credencials"
 
 #: gio/gdatainputstream.c:298
 msgid "Unexpected early end-of-stream"
@@ -435,8 +435,8 @@ msgid ""
 "Address “%s” is invalid (need exactly one of path, dir, tmpdir, or abstract "
 "keys)"
 msgstr ""
-"L'adreça «%s» no és vàlida (ha de ser, o bé un camí, o bé un tmpdir -"
-"directori temporal-, o bé unes claus abstractes)"
+"L'adreça «%s» no és vàlida (ha de ser, o bé un camí, o bé un tmpdir "
+"-directori temporal-, o bé unes claus abstractes)"
 
 #: gio/gdbusaddress.c:246 gio/gdbusaddress.c:257 gio/gdbusaddress.c:272
 #: gio/gdbusaddress.c:333 gio/gdbusaddress.c:344
@@ -561,7 +561,7 @@ msgstr "S'ha produït un error en engendrar la línia d'ordres «%s»: "
 msgid "Cannot determine session bus address (not implemented for this OS)"
 msgstr ""
 "No s'ha pogut determinar l'adreça del bus de sessió (no està implementat en "
-"aquest sistema operatiu)"
+"este sistema operatiu)"
 
 #: gio/gdbusaddress.c:1377 gio/gdbusconnection.c:7987
 #, c-format
@@ -753,8 +753,8 @@ msgstr "La propietat «%s» no és d'escriptura"
 #, c-format
 msgid "Error setting property “%s”: Expected type “%s” but got “%s”"
 msgstr ""
-"S'ha produït un error en establir la propietat «%s»: s'esperava el tipus «%s"
-"», però s'ha obtingut el «%s»"
+"S'ha produït un error en establir la propietat «%s»: s'esperava el tipus "
+"«%s», però s'ha obtingut el «%s»"
 
 #: gio/gdbusconnection.c:5083 gio/gdbusconnection.c:5302
 #: gio/gdbusconnection.c:7407
@@ -1039,7 +1039,7 @@ msgstr "S'ha retornat un error amb el cos buit"
 #: gio/gdbusprivate.c:2248
 #, c-format
 msgid "(Type any character to close this window)\n"
-msgstr "(Premeu qualsevol tecla per a tancar aquesta finestra)\n"
+msgstr "(Premeu qualsevol tecla per a tancar esta finestra)\n"
 
 #: gio/gdbusprivate.c:2442
 #, c-format
@@ -1118,7 +1118,7 @@ msgid ""
 "Use “%s COMMAND --help” to get help on each command.\n"
 msgstr ""
 "Ordres:\n"
-"  help         Mostra aquesta informació\n"
+"  help         Mostra esta informació\n"
 "  introspect   Examina un objecte remot\n"
 "  monitor      Fa un seguiment d'un objecte remot\n"
 "  call         Invoca un mètode en l'objecte remot\n"
@@ -1624,8 +1624,7 @@ msgstr "el volum no implementa el muntatge"
 
 #: gio/gfile.c:7904 gio/gfile.c:7981
 msgid "No application is registered as handling this file"
-msgstr ""
-"No hi ha cap aplicació que s'haja registrat per a gestionar aquest fitxer"
+msgstr "No hi ha cap aplicació que s'haja registrat per a gestionar este fitxer"
 
 #: gio/gfileenumerator.c:205
 msgid "Enumerator is closed"
@@ -2110,7 +2109,7 @@ msgstr "No s'ha introduït cap fitxer d'escriptori"
 
 #: gio/gio-tool-launch.c:87
 msgid "The launch command is not currently supported on this platform"
-msgstr "L'ordre d'inici no s'admet actualment en aquesta plataforma"
+msgstr "L'ordre d'inici no s'admet actualment en esta plataforma"
 
 #: gio/gio-tool-launch.c:100
 #, c-format
@@ -2408,7 +2407,7 @@ msgid ""
 "is registered to handle files of this type."
 msgstr ""
 "Obri els fitxers amb l'aplicació registrada per\n"
-"defecte per a gestionar aquest tipus de fitxer."
+"defecte per a gestionar este tipus de fitxer."
 
 #: gio/gio-tool-remove.c:33 gio/gio-tool-trash.c:46
 msgid "Ignore nonexistent files, never prompt"
@@ -2812,7 +2811,7 @@ msgstr "<%s> conté una cadena que no està a <choices>"
 #
 #: gio/glib-compile-schemas.c:375
 msgid "<range/> already specified for this key"
-msgstr "el <range/> ja està especificat per a aquesta clau"
+msgstr "el <range/> ja està especificat per a esta clau"
 
 #: gio/glib-compile-schemas.c:393
 #, c-format
@@ -2853,7 +2852,7 @@ msgstr ""
 #
 #: gio/glib-compile-schemas.c:503
 msgid "<choices> already specified for this key"
-msgstr "<choices> ja està especificat per a aquesta clau"
+msgstr "<choices> ja està especificat per a esta clau"
 
 #: gio/glib-compile-schemas.c:515
 #, c-format
@@ -2873,7 +2872,7 @@ msgstr "<choices> ha de contindre com a mínim un <choice>"
 #
 #: gio/glib-compile-schemas.c:560
 msgid "<aliases> already specified for this key"
-msgstr "<aliases> ja està especificat per a aquesta clau"
+msgstr "<aliases> ja està especificat per a esta clau"
 
 #: gio/glib-compile-schemas.c:564
 msgid ""
@@ -3113,7 +3112,7 @@ msgstr "S'ha ignorat el fitxer sencer."
 
 #: gio/glib-compile-schemas.c:1908
 msgid "Ignoring this file."
-msgstr "S'està ignorant aquest fitxer."
+msgstr "S'està ignorant este fitxer."
 
 #: gio/glib-compile-schemas.c:1963
 #, c-format
@@ -3122,7 +3121,7 @@ msgid ""
 "override for this key."
 msgstr ""
 "No existeix la clau «%s» en l'esquema «%s» tal com especifica el fitxer de "
-"sobreescriptura «%s»; s'ignora la sobreescriptura d'aquesta clau."
+"sobreescriptura «%s»; s'ignora la sobreescriptura d'esta clau."
 
 #: gio/glib-compile-schemas.c:1971
 #, c-format
@@ -3141,7 +3140,7 @@ msgid ""
 msgstr ""
 "No es pot proveir la sobreescriptura per escriptori de la clau traduïda «%s» "
 "a l'esquema «%s» (fitxer de sobreescriptura «%s»); s'ignora la "
-"sobreescriptura d'aquesta clau."
+"sobreescriptura d'esta clau."
 
 #: gio/glib-compile-schemas.c:2002
 #, c-format
@@ -3161,7 +3160,7 @@ msgid ""
 msgstr ""
 "S'ha produït un error en analitzar la clau «%s» en l'esquema «%s» tal com "
 "especifica el fitxer de sobreescriptura «%s»: %s. S'ignora la "
-"sobreescriptura d'aquesta clau."
+"sobreescriptura d'esta clau."
 
 #: gio/glib-compile-schemas.c:2038
 #, c-format
@@ -3181,7 +3180,7 @@ msgid ""
 msgstr ""
 "La sobreescriptura de la clau «%s» de l'esquema «%s» en el fitxer de "
 "sobreescriptura «%s» és fora de l'interval de l'esquema donat; s'ignora la "
-"sobreescriptura d'aquesta clau."
+"sobreescriptura d'esta clau."
 
 #: gio/glib-compile-schemas.c:2075
 #, c-format
@@ -3201,7 +3200,7 @@ msgid ""
 msgstr ""
 "La sobreescriptura de la clau «%s» de l'esquema «%s» en el fitxer de "
 "sobreescriptura «%s» no és a la llista de valors vàlids; s'ignora la "
-"sobreescriptura d'aquesta clau."
+"sobreescriptura d'esta clau."
 
 #: gio/glib-compile-schemas.c:2111
 #, c-format
@@ -3284,7 +3283,7 @@ msgstr "S'ha produït un error en canviar el nom del fitxer %s: %s"
 
 #: gio/glocalfile.c:1204
 msgid "Can’t rename file, filename already exists"
-msgstr "No es pot canviar el nom del fitxer, ja existeix aquest nom"
+msgstr "No es pot canviar el nom del fitxer, ja existeix este nom"
 
 #: gio/glocalfile.c:1218 gio/glocalfile.c:2706 gio/glocalfile.c:2734
 #: gio/glocalfile.c:2873 gio/glocalfileoutputstream.c:658
@@ -3477,7 +3476,8 @@ msgstr ""
 #: gio/glocalfileinfo.c:2614
 #, c-format
 msgid "Extra nanoseconds %d for UNIX timestamp %lld are negative"
-msgstr "%d nanosegons addicionals per a la marca horària d'UNIX %lld és negatiu"
+msgstr ""
+"%d nanosegons addicionals per a la marca horària d'UNIX %lld és negatiu"
 
 #: gio/glocalfileinfo.c:2623
 #, c-format
@@ -3493,7 +3493,8 @@ msgstr "La marca horària d'UNIX %lld no hi cap en 64 bits"
 #: gio/glocalfileinfo.c:2644
 #, c-format
 msgid "UNIX timestamp %lld is outside of the range supported by Windows"
-msgstr "La marca horària d'UNIX %lld és fora de l'interval suportat per Windows"
+msgstr ""
+"La marca horària d'UNIX %lld és fora de l'interval suportat per Windows"
 
 #: gio/glocalfileinfo.c:2776
 #, c-format
@@ -3524,7 +3525,7 @@ msgstr "El context del SELinux no pot ser nul"
 
 #: gio/glocalfileinfo.c:3015
 msgid "SELinux is not enabled on this system"
-msgstr "Aquest sistema no té habilitat el SELinux"
+msgstr "Este sistema no té habilitat el SELinux"
 
 #: gio/glocalfileinfo.c:3025
 #, c-format
@@ -3750,7 +3751,8 @@ msgstr "El flux font ja està tancat"
 
 #: gio/gproxyaddressenumerator.c:324 gio/gproxyaddressenumerator.c:344
 msgid "Unspecified proxy lookup failure"
-msgstr "S'ha produït un error no especificat la cerca del servidor intermediari"
+msgstr ""
+"S'ha produït un error no especificat la cerca del servidor intermediari"
 
 #. Translators: the first placeholder is a domain name, the
 #. * second is an error message
@@ -3856,7 +3858,7 @@ msgstr ""
 "  gresource [--section SECCIÓ] ORDRE [ARGUMENTS...]\n"
 "\n"
 "Ordres:\n"
-"  help                      Mostra aquesta informació\n"
+"  help                      Mostra esta informació\n"
 "  sections                  Llista les seccions de recursos\n"
 "  list                      Llista els recursos\n"
 "  details                   Llista els recursos amb les seues dades\n"
@@ -4077,7 +4079,7 @@ msgstr ""
 "  gsettings [--schemadir SCHEMADIR] ORDRE [ARGUMENTS...]\n"
 "\n"
 "Ordres:\n"
-"  help                      Mostra aquesta informació\n"
+"  help                      Mostra esta informació\n"
 "  list-schemas              Llista els esquemes instal·lats\n"
 "  list-relocatable-schemas  Llista els esquemes que es poden canviar de "
 "lloc\n"
@@ -4112,7 +4114,8 @@ msgstr ""
 
 #: gio/gsettings-tool.c:723
 msgid "  SCHEMADIR A directory to search for additional schemas\n"
-msgstr "  DIRECTORI_D'ESQUEMES Un directori on cercar-hi esquemes addicionals\n"
+msgstr ""
+"  DIRECTORI_D'ESQUEMES Un directori on cercar-hi esquemes addicionals\n"
 
 #: gio/gsettings-tool.c:731
 msgid ""
@@ -4335,7 +4338,7 @@ msgstr "No s'han pogut llegir les credencials del sòcol: %s"
 
 #: gio/gsocket.c:6481
 msgid "g_socket_get_credentials not implemented for this OS"
-msgstr "aquest sistema operatiu no admet g_socket_get_credentials"
+msgstr "este sistema operatiu no admet g_socket_get_credentials"
 
 #: gio/gsocketclient.c:192
 #, c-format
@@ -4415,8 +4418,7 @@ msgstr ""
 #: gio/gsocks5proxy.c:227
 msgid "Username or password is too long for SOCKSv5 protocol."
 msgstr ""
-"El protocol SOCKSv5 no permet un nom d'usuari o de contrasenya d'aquesta "
-"mida."
+"El protocol SOCKSv5 no permet un nom d'usuari o de contrasenya d'esta mida."
 
 #: gio/gsocks5proxy.c:260
 msgid "SOCKSv5 authentication failed due to wrong username or password."
@@ -4479,7 +4481,7 @@ msgstr ""
 #: gio/gtestdbus.c:648
 #, c-format
 msgid "Pipes are not supported in this platform"
-msgstr "Els conductes no són compatibles amb aquesta plataforma"
+msgstr "Els conductes no són compatibles amb esta plataforma"
 
 #: gio/gthemedicon.c:594
 #, c-format
@@ -4558,7 +4560,7 @@ msgstr "El backend TLS actual no és compatible amb PKCS #12"
 
 #: gio/gtlscertificate.c:975
 msgid "This GTlsBackend does not support creating PKCS #11 certificates"
-msgstr "Aquest GTlsBackend no admet la creació de certificats PKCS #11"
+msgstr "Este GTlsBackend no admet la creació de certificats PKCS #11"
 
 #: gio/gtlspassword.c:104
 msgid ""
@@ -4670,7 +4672,7 @@ msgstr "S'ha produït un error en escriure al descriptor de fitxer: %s"
 
 #: gio/gunixsocketaddress.c:293
 msgid "Abstract UNIX domain socket addresses not supported on this system"
-msgstr "Aquest sistema no admet adreces de sòcol de domini UNIX abstractes"
+msgstr "Este sistema no admet adreces de sòcol de domini UNIX abstractes"
 
 #: gio/gvolume.c:442
 msgid "volume doesn’t implement eject"
@@ -6054,7 +6056,8 @@ msgstr "no es reconeix el caràcter després de «(?» o «(?-»"
 
 #: glib/gregex.c:677
 msgid "POSIX named classes are supported only within a class"
-msgstr "Només es permeten les classes amb nom de POSIX dins de la pròpia classe"
+msgstr ""
+"Només es permeten les classes amb nom de POSIX dins de la pròpia classe"
 
 #: glib/gregex.c:681
 msgid "POSIX collating elements are not supported"
@@ -6373,7 +6376,8 @@ msgstr ""
 #: glib/gspawn-posix.c:1685
 #, c-format
 msgid "Failed to duplicate file descriptor for child process (%s)"
-msgstr "No s'ha pogut duplicar el descriptor de fitxers per al procés fill (%s)"
+msgstr ""
+"No s'ha pogut duplicar el descriptor de fitxers per al procés fill (%s)"
 
 #: glib/gspawn-posix.c:1694
 #, c-format
