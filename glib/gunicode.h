@@ -49,13 +49,13 @@ G_BEGIN_DECLS
  * letters, prefixed by the string "U+". Leading zeros are omitted,
  * unless the code point would have fewer than four hexadecimal digits.
  * For example, "U+0041 LATIN CAPITAL LETTER A". To print a code point
- * in the U+-notation, use the format string "U+\%04"G_GINT32_FORMAT"X".
- * To scan, use the format string "U+\%06"G_GINT32_FORMAT"X".
+ * in the U+-notation, use the format string "U+\%04"G_GINT32_MODIFIER"X".
+ * To scan, use the format string "U+\%06"G_GINT32_MODIFIER"X".
  *
  * |[
  * gunichar c;
- * sscanf ("U+0041", "U+%06"G_GINT32_FORMAT"X", &amp;c)
- * g_print ("Read U+%04"G_GINT32_FORMAT"X", c);
+ * sscanf ("U+0041", "U+%06"G_GINT32_MODIFIER"X", &amp;c)
+ * g_print ("Read U+%04"G_GINT32_MODIFIER"X", c);
  * ]|
  */
 typedef guint32 gunichar;
