@@ -722,10 +722,9 @@ guess_category_value (const gchar *category_name)
 
 #ifdef G_PLATFORM_WIN32
   /* g_win32_getlocale() first checks for LC_ALL, LC_MESSAGES and
-   * LANG, which we already did above. Oh well. The main point of
-   * calling g_win32_getlocale() is to get the thread's locale as used
-   * by Windows and the Microsoft C runtime (in the "English_United
-   * States" format) translated into the Unixish format.
+   * LANG, which we already did above. Oh well. The point of calling it
+   * is to get the C runtime locale (or else the user's regional format)
+   * in the Unixish format.
    */
   {
     char *locale = g_win32_getlocale ();

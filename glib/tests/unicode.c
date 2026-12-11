@@ -527,9 +527,6 @@ test_turkish_strupdown (void)
                     "\u0130"; /* U+0130 LATIN CAPITAL LETTER I WITH DOT ABOVE */
   char *oldlocale;
   char *old_lc_all, *old_lc_messages, *old_lang;
-#ifdef G_OS_WIN32
-  LCID old_lcid;
-#endif
 
   /* the environment takes precedence over the C runtime locale */
   save_and_clear_env ("LC_ALL", &old_lc_all);
@@ -537,16 +534,16 @@ test_turkish_strupdown (void)
   save_and_clear_env ("LANG", &old_lang);
 
   oldlocale = g_strdup (setlocale (LC_ALL, "tr_TR"));
+#ifdef G_OS_WIN32
+  /* "tr_TR" is only known to the UCRT, "Turkish" to every C runtime */
+  if (oldlocale == NULL)
+    oldlocale = g_strdup (setlocale (LC_ALL, "Turkish"));
+#endif
   if (oldlocale == NULL)
     {
       g_test_skip ("locale tr_TR not available");
       goto out;
     }
-
-#ifdef G_OS_WIN32
-  old_lcid = GetThreadLocale ();
-  SetThreadLocale (MAKELCID (MAKELANGID (LANG_TURKISH, SUBLANG_TURKISH_TURKEY), SORT_DEFAULT));
-#endif
 
   str_up = g_utf8_strup (str, strlen (str));
   str_down = g_utf8_strdown (str, strlen (str));
@@ -568,10 +565,6 @@ test_turkish_strupdown (void)
 out:
   if (oldlocale != NULL)
     setlocale (LC_ALL, oldlocale);
-#ifdef G_OS_WIN32
-  if (oldlocale != NULL)
-    SetThreadLocale (old_lcid);
-#endif
   g_free (oldlocale);
   if (old_lc_all)
     g_setenv ("LC_ALL", old_lc_all, TRUE);
@@ -627,11 +620,6 @@ test_casemap_and_casefold (void)
   char *convert;
   char *current_locale = setlocale (LC_CTYPE, NULL);
   char *old_lc_all, *old_lc_messages, *old_lang;
-#ifdef G_OS_WIN32
-  LCID old_lcid;
-
-  old_lcid = GetThreadLocale ();
-#endif
 
   /* the environment takes precedence over the C runtime locale */
   save_and_clear_env ("LC_ALL", &old_lc_all);
@@ -664,17 +652,6 @@ test_casemap_and_casefold (void)
               goto next;
             }
         }
-
-#ifdef G_OS_WIN32
-      if (strstr (locale, "lt_LT"))
-        SetThreadLocale (MAKELCID (MAKELANGID (LANG_LITHUANIAN, SUBLANG_LITHUANIAN), SORT_DEFAULT));
-      else if (strstr (locale, "tr_TR"))
-        SetThreadLocale (MAKELCID (MAKELANGID (LANG_TURKISH, SUBLANG_TURKISH_TURKEY), SORT_DEFAULT));
-      else if (strstr (locale, "az_AZ"))
-        SetThreadLocale (MAKELCID (MAKELANGID (LANG_AZERBAIJANI, SUBLANG_AZERBAIJANI_AZERBAIJAN_LATIN), SORT_DEFAULT));
-      else
-        SetThreadLocale (old_lcid);
-#endif
 
       test = strings[1];
 
@@ -748,9 +725,6 @@ test_casemap_and_casefold (void)
   g_free (old_lc_all);
   g_free (old_lc_messages);
   g_free (old_lang);
-#ifdef G_OS_WIN32
-  SetThreadLocale (old_lcid);
-#endif
 }
 
 /* Test that g_unichar_ismark() returns the correct value for various
@@ -2126,11 +2100,6 @@ test_strupdown_length (void)
   char *result;
   char *oldlocale;
   char *old_lc_all, *old_lc_messages, *old_lang;
-#ifdef G_OS_WIN32
-  LCID old_lcid;
-
-  old_lcid = GetThreadLocale ();
-#endif
 
   /* U+0345 COMBINING GREEK YPOGEGRAMMENI triggers append_mark() in strup.
    * Verify that a combining mark (U+0308) placed after max_len is not
@@ -2151,10 +2120,6 @@ test_strupdown_length (void)
   oldlocale = g_strdup (setlocale (LC_ALL, "tr_TR"));
   if (oldlocale != NULL)
     {
-#ifdef G_OS_WIN32
-      SetThreadLocale (MAKELCID (MAKELANGID (LANG_TURKISH, SUBLANG_TURKISH_TURKEY), SORT_DEFAULT));
-#endif
-
       result = g_utf8_strdown ("I\u0307", 1);
       g_assert_cmpstr (result, ==, "\u0131");
       g_free (result);
@@ -2173,10 +2138,6 @@ test_strupdown_length (void)
   oldlocale = g_strdup (setlocale (LC_ALL, "lt_LT"));
   if (oldlocale != NULL)
     {
-#ifdef G_OS_WIN32
-      SetThreadLocale (MAKELCID (MAKELANGID (LANG_LITHUANIAN, SUBLANG_LITHUANIAN), SORT_DEFAULT));
-#endif
-
       result = g_utf8_strdown ("I\u0301", 1);
       g_assert_cmpstr (result, ==, "i");
       g_free (result);
@@ -2186,10 +2147,6 @@ test_strupdown_length (void)
   else
     g_test_message ("locale lt_LT not available, skipping Lithuanian test");
   g_free (oldlocale);
-
-#ifdef G_OS_WIN32
-  SetThreadLocale (old_lcid);
-#endif
 
   if (old_lc_all)
     g_setenv ("LC_ALL", old_lc_all, TRUE);

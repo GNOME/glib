@@ -36,7 +36,7 @@
 #include "gscripttable.h"
 #include "gunicodeprivate.h"
 #ifdef G_OS_WIN32
-#include "gwin32.h"
+#include "gwin32locale.h"
 #endif
 
 #define G_UNICHAR_FULLWIDTH_A 0xff21
@@ -737,39 +737,39 @@ typedef enum {
 } LocaleType;
 
 static LocaleType
+locale_type_of (const char *locale)
+{
+  if (locale == NULL)
+    return LOCALE_NORMAL;
+
+  if (strncmp (locale, "tr", 2) == 0 || strncmp (locale, "az", 2) == 0)
+    return LOCALE_TURKIC;
+  if (strncmp (locale, "lt", 2) == 0)
+    return LOCALE_LITHUANIAN;
+
+  return LOCALE_NORMAL;
+}
+
+static LocaleType
 get_locale_type (void)
 {
 #ifdef G_OS_WIN32
-  char *tem = g_win32_getlocale ();
-  char locale[2];
+  /* Follow LC_CTYPE of the C runtime */
+  wchar_t name[LOCALE_NAME_MAX_LENGTH];
+  char *posix;
+  LocaleType type;
 
-  locale[0] = tem[0];
-  locale[1] = tem[1];
-  g_free (tem);
-#else
-  const char *locale = setlocale (LC_CTYPE, NULL);
-
-  if (locale == NULL)
+  if (!g_win32_locale_crt_name (LC_CTYPE, name))
     return LOCALE_NORMAL;
+
+  posix = g_win32_locale_name_to_posix (name);
+  type = locale_type_of (posix);
+  g_free (posix);
+
+  return type;
+#else
+  return locale_type_of (setlocale (LC_CTYPE, NULL));
 #endif
-
-  switch (locale[0])
-    {
-   case 'a':
-      if (locale[1] == 'z')
-        return LOCALE_TURKIC;
-      break;
-    case 'l':
-      if (locale[1] == 't')
-        return LOCALE_LITHUANIAN;
-      break;
-    case 't':
-      if (locale[1] == 'r')
-        return LOCALE_TURKIC;
-      break;
-    }
-
-  return LOCALE_NORMAL;
 }
 
 G_ALWAYS_INLINE static inline void

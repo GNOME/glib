@@ -1022,7 +1022,7 @@ g_win32_locale_crt_name (int     category,
 }
 
 /*
- * g_win32_locale_user_default_name:
+ * g_win32_locale_get_user_default_locale_name:
  * @out: (out caller-allocates): the BCP 47 locale name, in a buffer of
  *   `LOCALE_NAME_MAX_LENGTH` wide characters
  *
@@ -1031,7 +1031,7 @@ g_win32_locale_crt_name (int     category,
  * Returns: %false, leaving @out empty, if it cannot be determined
  */
 bool
-g_win32_locale_user_default_name (wchar_t out[LOCALE_NAME_MAX_LENGTH])
+g_win32_locale_get_user_default_locale_name (wchar_t out[LOCALE_NAME_MAX_LENGTH])
 {
   if (GetUserDefaultLocaleName (out, LOCALE_NAME_MAX_LENGTH) <= 1)
     {

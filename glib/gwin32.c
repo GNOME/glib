@@ -31,6 +31,8 @@
 
 #include "config.h"
 
+#include <locale.h>
+
 #include "glibconfig.h"
 
 #include <glib/gstdio.h>
@@ -100,10 +102,18 @@ g_win32_ftruncate (gint  fd,
  * The setlocale() function in the Microsoft C library uses locale
  * names of the form "English_United States.1252" etc. We want the
  * UNIXish standard form "en_US", "zh_TW" etc. This function gets the
- * current thread locale from Windows - without any encoding info -
- * and returns it as a string of the above form for use in forming
- * file names etc. The returned string should be deallocated with
- * g_free().
+ * locale of the C runtime (see setlocale()) - without any encoding info -
+ * and returns it as a string of the above form for use in forming file
+ * names etc.
+ *
+ * The environment variables `LC_ALL`, `LC_MESSAGES` and `LANG`, in this
+ * order, override it.  If the locale of the C runtime is "C" or a name that
+ * cannot be mapped, the user's regional settings are used, as the C runtime
+ * cannot tell whether the program chose "C".  The thread locale is not
+ * consulted.  The case mapping of the Unicode functions ignores the
+ * environment and follows setlocale (LC_CTYPE) alone.
+ *
+ * The returned string should be deallocated with g_free().
  *
  * Returns: newly-allocated locale name.
  **/
@@ -124,10 +134,11 @@ g_win32_getlocale (void)
       || ((ev = g_getenv ("LANG")) != NULL && ev[0] != '\0'))
     return g_strdup (ev);
 
-  if (LCIDToLocaleName (GetThreadLocale (), name, LOCALE_NAME_MAX_LENGTH, 0) <= 1)
-    return g_strdup ("C");
+  if (g_win32_locale_crt_name (LC_CTYPE, name) ||
+      g_win32_locale_get_user_default_locale_name (name))
+    return g_win32_locale_name_to_posix (name);
 
-  return g_win32_locale_name_to_posix (name);
+  return g_strdup ("C");
 }
 
 /**
