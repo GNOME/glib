@@ -105,10 +105,9 @@ gboolean        g_atomic_ref_count_compare      (gatomicrefcount *arc,
   GLIB_AVAILABLE_MACRO_IN_2_78
 
 /* On GCC we can use __extension__ to inline the API without using
- * ancillary functions; we only do this when disabling checks, as
- * it disables warnings when saturating the reference counters
+ * ancillary functions.
  */
-#if defined(__GNUC__) && defined(G_DISABLE_CHECKS)
+#if defined(__GNUC__)
 
 # define g_ref_count_init(rc) \
   (G_GNUC_EXTENSION ({ \
@@ -116,6 +115,18 @@ gboolean        g_atomic_ref_count_compare      (gatomicrefcount *arc,
     (void) (0 ? *(rc) ^ *(rc) : 1); \
     *(rc) = -1; \
   }))
+
+# define g_atomic_ref_count_init(rc) \
+  (G_GNUC_EXTENSION ({ \
+    G_STATIC_ASSERT (sizeof *(rc) == sizeof (gatomicrefcount)); \
+    (void) (0 ? *(rc) ^ *(rc) : 1); \
+    *(rc) = 1; \
+  }))
+
+/* The rest of the API is only inlined when disabling checks, as
+ * it disables warnings when saturating the reference counters
+ */
+#if defined(G_DISABLE_CHECKS)
 
 # define g_ref_count_inc(rc) \
   (G_GNUC_EXTENSION ({ \
@@ -144,13 +155,6 @@ gboolean        g_atomic_ref_count_compare      (gatomicrefcount *arc,
     (gboolean) (*(rc) == -(val)); \
   }))
 
-# define g_atomic_ref_count_init(rc) \
-  (G_GNUC_EXTENSION ({ \
-    G_STATIC_ASSERT (sizeof *(rc) == sizeof (gatomicrefcount)); \
-    (void) (0 ? *(rc) ^ *(rc) : 1); \
-    *(rc) = 1; \
-  }))
-
 # define g_atomic_ref_count_inc(rc) \
   (G_GNUC_EXTENSION ({ \
     G_STATIC_ASSERT (sizeof *(rc) == sizeof (gatomicrefcount)); \
@@ -172,7 +176,8 @@ gboolean        g_atomic_ref_count_compare      (gatomicrefcount *arc,
     (gboolean) (g_atomic_int_get (rc) == (val)); \
   }))
 
-#endif /* __GNUC__ && G_DISABLE_CHECKS */
+#endif /* G_DISABLE_CHECKS */
+#endif /* __GNUC__ */
 
 G_END_DECLS
 
