@@ -278,3 +278,70 @@ GLib to follow a few rules:
 If you have been contributing to GLib for a while and you don’t have commit
 access to the repository, you may ask to obtain it following the [GNOME account
 process](https://handbook.gnome.org/infrastructure/accounts.html).
+
+## AI contribution policy
+
+GLib is a project by humans for humans. We prefer contributions that
+are produced by human creativity, we expect a human to take full
+responsibility for each contribution, and we will take more joy in
+reviewing contributions when there’s people at the other end of the
+line to stand by their changes.
+
+If you use LLM/GenAI tools for your contributions, here are the rules
+you must follow:
+
+### Requirements
+
+0. Use AI as a tool. Verify behavior, correctness, and compatibility
+   yourself prior to submitting your contribution. Do not ask the
+   maintainers to do this for you.
+0. Keep changes narrow and limited. Do **not** use LLM/GenAI tools to
+   generate broad rewrites, large refactorings, or style changes.
+0. Do **not** submit verbose generated comments as merge request descriptions or
+   issue reports. Edit them down to be succinct. (If the ‘show more’ expander
+   appears on your comment, it’s too long.)
+0. Do **not** submit generated code, documentation, or tests that you
+   don’t understand.
+0. Do **not** fabricate benchmarks, bug reports, test results, code
+   samples, or reproducers.
+0. Do **not** include private code, credentials, tokens, or any other
+   confidential material.
+0. Respect the **licensing and attribution** requirements.
+0. Do **not** impose large negative externalities on others. (For example, high
+   environmental costs, scraper impact, hardware usage, market capture.)
+0. Use more specific **deterministic tools** if they are available. Static
+   analysis, coverage analysis, code generation, etc. are often easier and
+   better using domain specific deterministic tools.
+0. Use our **existing documentation** and community discussion places to learn
+   and ask questions, in preference to asking an LLM. Our documentation is
+   always up to date, terse and correct, whereas LLMs may have trained on
+   outdated data. We value community and the working relationships that can
+   form.
+
+### Disclosure
+
+Always disclose the use of LLM/GenAI tools when creating an issue or
+a merge request. Do not include trailers like “Co-authored-by:” or
+“Assisted-by:” in commit messages, since they serve as free advertising
+for AI companies.
+
+### Reviews
+
+When updating a merge request in response to a code review:
+
+0. Describe your changes, and the verification steps you used.
+0. Be prepared to explain all the changes yourself.
+0. Do **not** feed review comments to an LLM/GenAI tool to get it to update your
+   merge request for you unattended. Reviews are an opportunity to learn from
+   each other; take the opportunity.
+
+### Maintainers’ expectations
+
+0. Review LLM/GenAI-assisted contributions more strictly than any other
+   contribution.
+0. Require reproducibility in fixes and tests.
+0. Reject changes that appear to be unverified LLM/GenAI output.
+0. Reject comments and feedback that appear to be LLM/GenAI output.
+
+> A COMPUTER CAN NEVER BE HELD ACCOUNTABLE.
+> THEREFORE A COMPUTER MUST NEVER MAKE A MAINTENANCE DECISION.
