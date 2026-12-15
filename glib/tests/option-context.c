@@ -625,7 +625,7 @@ arg_test5 (void)
   gchar **argv;
   gchar **argv_copy;
   int argc;
-  char *old_locale, *current_locale;
+  char *current_locale;
   const char *locale = "de_DE.UTF-8";
   GOptionEntry entries [] =
     { { "test", 0, 0, G_OPTION_ARG_DOUBLE, &arg_test5_double, NULL, NULL },
@@ -640,7 +640,7 @@ arg_test5 (void)
 
   /* set it to some locale that uses commas instead of decimal points */
   
-  old_locale = g_strdup (setlocale (LC_NUMERIC, locale));
+  setlocale (LC_NUMERIC, locale);
   current_locale = setlocale (LC_NUMERIC, NULL);
   if (strcmp (current_locale, locale) != 0)
     {
@@ -656,9 +656,6 @@ arg_test5 (void)
   g_assert_cmpfloat (arg_test5_double, ==, 30.03);
 
  cleanup:
-  setlocale (LC_NUMERIC, old_locale);
-  g_free (old_locale);
-
   g_strfreev (argv_copy);
   g_free (argv);
   g_option_context_free (context);

@@ -684,7 +684,6 @@ test_strftime (void)
   GDate *d;
   gchar buf[101];
   const gchar invalid[] = "hello\xFFworld%x";
-  gchar *oldlocale;
 #ifdef G_OS_WIN32
   LCID old_lcid;
 #endif
@@ -769,7 +768,6 @@ test_strftime (void)
 #endif
   };
 
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
 #ifdef G_OS_WIN32
   old_lcid = GetThreadLocale ();
 #endif
@@ -827,8 +825,6 @@ test_strftime (void)
 
   g_date_free (d);
 
-  setlocale (LC_ALL, oldlocale);
-  g_free (oldlocale);
 #ifdef G_OS_WIN32
   SetThreadLocale (old_lcid);
 #endif
@@ -839,14 +835,12 @@ test_two_digit_years (void)
 {
   GDate *d;
   gchar buf[101];
-  gchar *old_locale;
   gboolean use_alternative_format = FALSE;
 
 #ifdef G_OS_WIN32
   LCID old_lcid;
 #endif
 
-  old_locale = g_strdup (setlocale (LC_ALL, NULL));
 #ifdef G_OS_WIN32
   old_lcid = GetThreadLocale ();
 #endif
@@ -900,8 +894,6 @@ test_two_digit_years (void)
 
   g_date_free (d);
 
-  setlocale (LC_ALL, old_locale);
-  g_free (old_locale);
 #ifdef G_OS_WIN32
   SetThreadLocale (old_lcid);
 #endif
@@ -1111,8 +1103,6 @@ test_parse_locale_change (void)
 #else
   g_assert_cmpint (g_date_get_year (&date), ==, 1976);
 #endif
-
-  setlocale (LC_ALL, "");
 }
 
 static void
@@ -1157,7 +1147,6 @@ test_month_substring (void)
 #ifdef G_OS_WIN32
   SetThreadLocale (old_lcid);
 #endif
-  setlocale (LC_ALL, "");
 }
 
 
@@ -1167,7 +1156,6 @@ test_month_names (void)
 #if defined(HAVE_LANGINFO_ABALTMON) || defined(G_OS_WIN32)
   GDate *gdate;
   gchar buf[101];
-  gchar *oldlocale;
 #ifdef G_OS_WIN32
   LCID old_lcid;
 #endif
@@ -1221,7 +1209,6 @@ test_month_names (void)
   }                                                    \
   G_STMT_END
 
-  oldlocale = g_strdup (setlocale (LC_ALL, NULL));
 #ifdef G_OS_WIN32
   old_lcid = GetThreadLocale ();
 #endif
@@ -1405,11 +1392,9 @@ test_month_names (void)
 
   g_date_free (gdate);
 
-  setlocale (LC_ALL, oldlocale);
 #ifdef G_OS_WIN32
   SetThreadLocale (old_lcid);
 #endif
-  g_free (oldlocale);
 #endif  /* defined(HAVE_LANGINFO_ABALTMON) || defined(G_OS_WIN32) */
 }
 
