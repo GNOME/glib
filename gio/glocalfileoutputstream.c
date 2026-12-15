@@ -1057,7 +1057,7 @@ handle_overwrite_open (const char    *filename,
 
           g_set_error (error, G_IO_ERROR,
                        g_io_error_from_errno (errsv),
-                       _("Error creating temporary file: %s"),
+                       "Error creating temporary file: %s",
                        g_strerror (errsv));
           goto error;
         }
