@@ -8,6 +8,8 @@
 #include <gio/gfiledescriptorbased.h>
 #include <glib/gstdio.h>
 #ifdef G_OS_UNIX
+#include <signal.h>
+#include <sys/resource.h>
 #include <sys/stat.h>
 #endif
 
@@ -714,6 +716,120 @@ test_replace_load (void)
   g_main_loop_unref (data->loop);
   g_object_unref (data->file);
   g_free (data);
+}
+
+#ifdef G_OS_UNIX
+static void
+async_result_cb (GObject      *source,
+                 GAsyncResult *result,
+                 gpointer      user_data)
+{
+  GAsyncResult **result_out = user_data;
+
+  g_assert_null (*result_out);
+  *result_out = g_object_ref (result);
+  g_main_context_wakeup (NULL);
+}
+
+static guint
+count_children (GFile *dir)
+{
+  GFileEnumerator *fenum;
+  GFileInfo *info;
+  GError *error = NULL;
+  guint count = 0;
+
+  fenum = g_file_enumerate_children (dir, G_FILE_ATTRIBUTE_STANDARD_NAME, G_FILE_QUERY_INFO_NONE, NULL, &error);
+  g_assert_no_error (error);
+  while (g_file_enumerator_iterate (fenum, &info, NULL, NULL, &error) && info != NULL)
+    count++;
+  g_assert_no_error (error);
+  g_object_unref (fenum);
+
+  return count;
+}
+#endif
+
+/* A write error (here EFBIG from RLIMIT_FSIZE, as ENOSPC on a full disk)
+ * must leave the original file untouched and no temporary file behind. */
+static void
+test_replace_contents_write_error (gconstpointer test_data)
+{
+#ifdef G_OS_UNIX
+  gboolean async = GPOINTER_TO_UINT (test_data);
+  const gsize size = 100000;
+  struct rlimit old_limit, limit;
+  void (*old_handler) (int);
+  gchar *original, *replacement, *contents, *path;
+  GFile *tmpdir, *file;
+  gsize length;
+  GError *error = NULL;
+
+  g_assert_no_errno (getrlimit (RLIMIT_FSIZE, &old_limit));
+  if (old_limit.rlim_cur != RLIM_INFINITY && old_limit.rlim_cur < size)
+    {
+      g_test_skip ("RLIMIT_FSIZE is already too low for this test");
+      return;
+    }
+
+  path = g_dir_make_tmp ("g_file_replace_contents_write_error_XXXXXX", &error);
+  g_assert_no_error (error);
+  tmpdir = g_file_new_for_path (path);
+  g_free (path);
+  file = g_file_get_child (tmpdir, "file");
+
+  original = g_strnfill (size, 'o');
+  replacement = g_strnfill (size, 'r');
+  g_file_replace_contents (file, original, size, NULL, FALSE, G_FILE_CREATE_NONE, NULL, NULL, &error);
+  g_assert_no_error (error);
+  g_assert_cmpuint (count_children (tmpdir), ==, 1);
+
+  /* Lower the soft fsize rlimit to simulate a full disk, and ignore SIGXFSZ
+   * so that write() fails with EFBIG rather than raising a signal. Both are
+   * restored below. */
+  limit = old_limit;
+  limit.rlim_cur = size / 2;
+  old_handler = signal (SIGXFSZ, SIG_IGN);
+  g_assert_true (old_handler != SIG_ERR);
+  g_assert_no_errno (setrlimit (RLIMIT_FSIZE, &limit));
+
+  if (async)
+    {
+      GAsyncResult *result = NULL;
+
+      g_file_replace_contents_async (file, replacement, size, NULL, FALSE, G_FILE_CREATE_NONE, NULL,
+                                     async_result_cb, &result);
+      while (result == NULL)
+        g_main_context_iteration (NULL, TRUE);
+      g_file_replace_contents_finish (file, result, NULL, &error);
+      g_object_unref (result);
+    }
+  else
+    g_file_replace_contents (file, replacement, size, NULL, FALSE, G_FILE_CREATE_NONE, NULL, NULL, &error);
+
+  g_assert_no_errno (setrlimit (RLIMIT_FSIZE, &old_limit));
+  signal (SIGXFSZ, old_handler);
+
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_FAILED);
+  g_clear_error (&error);
+
+  /* The partially written temporary file must be gone. */
+  g_assert_cmpuint (count_children (tmpdir), ==, 1);
+
+  g_file_load_contents (file, NULL, &contents, &length, NULL, &error);
+  g_assert_no_error (error);
+  g_assert_cmpmem (contents, length, original, size);
+  g_free (contents);
+
+  g_file_delete (file, NULL, NULL);
+  g_file_delete (tmpdir, NULL, NULL);
+  g_object_unref (file);
+  g_object_unref (tmpdir);
+  g_free (original);
+  g_free (replacement);
+#else
+  g_test_skip ("Simulating a full disk is not currently implemented for non-Unix platforms");
+#endif
 }
 
 static void
@@ -4557,6 +4673,10 @@ main (int argc, char *argv[])
   g_test_add_data_func ("/file/async-create-delete/4096", GINT_TO_POINTER (4096), test_create_delete);
   g_test_add_func ("/file/replace-load", test_replace_load);
   g_test_add_func ("/file/replace-cancel", test_replace_cancel);
+  g_test_add_data_func ("/file/replace-contents/write-error/sync", GUINT_TO_POINTER (FALSE),
+                        test_replace_contents_write_error);
+  g_test_add_data_func ("/file/replace-contents/write-error/async", GUINT_TO_POINTER (TRUE),
+                        test_replace_contents_write_error);
   g_test_add_func ("/file/replace-symlink", test_replace_symlink);
   g_test_add_func ("/file/replace-symlink/using-etag", test_replace_symlink_using_etag);
   g_test_add_data_func ("/file/replace/write-only", GUINT_TO_POINTER (FALSE), test_replace);

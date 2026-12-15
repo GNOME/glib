@@ -8613,8 +8613,15 @@ g_file_replace_contents (GFile             *file,
 
   if (remainder > 0 && res < 0)
     {
-      /* Ignore errors on close */
-      g_output_stream_close (G_OUTPUT_STREAM (out), cancellable, NULL);
+      GCancellable *abort_replace = g_cancellable_new ();
+
+      /* Close with a cancelled cancellable so that the replace is aborted:
+       * otherwise the partially written temporary file (for example after
+       * ENOSPC) would be renamed over the original contents.
+       * Ignore errors on close. */
+      g_cancellable_cancel (abort_replace);
+      g_output_stream_close (G_OUTPUT_STREAM (out), abort_replace, NULL);
+      g_object_unref (abort_replace);
       g_object_unref (out);
 
       /* error is set already */
@@ -8636,7 +8643,7 @@ typedef struct {
   GBytes *content;
   gsize pos;
   char *etag;
-  gboolean failed;
+  GError *error; /* (owned) (nullable) */
 } ReplaceContentsData;
 
 static void
@@ -8644,6 +8651,7 @@ replace_contents_data_free (ReplaceContentsData *data)
 {
   g_bytes_unref (data->content);
   g_free (data->etag);
+  g_clear_error (&data->error);
   g_free (data);
 }
 
@@ -8658,7 +8666,9 @@ replace_contents_close_callback (GObject      *obj,
   /* Ignore errors here, we're only reading anyway */
   g_output_stream_close_finish (stream, close_res, NULL);
 
-  if (!data->failed)
+  if (data->error != NULL)
+    g_task_return_error (data->task, g_steal_pointer (&data->error));
+  else
     {
       data->etag = g_file_output_stream_get_etag (G_FILE_OUTPUT_STREAM (stream));
       g_task_return_boolean (data->task, TRUE);
@@ -8680,15 +8690,26 @@ replace_contents_write_callback (GObject      *obj,
 
   if (write_size <= 0)
     {
-      /* Error or EOF, close the file */
+      GCancellable *abort_replace = NULL;
+
+      /* Error or EOF, close the file. Any error is returned once the
+       * stream is closed. */
       if (write_size < 0)
         {
-          data->failed = TRUE;
-          g_task_return_error (data->task, error);
+          g_assert (data->error == NULL);
+          data->error = g_steal_pointer (&error);
+
+          /* Close with a cancelled cancellable so that the replace is
+           * aborted: otherwise the partially written temporary file (for
+           * example after ENOSPC) would be renamed over the original
+           * contents. */
+          abort_replace = g_cancellable_new ();
+          g_cancellable_cancel (abort_replace);
         }
       g_output_stream_close_async (stream, 0,
-                                   g_task_get_cancellable (data->task),
+                                   abort_replace ? abort_replace : g_task_get_cancellable (data->task),
                                    replace_contents_close_callback, data);
+      g_clear_object (&abort_replace);
     }
   else if (write_size > 0)
     {
