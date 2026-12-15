@@ -17,16 +17,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: glib\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/glib/-/issues\n"
-"POT-Creation-Date: 2026-08-26 09:06+0000\n"
-"PO-Revision-Date: 2026-08-25 15:11+0200\n"
-"Last-Translator: Patrik Sivek <patriksivek@gnome.org>\n"
+"POT-Creation-Date: 2026-12-02 17:10+0000\n"
+"PO-Revision-Date: 2026-12-15 23:12+0100\n"
+"Last-Translator: Daniel Rusek <mail@asciiwolf.com>\n"
 "Language-Team: Czech\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Gtranslator 50.0\n"
+"X-Generator: Poedit 3.10\n"
 "X-Project-Style: gnome\n"
 
 #: gio/gappinfo.c:376
@@ -327,7 +327,7 @@ msgstr "Proud je již uzavřen"
 msgid "Truncate not supported on base stream"
 msgstr "Zkrácování není v proudu podporováno"
 
-#: gio/gcancellable.c:327 gio/gdbusconnection.c:2009 gio/gdbusprivate.c:1434
+#: gio/gcancellable.c:327 gio/gdbusconnection.c:2039 gio/gdbusprivate.c:1500
 #: gio/gsimpleasyncresult.c:871 gio/gsimpleasyncresult.c:897
 #, c-format
 msgid "Operation was cancelled"
@@ -342,27 +342,28 @@ msgid "Incomplete multibyte sequence in input"
 msgstr "Neúplná vícebajtová posloupnost na vstupu"
 
 #: gio/gcharsetconverter.c:330 gio/gcharsetconverter.c:339
+#: gio/gzlibcompressor.c:494
 msgid "Not enough space in destination"
 msgstr "Cíl nemá dostatek místa"
 
 #: gio/gcharsetconverter.c:357 gio/gdatainputstream.c:842
 #: gio/gdatainputstream.c:1276 glib/gconvert.c:358 glib/gconvert.c:790
-#: glib/giochannel.c:1543 glib/giochannel.c:1585 glib/giochannel.c:2446
+#: glib/giochannel.c:1544 glib/giochannel.c:1586 glib/giochannel.c:2448
 #: glib/gutf8.c:967 glib/gutf8.c:1424
 msgid "Invalid byte sequence in conversion input"
 msgstr "Neplatná posloupnost bajtů na vstupu převodu"
 
 #: gio/gcharsetconverter.c:362 glib/gconvert.c:366 glib/gconvert.c:704
-#: glib/giochannel.c:1550 glib/giochannel.c:2461
+#: glib/giochannel.c:1551 glib/giochannel.c:2463
 #, c-format
 msgid "Error during conversion: %s"
 msgstr "Chyba při převodu: %s"
 
-#: gio/gcharsetconverter.c:460 gio/gsocket.c:1241
+#: gio/gcharsetconverter.c:460 gio/gsocket.c:1242
 msgid "Cancellable initialization not supported"
 msgstr "Zrušitelné spuštění není podporováno"
 
-#: gio/gcharsetconverter.c:471 glib/gconvert.c:231 glib/giochannel.c:1371
+#: gio/gcharsetconverter.c:471 glib/gconvert.c:231 glib/giochannel.c:1372
 #, c-format
 msgid "Conversion from character set “%s” to “%s” is not supported"
 msgstr "Převod ze znakové sady „%s“ do „%s“ není podporován"
@@ -390,23 +391,23 @@ msgstr "typ souboru %s"
 msgid "Unexpected data after end of conversion"
 msgstr "Neočekávaná data po ukončení převodu"
 
-#: gio/gcredentials.c:327
+#: gio/gcredentials.c:337
 msgid "GCredentials contains invalid data"
 msgstr "GCredentials obsahuje neplatná data"
 
-#: gio/gcredentials.c:387 gio/gcredentials.c:682
+#: gio/gcredentials.c:459 gio/gcredentials.c:754
 msgid "GCredentials is not implemented on this OS"
 msgstr "GCredentials na tomto OS není implementováno"
 
-#: gio/gcredentials.c:546 gio/gcredentials.c:564
+#: gio/gcredentials.c:618 gio/gcredentials.c:636
 msgid "There is no GCredentials support for your platform"
 msgstr "Danou platformu GCredentials nepodporuje"
 
-#: gio/gcredentials.c:622
+#: gio/gcredentials.c:694
 msgid "GCredentials does not contain a process ID on this OS"
 msgstr "GCredentials na tomto OS neobsahuje ID procesu"
 
-#: gio/gcredentials.c:676
+#: gio/gcredentials.c:748
 msgid "Credentials spoofing is not possible on this OS"
 msgstr "Změna přihlašovacích údajů na tomto OS není implementován"
 
@@ -546,7 +547,7 @@ msgstr "Chyba při spouštění příkazového řádku „%s“: "
 msgid "Cannot determine session bus address (not implemented for this OS)"
 msgstr "Nelze určit adresu sběrnice sezení (v tomto OS neimplementováno)"
 
-#: gio/gdbusaddress.c:1377 gio/gdbusconnection.c:7928
+#: gio/gdbusaddress.c:1377 gio/gdbusconnection.c:7987
 #, c-format
 msgid ""
 "Cannot determine bus address from DBUS_STARTER_BUS_TYPE environment variable "
@@ -555,7 +556,7 @@ msgstr ""
 "Nelze určit adresu sběrnice z proměnné prostředí DBUS_STARTER_BUS_TYPE – "
 "neznámá hodnota „%s“"
 
-#: gio/gdbusaddress.c:1386 gio/gdbusconnection.c:7937
+#: gio/gdbusaddress.c:1386 gio/gdbusconnection.c:7996
 msgid ""
 "Cannot determine bus address because the DBUS_STARTER_BUS_TYPE environment "
 "variable is not set"
@@ -568,38 +569,39 @@ msgstr ""
 msgid "Unknown bus type %d"
 msgstr "Neznámý typ sběrnice %d"
 
-#: gio/gdbusauth.c:321
-msgid "Unexpected lack of content trying to read a line"
-msgstr "Neočekávaně scházející obsah při pokusu o přečtení řádkug"
-
-#: gio/gdbusauth.c:359
+#: gio/gdbusauth.c:332
 msgid "Malformed D-Bus authentication line"
 msgstr "Poškozený řádek ověření D-Bus"
 
-#: gio/gdbusauth.c:377
+#: gio/gdbusauth.c:350
 msgid "Unexpected lack of content trying to (safely) read a line"
 msgstr "Neočekávaně scházející obsah při pokusu o (bezpečné) přečtení řádku"
 
-#: gio/gdbusauth.c:521
+#: gio/gdbusauth.c:494
 #, c-format
 msgid ""
 "Exhausted all available authentication mechanisms (tried: %s) (available: %s)"
 msgstr ""
 "Vyčerpány všechny dostupné ověřovací mechanismy (pokusů: %s) (dostupných: %s)"
 
-#: gio/gdbusauth.c:1084
+#: gio/gdbusauth.c:1106
 msgid "Unexpected lack of content trying to read a byte"
 msgstr "Neočekávaně chybí obsah při pokusu o přečtení bajtu"
 
-#: gio/gdbusauth.c:1235
+#: gio/gdbusauth.c:1257
 msgid "User IDs must be the same for peer and server"
 msgstr "ID uživatele musí být stejné pro klienta i server"
 
-#: gio/gdbusauth.c:1247
+#: gio/gdbusauth.c:1269
 msgid "Cancelled via GDBusAuthObserver::authorize-authenticated-peer"
 msgstr "Zrušeno přes GDBusAuthObserver::authorize-authenticated-peer"
 
-#: gio/gdbusauthmechanismsha1.c:294
+#: gio/gdbusauthmechanismsha1.c:330
+msgid ""
+"Error accessing D-Bus keyring: cannot find the profile folder of the user"
+msgstr ""
+
+#: gio/gdbusauthmechanismsha1.c:373
 msgid ""
 "Error accessing D-Bus keyring: keyring-based authentication is not supported "
 "when running as setuid"
@@ -607,89 +609,96 @@ msgstr ""
 "Chyba při přístupu ke klíčence D-Bus: ověřování pomocí klíčenky není "
 "podporováno během spouštění jako setuid"
 
-#: gio/gdbusauthmechanismsha1.c:321
+#: gio/gdbusauthmechanismsha1.c:392
 #, c-format
 msgid "Error when getting information for directory “%s”: %s"
 msgstr "Chyba při získávání informací pro složku „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:336
+#: gio/gdbusauthmechanismsha1.c:407
 #, c-format
 msgid ""
 "Permissions on directory “%s” are malformed. Expected mode 0700, got 0%o"
 msgstr ""
 "Oprávnění složky „%s“ mají chybný formát. Očekáván režim 0700, obdržen 0%o"
 
-#: gio/gdbusauthmechanismsha1.c:367
+#: gio/gdbusauthmechanismsha1.c:424
+#, c-format
+msgid ""
+"Cannot use the directory “%s” (remove it, or set "
+"G_DBUS_COOKIE_SHA1_KEYRING_DIR_IGNORE_PERMISSION to use it anyway): "
+msgstr ""
+
+#: gio/gdbusauthmechanismsha1.c:457
 #, c-format
 msgid "Error creating directory “%s”: %s"
 msgstr "Chyba při vytváření složky %s: %s"
 
-#: gio/gdbusauthmechanismsha1.c:412
+#: gio/gdbusauthmechanismsha1.c:499
 #, c-format
 msgid "Error opening keyring “%s” for reading: "
 msgstr "Chyba při otevírání klíčenky „%s“ ke čtení: "
 
-#: gio/gdbusauthmechanismsha1.c:435 gio/gdbusauthmechanismsha1.c:776
+#: gio/gdbusauthmechanismsha1.c:522 gio/gdbusauthmechanismsha1.c:872
 #, c-format
 msgid "Line %d of the keyring at “%s” with content “%s” is malformed"
 msgstr "Řádek %d klíčenky na „%s“ s obsahem „%s“ má chybný formát"
 
-#: gio/gdbusauthmechanismsha1.c:449 gio/gdbusauthmechanismsha1.c:790
+#: gio/gdbusauthmechanismsha1.c:536 gio/gdbusauthmechanismsha1.c:886
 #, c-format
 msgid ""
 "First token of line %d of the keyring at “%s” with content “%s” is malformed"
 msgstr "První symbol řádku %d klíčenky na „%s“ s obsahem „%s“ má chybný formát"
 
-#: gio/gdbusauthmechanismsha1.c:463 gio/gdbusauthmechanismsha1.c:804
+#: gio/gdbusauthmechanismsha1.c:550 gio/gdbusauthmechanismsha1.c:900
 #, c-format
 msgid ""
 "Second token of line %d of the keyring at “%s” with content “%s” is malformed"
 msgstr "Druhý symbol řádku %d klíčenky na „%s“ s obsahem „%s“ má chybný formát"
 
-#: gio/gdbusauthmechanismsha1.c:487
+#: gio/gdbusauthmechanismsha1.c:574
 #, c-format
 msgid "Didn’t find cookie with id %d in the keyring at “%s”"
 msgstr "Nenalezena cookie s id %d v klíčence na „%s“"
 
-#: gio/gdbusauthmechanismsha1.c:544
+#: gio/gdbusauthmechanismsha1.c:631
 #, c-format
 msgid "Error creating lock file “%s”: %s"
 msgstr "Chyba při vytváření zamykacího souboru „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:617
+#: gio/gdbusauthmechanismsha1.c:704
 #, c-format
 msgid "Error deleting stale lock file “%s”: %s"
 msgstr "Chyba při mazání zastaralého zamykacího souboru „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:656
+#: gio/gdbusauthmechanismsha1.c:743
 #, c-format
 msgid "Error closing (unlinked) lock file “%s”: %s"
 msgstr "Chyba při zavírání (neodkazovaného) zamykacího souboru „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:667
+#: gio/gdbusauthmechanismsha1.c:754
 #, c-format
 msgid "Error unlinking lock file “%s”: %s"
 msgstr "Chyba mazání zamykacího souboru „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:743
+#: gio/gdbusauthmechanismsha1.c:839
 #, c-format
 msgid "Error opening keyring “%s” for writing: "
 msgstr "Chyba při otevírání klíčenky „%s“ k zápisu: "
 
-#: gio/gdbusauthmechanismsha1.c:937
+#: gio/gdbusauthmechanismsha1.c:1048
 #, c-format
 msgid "(Additionally, releasing the lock for “%s” also failed: %s) "
 msgstr "(Navíc selhalo také uvolnění zámku pro „%s“: %s) "
 
-#: gio/gdbusconnection.c:734 gio/gdbusconnection.c:2766
+#: gio/gdbusconnection.c:736 gio/gdbusconnection.c:2796
 msgid "The connection is closed"
 msgstr "Spojení bylo ukončeno"
 
-#: gio/gdbusconnection.c:2041
+#: gio/gdbusconnection.c:2071
 msgid "Timeout was reached"
 msgstr "Časový limit vypršel"
 
-#: gio/gdbusconnection.c:2889
+#: gio/gdbusconnection.c:2919
 msgid ""
 "Unsupported flags encountered when constructing a client-side connection"
 msgstr ""
@@ -697,80 +706,81 @@ msgstr ""
 
 #. Translators: The first placeholder is a D-Bus interface,
 #. * the second is the path of an object.
-#: gio/gdbusconnection.c:4733 gio/gdbusconnection.c:5088
-#: gio/gdbusconnection.c:5459 gio/gdbusconnection.c:7868
+#: gio/gdbusconnection.c:4764 gio/gdbusconnection.c:4835
+#: gio/gdbusconnection.c:5145 gio/gdbusconnection.c:5518
+#: gio/gdbusconnection.c:7927
 #, c-format
 msgid "No such interface “%s” on object at path %s"
 msgstr "Rozhraní „%s“na objektu na cestě %s neexistuje"
 
-#: gio/gdbusconnection.c:4879
+#: gio/gdbusconnection.c:4934
 #, c-format
 msgid "No such property “%s”"
 msgstr "Vlastnost „%s“ neexistuje"
 
-#: gio/gdbusconnection.c:4891
+#: gio/gdbusconnection.c:4946
 #, c-format
 msgid "Property “%s” is not readable"
 msgstr "Vlastnost „%s“ není ke čtení"
 
-#: gio/gdbusconnection.c:4902
+#: gio/gdbusconnection.c:4957
 #, c-format
 msgid "Property “%s” is not writable"
 msgstr "Vlastnost „%s“ není zapisovatelná"
 
-#: gio/gdbusconnection.c:4922
+#: gio/gdbusconnection.c:4977
 #, c-format
 msgid "Error setting property “%s”: Expected type “%s” but got “%s”"
 msgstr ""
 "Chyba při nastavování vlastnosti „%s“: Očekáván typ „%s“, ale obdržen „%s“"
 
-#: gio/gdbusconnection.c:5027 gio/gdbusconnection.c:5243
-#: gio/gdbusconnection.c:7348
+#: gio/gdbusconnection.c:5083 gio/gdbusconnection.c:5302
+#: gio/gdbusconnection.c:7407
 #, c-format
 msgid "No such interface “%s”"
 msgstr "Rozhraní „%s“ neexistuje"
 
-#: gio/gdbusconnection.c:5560
+#: gio/gdbusconnection.c:5619
 #, c-format
 msgid "No such method “%s”"
 msgstr "Metoda „%s“ neexistuje"
 
-#: gio/gdbusconnection.c:5591
+#: gio/gdbusconnection.c:5650
 #, c-format
 msgid "Type of message, “%s”, does not match expected type “%s”"
 msgstr "Typ zprávy „%s“ se neshoduje s očekávaným typem „%s“"
 
-#: gio/gdbusconnection.c:5795
+#: gio/gdbusconnection.c:5854
 #, c-format
 msgid "An object is already exported for the interface %s at %s"
 msgstr "Objekt je již exportován pro prostředí %s na %s"
 
-#: gio/gdbusconnection.c:6030
+#: gio/gdbusconnection.c:6089
 #, c-format
 msgid "Unable to retrieve property %s.%s"
 msgstr "Nelze načíst vlastnost %s.%s"
 
-#: gio/gdbusconnection.c:6086
+#: gio/gdbusconnection.c:6145
 #, c-format
 msgid "Unable to set property %s.%s"
 msgstr "Nelze nastavit vlastnost %s.%s"
 
-#: gio/gdbusconnection.c:6384
+#: gio/gdbusconnection.c:6443
 #, c-format
 msgid "Method “%s” returned type “%s”, but expected “%s”"
 msgstr "Metoda „%s“ vrátila typ „%s“, ale očekáván byl „%s“"
 
-#: gio/gdbusconnection.c:7460
+#: gio/gdbusconnection.c:7519
 #, c-format
 msgid "Method “%s” on interface “%s” with signature “%s” does not exist"
 msgstr "Metoda „%s“ na rozhraní „%s“ s podpisem „%s“ neexistuje"
 
-#: gio/gdbusconnection.c:7581
+#: gio/gdbusconnection.c:7640
 #, c-format
 msgid "A subtree is already exported for %s"
 msgstr "Podstrom je již exportován pro %s"
 
-#: gio/gdbusconnection.c:7876
+#: gio/gdbusconnection.c:7935
 #, c-format
 msgid "Object does not exist at path “%s”"
 msgstr "V cestě „%s“ objekt neexistuje"
@@ -913,7 +923,7 @@ msgstr ""
 msgid "Invalid major protocol version. Expected 1 but found %d"
 msgstr "Neplatná verze hlavního protokolu. Očekávána 1, ale nalezena %d"
 
-#: gio/gdbusmessage.c:2455 gio/gdbusmessage.c:3071
+#: gio/gdbusmessage.c:2455 gio/gdbusmessage.c:3079
 msgid "Signature header found but is not of type signature"
 msgstr "Byla nalezena hlavička podpisu, ale není typu podpis"
 
@@ -959,49 +969,49 @@ msgstr ""
 msgid "Cannot serialize message: "
 msgstr "Nelze serializovat zprávu: "
 
-#: gio/gdbusmessage.c:3089
+#: gio/gdbusmessage.c:3097
 #, c-format
 msgid "Message body has signature “%s” but there is no signature header"
 msgstr "Tělo zprávy má podpis „%s“, ale záhlaví s podpisem neexistuje"
 
-#: gio/gdbusmessage.c:3110
+#: gio/gdbusmessage.c:3118
 #, c-format
 msgid ""
 "Message body has type signature “%s” but signature in the header field is "
 "“%s”"
 msgstr "Tělo zprávy má podpis typu „%s“, ale podpis v poli se záhlavím je „%s“"
 
-#: gio/gdbusmessage.c:3124
+#: gio/gdbusmessage.c:3132
 #, c-format
 msgid "Message body is empty but signature in the header field is “(%s)”"
 msgstr "Tělo zprávy je prázdné, ale podpis v poli se záhlavím je „(%s)“"
 
-#: gio/gdbusmessage.c:3706
+#: gio/gdbusmessage.c:3714
 #, c-format
 msgid "Error return with body of type “%s”"
 msgstr "Navrácena chyba s tělem typu „%s“"
 
-#: gio/gdbusmessage.c:3714
+#: gio/gdbusmessage.c:3722
 msgid "Error return with empty body"
 msgstr "Navrácena chyba s prázdným tělem"
 
-#: gio/gdbusprivate.c:2201
+#: gio/gdbusprivate.c:2269
 #, c-format
 msgid "(Type any character to close this window)\n"
 msgstr "(Zmáčknutím libovolného znaku okno zavřete)\n"
 
-#: gio/gdbusprivate.c:2395
+#: gio/gdbusprivate.c:2463
 #, c-format
 msgid "Session dbus not running, and autolaunch failed"
 msgstr "Služba dbus sezení neběží a automatické spuštění selhalo"
 
-#: gio/gdbusprivate.c:2418
+#: gio/gdbusprivate.c:2486
 #, c-format
 msgid "Unable to get Hardware profile: %s"
 msgstr "Nelze získat profil hardwaru: %s"
 
 #. Translators: Both placeholders are file paths
-#: gio/gdbusprivate.c:2474
+#: gio/gdbusprivate.c:2542
 #, c-format
 msgid "Unable to load %s or %s: "
 msgstr "Nelze načíst %s: %s"
@@ -1025,25 +1035,25 @@ msgstr ""
 "Metodu nelze vyvolat; proxy je na dobře známý název %s bez vlastníka a proxy "
 "byla vytvořena s příznakem G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START"
 
-#: gio/gdbusserver.c:750
+#: gio/gdbusserver.c:780
 msgid "Abstract namespace not supported"
 msgstr "Abstraktní jmenný prostor není podporován"
 
-#: gio/gdbusserver.c:842
+#: gio/gdbusserver.c:872
 msgid "Cannot specify nonce file when creating a server"
 msgstr "Při vytváření serveru nelze určit soubor nonce"
 
-#: gio/gdbusserver.c:924
+#: gio/gdbusserver.c:954
 #, c-format
 msgid "Error writing nonce file at “%s”: %s"
 msgstr "Chyba při zápisu souboru nonce na „%s“: %s"
 
-#: gio/gdbusserver.c:1099
+#: gio/gdbusserver.c:1132
 #, c-format
 msgid "The string “%s” is not a valid D-Bus GUID"
 msgstr "Řetězec „%s“ není platné D-Bus GUID"
 
-#: gio/gdbusserver.c:1137
+#: gio/gdbusserver.c:1170
 #, c-format
 msgid "Cannot listen on unsupported transport “%s”"
 msgstr "Nelze naslouchat na nepodporovaném přenosu „%s“"
@@ -1348,48 +1358,60 @@ msgstr "Chyba: %s není platným oficiálně známým názvem sběrnice.\n"
 msgid "Not authorized to change debug settings"
 msgstr "Neautorizováno ke změnám ladicích nastavení"
 
-#: gio/gdesktopappinfo.c:2285 gio/gdesktopappinfo.c:5275
+#: gio/gdesktopappinfo.c:2543 gio/gdesktopappinfo.c:6393
 #: gio/gwin32appinfo.c:4257
 msgid "Unnamed"
 msgstr "Bez názvu"
 
-#: gio/gdesktopappinfo.c:2716
+#: gio/gdesktopappinfo.c:3118
 msgid "Desktop file didn’t specify Exec field"
 msgstr "V souboru .desktop není určeno pole Exec"
 
-#: gio/gdesktopappinfo.c:3032
+#: gio/gdesktopappinfo.c:3434
 msgid "Unable to find terminal required for application"
-msgstr "Nezdařilo se najít  terminál vyžadovaný pro aplikaci"
+msgstr "Nezdařilo se najít terminál vyžadovaný pro aplikaci"
 
-#: gio/gdesktopappinfo.c:3093
+#: gio/gdesktopappinfo.c:3495
 #, c-format
 msgid "Program ‘%s’ not found in $PATH"
-msgstr "Program „%s“ nebyl nalezent v cestách podle $PATH"
+msgstr "Program „%s“ nebyl nalezen v cestách podle $PATH"
 
-#: gio/gdesktopappinfo.c:3846
+#: gio/gdesktopappinfo.c:4568
+#, fuzzy
+#| msgid ""
+#| "Error accessing D-Bus keyring: keyring-based authentication is not "
+#| "supported when running as setuid"
+msgid "Saving application information is not supported when running as setuid"
+msgstr ""
+"Chyba při přístupu ke klíčence D-Bus: ověřování pomocí klíčenky není "
+"podporováno během spouštění jako setuid"
+
+#: gio/gdesktopappinfo.c:4601
 #, c-format
 msgid "Can’t create user application configuration folder %s: %s"
 msgstr "Nezdařilo se vytvořit složku %s s uživatelským nastavením aplikace: %s"
 
-#: gio/gdesktopappinfo.c:3850
+#: gio/gdesktopappinfo.c:4605
 #, c-format
 msgid "Can’t create user MIME configuration folder %s: %s"
 msgstr "Nezdařilo se vytvořit složku %s s uživatelským nastavením MIME: %s"
 
-#: gio/gdesktopappinfo.c:4080
+#: gio/gdesktopappinfo.c:4842
 msgid "MIME apps information is too long"
 msgstr "Informace o výchozích aplikacích podle MIME je moc dlouhá"
 
-#: gio/gdesktopappinfo.c:4111 gio/gdesktopappinfo.c:4135
-msgid "Application information lacks an identifier"
-msgstr "Informace o aplikaci postrádá identifikátor"
+#: gio/gdesktopappinfo.c:5025
+#, fuzzy
+#| msgid "MIME apps information is too long"
+msgid "Intent apps information is too long"
+msgstr "Informace o výchozích aplikacích podle MIME je moc dlouhá"
 
-#: gio/gdesktopappinfo.c:4388
+#: gio/gdesktopappinfo.c:5322
 #, c-format
 msgid "Can’t create user desktop file %s"
 msgstr "Nezdařilo se vytvořit uživatelský soubor .desktop %s"
 
-#: gio/gdesktopappinfo.c:4508
+#: gio/gdesktopappinfo.c:5446
 #, c-format
 msgid "Custom definition for %s"
 msgstr "Vlastní definice %s"
@@ -1461,10 +1483,10 @@ msgstr "Očekáváno GEmblem u GEmblemedIcon"
 
 #: gio/gfile.c:1112 gio/gfile.c:1370 gio/gfile.c:1508 gio/gfile.c:1745
 #: gio/gfile.c:1800 gio/gfile.c:1858 gio/gfile.c:1942 gio/gfile.c:1999
-#: gio/gfile.c:2063 gio/gfile.c:2118 gio/gfile.c:4113 gio/gfile.c:4292
-#: gio/gfile.c:4699 gio/gfile.c:5167 gio/gfile.c:5579 gio/gfile.c:5664
-#: gio/gfile.c:5754 gio/gfile.c:5851 gio/gfile.c:5938 gio/gfile.c:6037
-#: gio/gfile.c:9214 gio/gfile.c:9304 gio/gfile.c:9388
+#: gio/gfile.c:2063 gio/gfile.c:2118 gio/gfile.c:4120 gio/gfile.c:4299
+#: gio/gfile.c:4706 gio/gfile.c:5174 gio/gfile.c:5586 gio/gfile.c:5671
+#: gio/gfile.c:5761 gio/gfile.c:5858 gio/gfile.c:5945 gio/gfile.c:6044
+#: gio/gfile.c:9221 gio/gfile.c:9311 gio/gfile.c:9395
 #: gio/win32/gwinhttpfile.c:453
 msgid "Operation not supported"
 msgstr "Operace není podporována"
@@ -1477,7 +1499,7 @@ msgstr "Operace není podporována"
 msgid "Containing mount does not exist"
 msgstr "Obsahující připojené neexistuje"
 
-#: gio/gfile.c:2677 gio/glocalfile.c:2811
+#: gio/gfile.c:2677 gio/glocalfile.c:2754
 msgid "Can’t copy over directory"
 msgstr "Nelze kopírovat nad složku"
 
@@ -1493,69 +1515,69 @@ msgstr "Cílový soubor existuje"
 msgid "Can’t recursively copy directory"
 msgstr "Složku nelze kopírovat rekurzivně"
 
-#: gio/gfile.c:3077 gio/gfile.c:3125
+#: gio/gfile.c:3081 gio/gfile.c:3129
 #, c-format
 msgid "Copy file range not supported"
 msgstr "Rozsah kopírování souborů není podporován"
 
-#: gio/gfile.c:3083 gio/gfile.c:3194
+#: gio/gfile.c:3087 gio/gfile.c:3201
 #, c-format
 msgid "Error splicing file: %s"
 msgstr "Chyba při spojování souboru: %s"
 
 # For splice(), see http://en.wikipedia.org/w/index.php?title=Splice_(system_call)&oldid=334434835
-#: gio/gfile.c:3190
+#: gio/gfile.c:3197
 msgid "Splice not supported"
 msgstr "splice() není podporováno"
 
-#: gio/gfile.c:3354
+#: gio/gfile.c:3361
 msgid "Copy (reflink/clone) between mounts is not supported"
 msgstr "Kopírování (reflink/clone) mezi připojeními není podporováno"
 
-#: gio/gfile.c:3358
+#: gio/gfile.c:3365
 msgid "Copy (reflink/clone) is not supported or invalid"
 msgstr "Kopírování (reflink/clone) není podporováno nebo je neplatné"
 
-#: gio/gfile.c:3363
+#: gio/gfile.c:3370
 msgid "Copy (reflink/clone) is not supported or didn’t work"
 msgstr "Kopírování (reflink/clone) není podporováno nebo neproběhlo správně"
 
-#: gio/gfile.c:3411 gio/gfile.c:3422
+#: gio/gfile.c:3418 gio/gfile.c:3429
 #, c-format
 msgid "Cannot retrieve attribute %s"
 msgstr "Nezdařilo se získat atribut %s"
 
-#: gio/gfile.c:3442
+#: gio/gfile.c:3449
 msgid "Can’t copy special file"
 msgstr "Nelze kopírovat zvláštní soubor"
 
-#: gio/gfile.c:4516
+#: gio/gfile.c:4523
 msgid "Invalid symlink value given"
 msgstr "Zadaný symbolický odkaz je neplatný"
 
-#: gio/gfile.c:4526 glib/gfileutils.c:2436
+#: gio/gfile.c:4533 glib/gfileutils.c:2447
 msgid "Symbolic links not supported"
 msgstr "Symbolické odkazy nejsou podporovány"
 
-#: gio/gfile.c:4810
+#: gio/gfile.c:4817
 msgid "Trash not supported"
 msgstr "Zahozené není podporováno"
 
-#: gio/gfile.c:4920
+#: gio/gfile.c:4927
 #, c-format
 msgid "File names cannot contain “%c”"
 msgstr "Názvy souborů nemohou obsahovat „%c“"
 
-#: gio/gfile.c:7346 gio/gfile.c:7472
+#: gio/gfile.c:7353 gio/gfile.c:7479
 #, c-format
 msgid "Failed to create a temporary directory for template “%s”: %s"
 msgstr "Selhalo vytvoření dočasné složky pro šablonu „%s“: %s"
 
-#: gio/gfile.c:7790 gio/gvolume.c:368
+#: gio/gfile.c:7797 gio/gvolume.c:368
 msgid "volume doesn’t implement mount"
 msgstr "svazek neumí připojení"
 
-#: gio/gfile.c:7904 gio/gfile.c:7981
+#: gio/gfile.c:7911 gio/gfile.c:7988
 msgid "No application is registered as handling this file"
 msgstr "Žádná aplikace není zaregistrována k obsluze tohoto souboru"
 
@@ -1563,12 +1585,12 @@ msgstr "Žádná aplikace není zaregistrována k obsluze tohoto souboru"
 msgid "Enumerator is closed"
 msgstr "Enumerator je uzavřen"
 
-#: gio/gfileenumerator.c:212 gio/gfileenumerator.c:271
-#: gio/gfileenumerator.c:416 gio/gfileenumerator.c:516
+#: gio/gfileenumerator.c:212 gio/gfileenumerator.c:273
+#: gio/gfileenumerator.c:420 gio/gfileenumerator.c:520
 msgid "File enumerator has outstanding operation"
 msgstr "Souborový enumerator má nevykonanou operaci"
 
-#: gio/gfileenumerator.c:407 gio/gfileenumerator.c:507
+#: gio/gfileenumerator.c:411 gio/gfileenumerator.c:511
 msgid "File enumerator is already closed"
 msgstr "Souborový enumerator je již uzavřen"
 
@@ -1687,7 +1709,7 @@ msgid "Could not parse “%s” as IP address mask"
 msgstr "Nelze zpracovat „%s“ jak masku adresy IP"
 
 #: gio/ginetsocketaddress.c:199 gio/ginetsocketaddress.c:216
-#: gio/gnativesocketaddress.c:108 gio/gunixsocketaddress.c:222
+#: gio/gnativesocketaddress.c:108 gio/gunixsocketaddress.c:268
 msgid "Not enough space for socket address"
 msgstr "Adresa soketu nemá dostatek místa"
 
@@ -1814,7 +1836,7 @@ msgstr "Chyba při zápisu do standardního výstupu"
 #: gio/gio-tool-cat.c:135 gio/gio-tool-info.c:383 gio/gio-tool-list.c:178
 #: gio/gio-tool-mkdir.c:50 gio/gio-tool-monitor.c:39 gio/gio-tool-monitor.c:41
 #: gio/gio-tool-monitor.c:43 gio/gio-tool-monitor.c:45
-#: gio/gio-tool-monitor.c:206 gio/gio-tool-mount.c:1236 gio/gio-tool-open.c:72
+#: gio/gio-tool-monitor.c:206 gio/gio-tool-mount.c:1238 gio/gio-tool-open.c:72
 #: gio/gio-tool-remove.c:50 gio/gio-tool-rename.c:47 gio/gio-tool-set.c:95
 #: gio/gio-tool-trash.c:291 gio/gio-tool-tree.c:246
 msgid "LOCATION"
@@ -1835,7 +1857,7 @@ msgstr ""
 "použít něco jako smb://server/cesta/soubor.txt"
 
 #: gio/gio-tool-cat.c:164 gio/gio-tool-info.c:414 gio/gio-tool-mkdir.c:78
-#: gio/gio-tool-monitor.c:231 gio/gio-tool-mount.c:1287 gio/gio-tool-open.c:98
+#: gio/gio-tool-monitor.c:231 gio/gio-tool-mount.c:1289 gio/gio-tool-open.c:98
 #: gio/gio-tool-remove.c:74 gio/gio-tool-trash.c:388
 msgid "No locations given"
 msgstr "Nebylo zadáno žádné umístění"
@@ -2197,93 +2219,99 @@ msgstr "Sledovat události připojení"
 msgid "Monitor files or directories for changes."
 msgstr "Sledovat soubory nebo složky ohledně změn"
 
-#: gio/gio-tool-mount.c:65
+#: gio/gio-tool-mount.c:66
 msgid "Mount as mountable"
 msgstr "Připojit jako připojitelný"
 
-#: gio/gio-tool-mount.c:66
+#: gio/gio-tool-mount.c:67
 msgid "Mount volume with device file, or other identifier"
 msgstr ""
 "Připojit svazek odpovídající souboru zařízení nebo jinému identifikátoru"
 
-#: gio/gio-tool-mount.c:66
+#: gio/gio-tool-mount.c:67
 msgid "ID"
 msgstr "ID"
 
-#: gio/gio-tool-mount.c:67
+#: gio/gio-tool-mount.c:68
 msgid "Unmount"
 msgstr "Odpojit"
 
-#: gio/gio-tool-mount.c:68
+#: gio/gio-tool-mount.c:69
 msgid "Eject"
 msgstr "Vysunout"
 
-#: gio/gio-tool-mount.c:69
+#: gio/gio-tool-mount.c:70
 msgid "Stop drive with device file"
 msgstr "Zastavit médium odpovídající souboru zařízení"
 
-#: gio/gio-tool-mount.c:69
+#: gio/gio-tool-mount.c:70
 msgid "DEVICE"
 msgstr "ZAŘÍZENÍ"
 
-#: gio/gio-tool-mount.c:70
+#: gio/gio-tool-mount.c:71
 msgid "Unmount all mounts with the given scheme"
 msgstr "Odpojit všechna připojení se zadaným schématem"
 
-#: gio/gio-tool-mount.c:70
+#: gio/gio-tool-mount.c:71
 msgid "SCHEME"
 msgstr "SCHÉMA"
 
-#: gio/gio-tool-mount.c:71
+#: gio/gio-tool-mount.c:72
 msgid "Ignore outstanding file operations when unmounting or ejecting"
 msgstr "Při odpojování nebo vysouvání ignorovat nedokončené operace se soubory"
 
-#: gio/gio-tool-mount.c:72
+#: gio/gio-tool-mount.c:73
 msgid "Use an anonymous user when authenticating"
 msgstr "Při ověřování použít anonymního uživatele"
 
-#. Translator: List here is a verb as in 'List all mounts'
 #: gio/gio-tool-mount.c:74
+#, fuzzy
+#| msgid "Mount as mountable"
+msgid "Mount read-only"
+msgstr "Připojit jako připojitelný"
+
+#. Translator: List here is a verb as in 'List all mounts'
+#: gio/gio-tool-mount.c:76
 msgid "List user-interesting volumes, drives and mounts"
 msgstr "Vypsat uživatelsky zajímavé svazky, disky a připojení"
 
-#: gio/gio-tool-mount.c:75
+#: gio/gio-tool-mount.c:77
 msgid "Monitor user-interesting volume, drive and mount events"
 msgstr "Sledování uživatelsky zajímavých událostí svazků, disků a připojení"
 
-#: gio/gio-tool-mount.c:76
+#: gio/gio-tool-mount.c:78
 msgid "Show extra information"
 msgstr "Zobrazit doplňující informace"
 
-#: gio/gio-tool-mount.c:77
+#: gio/gio-tool-mount.c:79
 msgid "The numeric PIM when unlocking a VeraCrypt volume"
 msgstr "Číselný PIM pro odemykání svazku VeraCrypt"
 
-#: gio/gio-tool-mount.c:77
+#: gio/gio-tool-mount.c:79
 msgid "PIM"
 msgstr "PIM"
 
-#: gio/gio-tool-mount.c:78
+#: gio/gio-tool-mount.c:80
 msgid "Mount a TCRYPT hidden volume"
 msgstr "Připojit skrytý svazek TCRYPT"
 
-#: gio/gio-tool-mount.c:79
+#: gio/gio-tool-mount.c:81
 msgid "Mount a TCRYPT system volume"
 msgstr "Připojit systémový svazek TCRYPT"
 
-#: gio/gio-tool-mount.c:276 gio/gio-tool-mount.c:308
+#: gio/gio-tool-mount.c:278 gio/gio-tool-mount.c:310
 msgid "Anonymous access denied"
 msgstr "Anonymní přístup byl zamítnut"
 
-#: gio/gio-tool-mount.c:559
+#: gio/gio-tool-mount.c:561
 msgid "No drive for device file"
 msgstr "Pro soubor zařízení není žádné médium"
 
-#: gio/gio-tool-mount.c:1051
+#: gio/gio-tool-mount.c:1053
 msgid "No volume for given ID"
 msgstr "Pro dané ID není žádný svazek"
 
-#: gio/gio-tool-mount.c:1240
+#: gio/gio-tool-mount.c:1242
 msgid "Mount or unmount the locations."
 msgstr "Připojit nebo odpojit umístění."
 
@@ -3155,7 +3183,7 @@ msgstr ""
 msgid "Invalid filename %s"
 msgstr "Neplatný název souboru %s"
 
-#: gio/glocalfile.c:1017
+#: gio/glocalfile.c:959
 #, c-format
 msgid "Error getting filesystem info for %s: %s"
 msgstr "Chyba při získávání informace o souborovém systému pro %s: %s"
@@ -3164,130 +3192,130 @@ msgstr "Chyba při získávání informace o souborovém systému pro %s: %s"
 #. * the enclosing (user visible) mount of a file, but none
 #. * exists.
 #.
-#: gio/glocalfile.c:1155
+#: gio/glocalfile.c:1097
 #, c-format
 msgid "Containing mount for file %s not found"
 msgstr "Přípojení obsahující soubor %s nebylo nalezen"
 
-#: gio/glocalfile.c:1178
+#: gio/glocalfile.c:1120
 msgid "Can’t rename root directory"
 msgstr "Nelze přejmenovat kořenovou složku"
 
-#: gio/glocalfile.c:1196 gio/glocalfile.c:1221
+#: gio/glocalfile.c:1138 gio/glocalfile.c:1163
 #, c-format
 msgid "Error renaming file %s: %s"
 msgstr "Chyba při přejmenovávání souboru %s: %s"
 
-#: gio/glocalfile.c:1204
+#: gio/glocalfile.c:1146
 msgid "Can’t rename file, filename already exists"
 msgstr "Soubor nelze přejmenovat, název souboru již existuje"
 
-#: gio/glocalfile.c:1218 gio/glocalfile.c:2705 gio/glocalfile.c:2733
-#: gio/glocalfile.c:2872 gio/glocalfileoutputstream.c:658
+#: gio/glocalfile.c:1160 gio/glocalfile.c:2648 gio/glocalfile.c:2676
+#: gio/glocalfile.c:2815 gio/glocalfileoutputstream.c:658
 msgid "Invalid filename"
 msgstr "Neplatný název souboru"
 
-#: gio/glocalfile.c:1421 gio/glocalfile.c:1432
+#: gio/glocalfile.c:1363 gio/glocalfile.c:1374
 #, c-format
 msgid "Error opening file %s: %s"
 msgstr "Chyba při otevírání souboru %s: %s"
 
-#: gio/glocalfile.c:1557
+#: gio/glocalfile.c:1499
 #, c-format
 msgid "Error removing file %s: %s"
 msgstr "Chyba při odstraňování souboru %s: %s"
 
-#: gio/glocalfile.c:2166
+#: gio/glocalfile.c:2109
 #, c-format
 msgid "Unable to trash child file %s"
 msgstr "Nelze zahodit soubor potomka %s do koše"
 
-#: gio/glocalfile.c:2230 gio/glocalfile.c:2241 gio/glocalfile.c:2271
+#: gio/glocalfile.c:2173 gio/glocalfile.c:2184 gio/glocalfile.c:2214
 #, c-format
 msgid "Error trashing file %s: %s"
 msgstr "Chyba při zahazování souboru %s do koše: %s"
 
-#: gio/glocalfile.c:2292
+#: gio/glocalfile.c:2235
 #, c-format
 msgid "Unable to create trash directory %s: %s"
 msgstr "Nelze vytvořit složku koše %s: %s"
 
-#: gio/glocalfile.c:2313
+#: gio/glocalfile.c:2256
 #, c-format
 msgid "Unable to find toplevel directory to trash %s"
 msgstr "Nezdařilo se najít složku nejvyšší úrovně pro vyhození %s"
 
-#: gio/glocalfile.c:2321
+#: gio/glocalfile.c:2264
 #, c-format
 msgid "Trashing on system internal mounts is not supported"
 msgstr ""
 "Přesouvání do koše na svazku připojeném interně systémem není podporováno"
 
-#: gio/glocalfile.c:2407 gio/glocalfile.c:2435
+#: gio/glocalfile.c:2350 gio/glocalfile.c:2378
 #, c-format
 msgid "Unable to find or create trash directory %s to trash %s"
 msgstr "Nezdařilo se najít nebo vytvořit složku koše %s pro vyhození %s"
 
-#: gio/glocalfile.c:2528
+#: gio/glocalfile.c:2471
 #, c-format
 msgid "Unable to create trashing info file for %s: %s"
 msgstr "Nelze vytvořit informační soubor o koši pro %s: %s"
 
-#: gio/glocalfile.c:2616
+#: gio/glocalfile.c:2559
 #, c-format
 msgid "Unable to trash file %s across filesystem boundaries"
 msgstr "Nelze zahodit soubor %s do koše mimo hranice souborového systému"
 
-#: gio/glocalfile.c:2620 gio/glocalfile.c:2676
+#: gio/glocalfile.c:2563 gio/glocalfile.c:2619
 #, c-format
 msgid "Unable to trash file %s: %s"
 msgstr "Nelze zahodit soubor %s do koše: %s"
 
-#: gio/glocalfile.c:2682
+#: gio/glocalfile.c:2625
 #, c-format
 msgid "Unable to trash file %s"
 msgstr "Nelze zahodit soubor %s do koše"
 
-#: gio/glocalfile.c:2708
+#: gio/glocalfile.c:2651
 #, c-format
 msgid "Error creating directory %s: %s"
 msgstr "Chyba při vytváření složky %s: %s"
 
-#: gio/glocalfile.c:2737
+#: gio/glocalfile.c:2680
 #, c-format
 msgid "Filesystem does not support symbolic links"
 msgstr "Systém souborů nepodporuje symbolické odkazy"
 
-#: gio/glocalfile.c:2740
+#: gio/glocalfile.c:2683
 #, c-format
 msgid "Error making symbolic link %s: %s"
 msgstr "Chyba při vytváření symbolického odkazu %s: %s"
 
-#: gio/glocalfile.c:2783 gio/glocalfile.c:2818 gio/glocalfile.c:2875
+#: gio/glocalfile.c:2726 gio/glocalfile.c:2761 gio/glocalfile.c:2818
 #, c-format
 msgid "Error moving file %s: %s"
 msgstr "Chyba při přesunování souboru %s: %s"
 
-#: gio/glocalfile.c:2806
+#: gio/glocalfile.c:2749
 msgid "Can’t move directory over directory"
 msgstr "Složku nelze přesunout nad složku"
 
-#: gio/glocalfile.c:2832 gio/glocalfileoutputstream.c:1110
-#: gio/glocalfileoutputstream.c:1124 gio/glocalfileoutputstream.c:1139
-#: gio/glocalfileoutputstream.c:1156 gio/glocalfileoutputstream.c:1176
+#: gio/glocalfile.c:2775 gio/glocalfileoutputstream.c:1126
+#: gio/glocalfileoutputstream.c:1140 gio/glocalfileoutputstream.c:1155
+#: gio/glocalfileoutputstream.c:1172 gio/glocalfileoutputstream.c:1192
 msgid "Backup file creation failed"
 msgstr "Vytvoření záložního souboru selhalo"
 
-#: gio/glocalfile.c:2851
+#: gio/glocalfile.c:2794
 #, c-format
 msgid "Error removing target file: %s"
 msgstr "Chyba při odstraňování cílového souboru: %s"
 
-#: gio/glocalfile.c:2865
+#: gio/glocalfile.c:2808
 msgid "Move between mounts not supported"
 msgstr "Přesunování mezi připojeními není podporováno"
 
-#: gio/glocalfile.c:3041
+#: gio/glocalfile.c:2984
 #, c-format
 msgid "Could not determine the disk usage of %s: %s"
 msgstr "Nelze zjistit využití disku %s: %s"
@@ -3309,117 +3337,117 @@ msgstr "Neplatný název rozšířeného atributu"
 msgid "Error setting extended attribute “%s”: %s"
 msgstr "Chyba při nastavování rozšířeného atributu „%s“: %s"
 
-#: gio/glocalfileinfo.c:1783 gio/win32/gwinhttpfile.c:191
+#: gio/glocalfileinfo.c:1788 gio/win32/gwinhttpfile.c:191
 msgid " (invalid encoding)"
 msgstr " (neplatné kódování)"
 
-#: gio/glocalfileinfo.c:1948 gio/glocalfileoutputstream.c:945
-#: gio/glocalfileoutputstream.c:997
+#: gio/glocalfileinfo.c:1953 gio/glocalfileoutputstream.c:948
+#: gio/glocalfileoutputstream.c:1000
 #, c-format
 msgid "Error when getting information for file “%s”: %s"
 msgstr "Chyba při získávání informací pro soubor „%s“: %s"
 
-#: gio/glocalfileinfo.c:2265
+#: gio/glocalfileinfo.c:2270
 #, c-format
 msgid "Error when getting information for file descriptor: %s"
 msgstr "Chyba při získávání informací pro popisovače souboru: %s"
 
-#: gio/glocalfileinfo.c:2310
+#: gio/glocalfileinfo.c:2315
 msgid "Invalid attribute type (uint32 expected)"
 msgstr "Neplatný typ atributu (očekáván uint32)"
 
-#: gio/glocalfileinfo.c:2328
+#: gio/glocalfileinfo.c:2333
 msgid "Invalid attribute type (uint64 expected)"
 msgstr "Neplatný typ atributu (očekáván uint64)"
 
-#: gio/glocalfileinfo.c:2347 gio/glocalfileinfo.c:2366
+#: gio/glocalfileinfo.c:2352 gio/glocalfileinfo.c:2371
 msgid "Invalid attribute type (byte string expected)"
 msgstr "Neplatný typ atributu (očekáván bajtový řetězec)"
 
-#: gio/glocalfileinfo.c:2413
+#: gio/glocalfileinfo.c:2418
 msgid "Cannot set permissions on symlinks"
 msgstr "Nelze nastavit oprávnění na symbolických odkazech"
 
-#: gio/glocalfileinfo.c:2429
+#: gio/glocalfileinfo.c:2434
 #, c-format
 msgid "Error setting permissions: %s"
 msgstr "Chyba při nastavování oprávnění: %s"
 
-#: gio/glocalfileinfo.c:2480
+#: gio/glocalfileinfo.c:2485
 #, c-format
 msgid "Error setting owner: %s"
 msgstr "Chyba při nastavování vlastníka: %s"
 
-#: gio/glocalfileinfo.c:2503
+#: gio/glocalfileinfo.c:2508
 msgid "symlink must be non-NULL"
 msgstr "symbolický odkaz nesmí být prázdný"
 
-#: gio/glocalfileinfo.c:2513 gio/glocalfileinfo.c:2532
-#: gio/glocalfileinfo.c:2543
+#: gio/glocalfileinfo.c:2518 gio/glocalfileinfo.c:2537
+#: gio/glocalfileinfo.c:2548
 #, c-format
 msgid "Error setting symlink: %s"
 msgstr "Chyba při nastavování symbolického odkazu: %s"
 
-#: gio/glocalfileinfo.c:2522
+#: gio/glocalfileinfo.c:2527
 msgid "Error setting symlink: file is not a symlink"
 msgstr ""
 "Chyba při nastavování symbolického odkazu: soubor není symbolickým odkazem"
 
-#: gio/glocalfileinfo.c:2614
+#: gio/glocalfileinfo.c:2619
 #, c-format
 msgid "Extra nanoseconds %d for UNIX timestamp %lld are negative"
 msgstr "Dodatečné nanosekundy %d pro UNIXové časové razítko %lld jsou záporné."
 
-#: gio/glocalfileinfo.c:2623
+#: gio/glocalfileinfo.c:2628
 #, c-format
 msgid "Extra nanoseconds %d for UNIX timestamp %lld reach 1 second"
 msgstr ""
 "Dodatečné nanosekundy %d pro UNIXové časové razítko %lld dosáhly 1 sekundy."
 
-#: gio/glocalfileinfo.c:2633
+#: gio/glocalfileinfo.c:2638
 #, c-format
 msgid "UNIX timestamp %lld does not fit into 64 bits"
 msgstr "UNIXové časové razítko %lld se nevleze do 64 bitů."
 
-#: gio/glocalfileinfo.c:2644
+#: gio/glocalfileinfo.c:2649
 #, c-format
 msgid "UNIX timestamp %lld is outside of the range supported by Windows"
 msgstr "UNIXové časové razítko %lld je mimo rozsah podporovaný Windows."
 
-#: gio/glocalfileinfo.c:2776
+#: gio/glocalfileinfo.c:2781
 #, c-format
 msgid "File name “%s” cannot be converted to UTF-16"
 msgstr "Název souboru „%s“ se nezdařilo převést do UTF-16."
 
-#: gio/glocalfileinfo.c:2795
+#: gio/glocalfileinfo.c:2800
 #, c-format
 msgid "File “%s” cannot be opened: Windows Error %lu"
 msgstr "Soubor „%s“ se nezdařilo otevřít: chyba Windows %lu"
 
-#: gio/glocalfileinfo.c:2808
+#: gio/glocalfileinfo.c:2813
 #, c-format
 msgid "Error setting modification or access time for file “%s”: %lu"
 msgstr "Chyba při nastavování času změny nebo přístupu u souboru „%s“: %lu"
 
-#: gio/glocalfileinfo.c:2985
+#: gio/glocalfileinfo.c:2990
 #, c-format
 msgid "Error setting modification or access time: %s"
 msgstr "Chyba při nastavování času změny nebo přístupu: %s"
 
-#: gio/glocalfileinfo.c:3008
+#: gio/glocalfileinfo.c:3013
 msgid "SELinux context must be non-NULL"
 msgstr "Kontext SELinux nesmí být prázdný."
 
-#: gio/glocalfileinfo.c:3015
+#: gio/glocalfileinfo.c:3020
 msgid "SELinux is not enabled on this system"
 msgstr "V tomto systému není SELinux povolen"
 
-#: gio/glocalfileinfo.c:3025
+#: gio/glocalfileinfo.c:3030
 #, c-format
 msgid "Error setting SELinux context: %s"
 msgstr "Chyba při nastavování kontextu SELinux: %s"
 
-#: gio/glocalfileinfo.c:3122
+#: gio/glocalfileinfo.c:3127
 #, c-format
 msgid "Setting attribute %s not supported"
 msgstr "Nastavení atributu %s není podporováno"
@@ -3436,7 +3464,7 @@ msgid "Error closing file: %s"
 msgstr "Chyba při zavírání souboru: %s"
 
 #: gio/glocalfileinputstream.c:274 gio/glocalfileoutputstream.c:565
-#: gio/glocalfileoutputstream.c:1194
+#: gio/glocalfileoutputstream.c:1210
 #, c-format
 msgid "Error seeking in file: %s"
 msgstr "Chyba při hledání v souboru: %s"
@@ -3466,33 +3494,34 @@ msgstr "Chyba při vytváření záložní kopie: %s"
 msgid "Error renaming temporary file: %s"
 msgstr "Chyba při přejmenovávání dočasného souboru: %s"
 
-#: gio/glocalfileoutputstream.c:611 gio/glocalfileoutputstream.c:1247
+#: gio/glocalfileoutputstream.c:611 gio/glocalfileoutputstream.c:1227
 #, c-format
 msgid "Error truncating file: %s"
 msgstr "Chyba při zkracování souboru: %s"
 
-#: gio/glocalfileoutputstream.c:664 gio/glocalfileoutputstream.c:909
-#: gio/glocalfileoutputstream.c:1228 gio/gsubprocess.c:233
+#: gio/glocalfileoutputstream.c:664 gio/glocalfileoutputstream.c:912
+#: gio/gsubprocess.c:233
 #, c-format
 msgid "Error opening file “%s”: %s"
 msgstr "Chyba při otevírání souboru %s: %s"
 
-#: gio/glocalfileoutputstream.c:959
+#: gio/glocalfileoutputstream.c:962
 msgid "Target file is a directory"
 msgstr "Cílový soubor je složka"
 
-#: gio/glocalfileoutputstream.c:973
+#: gio/glocalfileoutputstream.c:976
 msgid "Target file is not a regular file"
 msgstr "Cílový soubor není obyčejným souborem"
 
-#: gio/glocalfileoutputstream.c:1015
+#: gio/glocalfileoutputstream.c:1018
 msgid "The file was externally modified"
 msgstr "Soubor byl externě pozměněn"
 
-#: gio/glocalfileoutputstream.c:1210
-#, c-format
-msgid "Error removing old file: %s"
-msgstr "Chyba při odstraňování starého souboru: %s"
+#: gio/glocalfileoutputstream.c:1060
+#, fuzzy, c-format
+#| msgid "Error renaming temporary file: %s"
+msgid "Error creating temporary file: %s"
+msgstr "Chyba při přejmenovávání dočasného souboru: %s"
 
 #: gio/gmemoryinputstream.c:473 gio/gmemoryoutputstream.c:751
 msgid "Invalid GSeekType supplied"
@@ -3591,7 +3620,7 @@ msgstr "Síť není dostupná"
 
 #: gio/gnetworkmonitorbase.c:259 gio/gnetworkmonitorbase.c:290
 #: gio/gnetworkmonitornetlink.c:833 gio/gnetworkmonitornetlink.c:854
-#: gio/gnetworkmonitornetlink.c:911
+#: gio/gnetworkmonitornetlink.c:918 gio/gnetworkmonitornetlink.c:941
 msgid "Host unreachable"
 msgstr "Počítač není dostupný"
 
@@ -3661,7 +3690,7 @@ msgstr "Neplatná doména"
 msgid "The resource at “%s” does not exist"
 msgstr "Prostředek v „%s“ neexistuje"
 
-#: gio/gresource.c:915
+#: gio/gresource.c:923
 #, c-format
 msgid "The resource at “%s” failed to decompress"
 msgstr "Selhala dekomprimace prostředku v „%s“"
@@ -4049,7 +4078,7 @@ msgstr "Neplatný soket, spuštění selhalo kvůli: %s"
 msgid "Socket is already closed"
 msgstr "Soket je již ukončen"
 
-#: gio/gsocket.c:465 gio/gsocket.c:3360 gio/gsocket.c:4732 gio/gsocket.c:4790
+#: gio/gsocket.c:465 gio/gsocket.c:3361 gio/gsocket.c:4733 gio/gsocket.c:4791
 #: gio/gthreadedresolver.c:1572
 msgid "Socket I/O timed out"
 msgstr "Časový limit V/V soketu vypršel"
@@ -4072,147 +4101,147 @@ msgstr "Byla zadána neznámá rodina"
 msgid "Unknown protocol was specified"
 msgstr "Byl zadán neznámý protokol"
 
-#: gio/gsocket.c:1267
+#: gio/gsocket.c:1268
 #, c-format
 msgid "Cannot use datagram operations on a non-datagram socket."
 msgstr "Nelze používat datagramové operace na nedatagramovém soketu."
 
-#: gio/gsocket.c:1284
+#: gio/gsocket.c:1285
 #, c-format
 msgid "Cannot use datagram operations on a socket with a timeout set."
 msgstr ""
 "Nelze používat datagramové operace na soketu s nastaveným časovým limitem."
 
-#: gio/gsocket.c:2094
+#: gio/gsocket.c:2095
 #, c-format
 msgid "could not get local address: %s"
 msgstr "nezdařilo se získat místní adresu: %s"
 
-#: gio/gsocket.c:2140
+#: gio/gsocket.c:2141
 #, c-format
 msgid "could not get remote address: %s"
 msgstr "nezdařilo se získat vzdálenou adresu: %s"
 
-#: gio/gsocket.c:2206
+#: gio/gsocket.c:2207
 #, c-format
 msgid "could not listen: %s"
 msgstr "nezdařilo se naslouchání: %s"
 
-#: gio/gsocket.c:2310
+#: gio/gsocket.c:2311
 #, c-format
 msgid "Error binding to address %s: %s"
 msgstr "Chyba při navázání na adresu %s: %s"
 
-#: gio/gsocket.c:2448
+#: gio/gsocket.c:2449
 #, c-format
 msgid "Interface name too long"
 msgstr "Název rozhraní je příliš dlouhý"
 
-#: gio/gsocket.c:2461 gio/gsocket.c:2786
+#: gio/gsocket.c:2462 gio/gsocket.c:2787
 #, c-format
 msgid "Interface not found: %s"
 msgstr "Rozhraní nebylo nalezeno: %s"
 
-#: gio/gsocket.c:2542 gio/gsocket.c:2579 gio/gsocket.c:2689 gio/gsocket.c:2714
-#: gio/gsocket.c:2760 gio/gsocket.c:2818 gio/gsocket.c:2836
+#: gio/gsocket.c:2543 gio/gsocket.c:2580 gio/gsocket.c:2690 gio/gsocket.c:2715
+#: gio/gsocket.c:2761 gio/gsocket.c:2819 gio/gsocket.c:2837
 #, c-format
 msgid "Error joining multicast group: %s"
 msgstr "Chyba připojování ke skupině hromadného vysílání: %s"
 
-#: gio/gsocket.c:2543 gio/gsocket.c:2580 gio/gsocket.c:2690 gio/gsocket.c:2715
-#: gio/gsocket.c:2761 gio/gsocket.c:2819 gio/gsocket.c:2837
+#: gio/gsocket.c:2544 gio/gsocket.c:2581 gio/gsocket.c:2691 gio/gsocket.c:2716
+#: gio/gsocket.c:2762 gio/gsocket.c:2820 gio/gsocket.c:2838
 #, c-format
 msgid "Error leaving multicast group: %s"
 msgstr "Chyba při opouštění skupiny hromadného vysílání: %s"
 
-#: gio/gsocket.c:2544
+#: gio/gsocket.c:2545
 msgid "No support for source-specific multicast"
 msgstr "Není podpora pro hromadné vysílání určené zdrojem"
 
-#: gio/gsocket.c:2691
+#: gio/gsocket.c:2692
 msgid "Unsupported socket family"
 msgstr "Nepodporovaná rodina soketů"
 
-#: gio/gsocket.c:2716
+#: gio/gsocket.c:2717
 msgid "source-specific not an IPv4 address"
 msgstr "určení zdroje není adresa IPv4"
 
-#: gio/gsocket.c:2762
+#: gio/gsocket.c:2763
 msgid "No support for IPv4 source-specific multicast"
 msgstr "Není podpora pro hromadné vysílání určené zdrojem IPv4"
 
-#: gio/gsocket.c:2820
+#: gio/gsocket.c:2821
 msgid "No support for IPv6 source-specific multicast"
 msgstr "Není podpora pro hromadné vysílání určené zdrojem IPv6"
 
-#: gio/gsocket.c:3056
+#: gio/gsocket.c:3057
 #, c-format
 msgid "Error accepting connection: %s"
 msgstr "Chyba při přijímání spojení: %s"
 
-#: gio/gsocket.c:3185
+#: gio/gsocket.c:3186
 msgid "Connection in progress"
 msgstr "Probíhá spojení"
 
-#: gio/gsocket.c:3236
+#: gio/gsocket.c:3237
 msgid "Unable to get pending error: "
 msgstr "Nelze získat nevyřízenou chybu: "
 
-#: gio/gsocket.c:3425
+#: gio/gsocket.c:3426
 #, c-format
 msgid "Error receiving data: %s"
 msgstr "Chyba při získávání dat: %s"
 
-#: gio/gsocket.c:3764
+#: gio/gsocket.c:3765
 #, c-format
 msgid "Error sending data: %s"
 msgstr "Chyba při odesílání dat: %s"
 
-#: gio/gsocket.c:3951
+#: gio/gsocket.c:3952
 #, c-format
 msgid "Unable to shutdown socket: %s"
 msgstr "Nelze ukončit soket: %s"
 
-#: gio/gsocket.c:4032
+#: gio/gsocket.c:4033
 #, c-format
 msgid "Error closing socket: %s"
 msgstr "Chyba při zavírání soketu: %s"
 
-#: gio/gsocket.c:4725
+#: gio/gsocket.c:4726
 #, c-format
 msgid "Waiting for socket condition: %s"
 msgstr "Čeká se na stav soketu: %s"
 
-#: gio/gsocket.c:5115 gio/gsocket.c:5131 gio/gsocket.c:5144
+#: gio/gsocket.c:5116 gio/gsocket.c:5132 gio/gsocket.c:5145
 #, c-format
 msgid "Unable to send message: %s"
 msgstr "Nezdařilo se odeslat zprávu: %s"
 
-#: gio/gsocket.c:5116 gio/gsocket.c:5132 gio/gsocket.c:5145
+#: gio/gsocket.c:5117 gio/gsocket.c:5133 gio/gsocket.c:5146
 msgid "Message vectors too large"
 msgstr "Vektory zprávy jsou příliš rozsáhlé"
 
-#: gio/gsocket.c:5161 gio/gsocket.c:5163 gio/gsocket.c:5310 gio/gsocket.c:5395
-#: gio/gsocket.c:5573 gio/gsocket.c:5613 gio/gsocket.c:5615
+#: gio/gsocket.c:5162 gio/gsocket.c:5164 gio/gsocket.c:5311 gio/gsocket.c:5396
+#: gio/gsocket.c:5574 gio/gsocket.c:5614 gio/gsocket.c:5616
 #, c-format
 msgid "Error sending message: %s"
 msgstr "Chyba při odesílání zprávy: %s"
 
-#: gio/gsocket.c:5337
+#: gio/gsocket.c:5338
 msgid "GSocketControlMessage not supported on Windows"
 msgstr "GSocketControlMessage nepodporováno na Windows"
 
-#: gio/gsocket.c:5810 gio/gsocket.c:5886 gio/gsocket.c:6112
+#: gio/gsocket.c:5811 gio/gsocket.c:5887 gio/gsocket.c:6113
 #, c-format
 msgid "Error receiving message: %s"
 msgstr "Chyba při získávání zprávy: %s"
 
-#: gio/gsocket.c:6397 gio/gsocket.c:6408 gio/gsocket.c:6471
+#: gio/gsocket.c:6398 gio/gsocket.c:6409 gio/gsocket.c:6472
 #, c-format
 msgid "Unable to read socket credentials: %s"
 msgstr "Nelze číst pověření k soketu: %s"
 
-#: gio/gsocket.c:6480
+#: gio/gsocket.c:6481
 msgid "g_socket_get_credentials not implemented for this OS"
 msgstr "g_socket_get_credentials není u tohoto OS implementováno"
 
@@ -4253,29 +4282,35 @@ msgstr "Naslouchající je již uzavřen"
 msgid "Added socket is closed"
 msgstr "Přidaný soket je uzavřen"
 
-#: gio/gsocks4aproxy.c:120
+#: gio/gsocks4aproxy.c:118 gio/gsocks5proxy.c:302
+#, fuzzy, c-format
+#| msgid "Invalid IPv6 address ‘%.*s’ in URI"
+msgid "Invalid IP address “%s”"
+msgstr "Neplatná adresa IPv6 „%.*s“ v adrese URI"
+
+#: gio/gsocks4aproxy.c:127
 #, c-format
 msgid "SOCKSv4 does not support IPv6 address “%s”"
 msgstr "SOCKSv4 nepodporuje adresy IPv6 „%s“"
 
-#: gio/gsocks4aproxy.c:138
+#: gio/gsocks4aproxy.c:145
 msgid "Username is too long for SOCKSv4 protocol"
 msgstr "Uživatelské jméno je příliš dlouhé na protokol SOCKSv4"
 
-#: gio/gsocks4aproxy.c:155
+#: gio/gsocks4aproxy.c:162
 #, c-format
 msgid "Hostname “%s” is too long for SOCKSv4 protocol"
 msgstr "Název počítače „%s“ je na protokol SOCKSv4 příliš dlouhý"
 
-#: gio/gsocks4aproxy.c:181
+#: gio/gsocks4aproxy.c:188
 msgid "The server is not a SOCKSv4 proxy server."
 msgstr "Server není proxy serverem SOCKSv4."
 
-#: gio/gsocks4aproxy.c:188
+#: gio/gsocks4aproxy.c:195
 msgid "Connection through SOCKSv4 server was rejected"
 msgstr "Spojení přes server SOCKSv4 bylo odmítnuto"
 
-#: gio/gsocks5proxy.c:155 gio/gsocks5proxy.c:356 gio/gsocks5proxy.c:366
+#: gio/gsocks5proxy.c:155 gio/gsocks5proxy.c:365 gio/gsocks5proxy.c:375
 msgid "The server is not a SOCKSv5 proxy server."
 msgstr "Server není proxy serverem SOCKSv5."
 
@@ -4298,44 +4333,44 @@ msgid "SOCKSv5 authentication failed due to wrong username or password."
 msgstr ""
 "Ověření SOCKSv5 selhalo z důvodu chybného uživatelského jména nebo hesla."
 
-#: gio/gsocks5proxy.c:315
+#: gio/gsocks5proxy.c:324
 #, c-format
 msgid "Hostname “%s” is too long for SOCKSv5 protocol"
 msgstr "Název počítače „%s“ je na protokol SOCKSv5 příliš dlouhý"
 
-#: gio/gsocks5proxy.c:380
+#: gio/gsocks5proxy.c:389
 msgid "The SOCKSv5 proxy server uses unknown address type."
 msgstr "Proxy server SOCKSv5 používá neznámý typ adresy."
 
-#: gio/gsocks5proxy.c:387
+#: gio/gsocks5proxy.c:396
 msgid "Internal SOCKSv5 proxy server error."
 msgstr "Vnitřní chyba proxy serveru SOCKSv5."
 
-#: gio/gsocks5proxy.c:393
+#: gio/gsocks5proxy.c:402
 msgid "SOCKSv5 connection not allowed by ruleset."
 msgstr "Spojení SOCKSv5 není povoleno zadaným pravidlem."
 
-#: gio/gsocks5proxy.c:400
+#: gio/gsocks5proxy.c:409
 msgid "Host unreachable through SOCKSv5 server."
 msgstr "Počítač není přes server SOCKSv5 dostupný."
 
-#: gio/gsocks5proxy.c:406
+#: gio/gsocks5proxy.c:415
 msgid "Network unreachable through SOCKSv5 proxy."
 msgstr "Síť není přes server SOCKSv5 dostupná."
 
-#: gio/gsocks5proxy.c:412
+#: gio/gsocks5proxy.c:421
 msgid "Connection refused through SOCKSv5 proxy."
 msgstr "Spojení bylo přes SOCKSv5 proxy odmítnuto."
 
-#: gio/gsocks5proxy.c:418
+#: gio/gsocks5proxy.c:427
 msgid "SOCKSv5 proxy does not support “connect” command."
 msgstr "SOCKSv5 proxy nepodporuje příkaz „connect“."
 
-#: gio/gsocks5proxy.c:424
+#: gio/gsocks5proxy.c:433
 msgid "SOCKSv5 proxy does not support provided address type."
 msgstr "SOCKSv5 proxy nepodporuje poskytnutý typ adresy."
 
-#: gio/gsocks5proxy.c:430
+#: gio/gsocks5proxy.c:439
 msgid "Unknown SOCKSv5 proxy error."
 msgstr "Neznámá chyba SOCKSv5 proxy."
 
@@ -4517,7 +4552,7 @@ msgid "Error reading from file descriptor: %s"
 msgstr "Chyba při čtení z popisovače souboru: %s"
 
 #: gio/gunixinputstream.c:406 gio/gunixoutputstream.c:515
-#: gio/gwin32inputstream.c:216 gio/gwin32outputstream.c:203
+#: gio/gwin32inputstream.c:231 gio/gwin32outputstream.c:203
 #, c-format
 msgid "Error closing file descriptor: %s"
 msgstr "Chyba při zavírání popisovače souboru: %s"
@@ -4533,7 +4568,7 @@ msgstr "Kořen systému souborů"
 msgid "Error writing to file descriptor: %s"
 msgstr "Chyba při zápisu do popisovače souboru: %s"
 
-#: gio/gunixsocketaddress.c:245
+#: gio/gunixsocketaddress.c:293
 msgid "Abstract UNIX domain socket addresses not supported on this system"
 msgstr "V tomto systému nejsou podporovány abstraktní adresy soketů domén UNIX"
 
@@ -4548,23 +4583,23 @@ msgstr "svazek neumí vysouvací operaci eject"
 msgid "volume doesn’t implement eject or eject_with_operation"
 msgstr "svazek neumí vysouvací operaci eject nebo eject_with_operation"
 
-#: gio/gwin32appinfo.c:5286
+#: gio/gwin32appinfo.c:4935
 #, fuzzy, c-format
 msgid "The app ‘%s’ in the application object has no verbs"
 msgstr "Aplikace „%s“ v objektu aplikace nemá žádná slovesa"
 
-#: gio/gwin32appinfo.c:5290
+#: gio/gwin32appinfo.c:4939
 #, fuzzy, c-format
 msgid ""
 "The app ‘%s’ and the handler ‘%s’ in the application object have no verbs"
 msgstr "Aplikace „%s“ a obsluha „%s“ v objektu aplikace nemá žádná slovesa"
 
-#: gio/gwin32inputstream.c:184
+#: gio/gwin32inputstream.c:199
 #, c-format
 msgid "Error reading from handle: %s"
 msgstr "Chyba při čtení z obsluhy: %s"
 
-#: gio/gwin32inputstream.c:231 gio/gwin32outputstream.c:218
+#: gio/gwin32inputstream.c:246 gio/gwin32outputstream.c:218
 #, c-format
 msgid "Error closing handle: %s"
 msgstr "Chyba při zavírání obsluhy: %s"
@@ -4574,16 +4609,102 @@ msgstr "Chyba při zavírání obsluhy: %s"
 msgid "Error writing to handle: %s"
 msgstr "Chyba při zápisu do obsluhy: %s"
 
-#: gio/gzlibcompressor.c:492 gio/gzlibdecompressor.c:341
+#: gio/gwin32security.c:74
+#, c-format
+msgid "%s failed: %s"
+msgstr ""
+
+#: gio/gwin32security.c:96 gio/gwin32security.c:353
+#, fuzzy, c-format
+#| msgid "The URI “%s” is invalid"
+msgid "The name “%s” is not valid"
+msgstr "Adresa URI „%s“ je neplatné"
+
+#: gio/gwin32security.c:123
+#, fuzzy, c-format
+#| msgid "“%s” is not a valid name"
+msgid "“%s” is not a plain directory"
+msgstr "„%s“ není platným názvem"
+
+#: gio/gwin32security.c:123
+#, fuzzy, c-format
+#| msgid "“%s” is not a valid name"
+msgid "“%s” is not a plain file"
+msgstr "„%s“ není platným názvem"
+
+#: gio/gwin32security.c:163
+#, c-format
+msgid "The access rights of “%s” are open to everyone"
+msgstr ""
+
+#: gio/gwin32security.c:171
+#, fuzzy, c-format
+#| msgid "The string “%s” is not a valid D-Bus GUID"
+msgid "The access rights of “%s” are not valid"
+msgstr "Řetězec „%s“ není platné D-Bus GUID"
+
+#: gio/gwin32security.c:196
+#, c-format
+msgid ""
+"The access rights of “%s” have an entry of the type %d, which is not "
+"supported"
+msgstr ""
+
+#: gio/gwin32security.c:206
+#, c-format
+msgid "The access rights of “%s” have an entry that is not valid"
+msgstr ""
+
+#: gio/gwin32security.c:227
+#, c-format
+msgid "The access rights of “%s” give write access to %s"
+msgstr ""
+
+#: gio/gwin32security.c:228
+#, c-format
+msgid "The access rights of “%s” give access to %s"
+msgstr ""
+
+#: gio/gwin32security.c:262
+#, c-format
+msgid ""
+"The volume of “%s” cannot be shown to keep access rights, so nothing on it "
+"is private"
+msgstr ""
+
+#: gio/gwin32security.c:287
+#, c-format
+msgid "“%s” is owned by %s, not by the user, SYSTEM or the administrators"
+msgstr ""
+
+#: gio/gwin32security.c:374
+#, fuzzy, c-format
+#| msgid "File “%s” is too large"
+msgid "“%s” exists already"
+msgstr "Soubor „%s“ je příliš velký"
+
+#: gio/gwin32security.c:530
+#, fuzzy, c-format
+#| msgid "Cannot parse integer value “%s” for %s"
+msgid "Cannot use the file “%s”"
+msgstr "Nelze zpracovat celočíselnou hodnotu „%s“ u %s"
+
+#: gio/gwin32security.c:602
+#, fuzzy, c-format
+#| msgid "Error writing nonce file at “%s”: %s"
+msgid "Error writing to file “%s”: %s"
+msgstr "Chyba při zápisu souboru nonce na „%s“: %s"
+
+#: gio/gzlibcompressor.c:505 gio/gzlibdecompressor.c:341
 msgid "Not enough memory"
 msgstr "Nedostatek paměti"
 
-#: gio/gzlibcompressor.c:499 gio/gzlibdecompressor.c:348
+#: gio/gzlibcompressor.c:512 gio/gzlibdecompressor.c:348
 #, c-format
 msgid "Internal error: %s"
 msgstr "Vnitřní chyba: %s"
 
-#: gio/gzlibcompressor.c:512 gio/gzlibdecompressor.c:362
+#: gio/gzlibcompressor.c:525 gio/gzlibdecompressor.c:362
 msgid "Need more input"
 msgstr "Vyžadováno více na vstupu"
 
@@ -5327,7 +5448,7 @@ msgstr "Soubor „%s“ je příliš velký"
 msgid "Failed to read from file “%s”: %s"
 msgstr "Chyba při čtení ze souboru „%s“: %s"
 
-#: glib/gfileutils.c:906 glib/gfileutils.c:981 glib/gfileutils.c:1510
+#: glib/gfileutils.c:906 glib/gfileutils.c:981 glib/gfileutils.c:1514
 #, c-format
 msgid "Failed to open file “%s”: %s"
 msgstr "Nelze otevřít soubor „%s“: %s"
@@ -5362,66 +5483,66 @@ msgstr "Nelze zapisovat do souboru „%s“: funkce write() selhala: %s"
 msgid "Failed to write file “%s”: fsync() failed: %s"
 msgstr "Nelze zapisovat do souboru „%s“: funkce fsync() selhala: %s"
 
-#: glib/gfileutils.c:1378 glib/gfileutils.c:1820
+#: glib/gfileutils.c:1382 glib/gfileutils.c:1824
 #, c-format
 msgid "Failed to create file “%s”: %s"
 msgstr "Nelze vytvořit soubor „%s“: %s"
 
-#: glib/gfileutils.c:1396
+#: glib/gfileutils.c:1400
 #, c-format
 msgid "Failed to set permissions of “%s”: %s"
 msgstr "Nezdařilo se nastavit oprávnění pro „%s“: %s"
 
-#: glib/gfileutils.c:1444
+#: glib/gfileutils.c:1448
 #, c-format
 msgid "Existing file “%s” could not be removed: g_unlink() failed: %s"
 msgstr "Existující soubor „%s“ nelze odstranit: funkce g_unlink() selhala: %s"
 
-#: glib/gfileutils.c:1785
+#: glib/gfileutils.c:1789
 #, c-format
 msgid "Template “%s” invalid, should not contain a “%s”"
 msgstr "Šablona „%s“ je neplatná, neměla by obsahovat „%s“"
 
-#: glib/gfileutils.c:1798
+#: glib/gfileutils.c:1802
 #, c-format
 msgid "Template “%s” doesn’t contain XXXXXX"
 msgstr "Šablona „%s“ neobsahuje XXXXXX"
 
-#: glib/gfileutils.c:2392 glib/gfileutils.c:2421
+#: glib/gfileutils.c:2403 glib/gfileutils.c:2432
 #, c-format
 msgid "Failed to read the symbolic link “%s”: %s"
 msgstr "Nelze přečíst symbolický odkaz „%s“: %s"
 
-#: glib/giochannel.c:1375
+#: glib/giochannel.c:1376
 #, c-format
 msgid "Could not open converter from “%s” to “%s”: %s"
 msgstr "Nelze otevřít převodník z „%s“ do „%s“: %s"
 
-#: glib/giochannel.c:1728
+#: glib/giochannel.c:1729
 msgid "Can’t do a raw read in g_io_channel_read_line_string"
 msgstr "Nelze přímo číst v g_io_channel_read_line_stringg"
 
-#: glib/giochannel.c:1775 glib/giochannel.c:2034 glib/giochannel.c:2121
+#: glib/giochannel.c:1776 glib/giochannel.c:2036 glib/giochannel.c:2123
 msgid "Leftover unconverted data in read buffer"
 msgstr "Ve vstupní vyrovnávací paměti zbyla nepřevedená data"
 
-#: glib/giochannel.c:1857 glib/giochannel.c:1934
+#: glib/giochannel.c:1859 glib/giochannel.c:1936
 msgid "Channel terminates in a partial character"
 msgstr "Kanál ukončen částí znaku"
 
-#: glib/giochannel.c:1920
+#: glib/giochannel.c:1922
 msgid "Can’t do a raw read in g_io_channel_read_to_end"
 msgstr "Nelze přímo číst v g_io_channel_read_to_end"
 
-#: glib/gkeyfile.c:810 glib/gkeyfile.c:1321
+#: glib/gkeyfile.c:822 glib/gkeyfile.c:1333
 msgid "Valid key file could not be found in search dirs"
 msgstr "V složkách hledání nelze najít platný soubor klíče"
 
-#: glib/gkeyfile.c:847
+#: glib/gkeyfile.c:859
 msgid "Not a regular file"
 msgstr "Není obyčejným souborem"
 
-#: glib/gkeyfile.c:1643
+#: glib/gkeyfile.c:1659
 #, c-format
 msgid ""
 "Key file contains line “%s” which is not a key-value pair, group, or comment"
@@ -5429,50 +5550,50 @@ msgstr ""
 "Soubor klíče obsahuje „%s“, což není dvojice klíč-hodnota, skupina ani "
 "komentář"
 
-#: glib/gkeyfile.c:1700
+#: glib/gkeyfile.c:1722
 #, c-format
 msgid "Invalid group name: %s"
 msgstr "Neplatný název skupiny: %s"
 
-#: glib/gkeyfile.c:1725
+#: glib/gkeyfile.c:1747
 msgid "Key file does not start with a group"
 msgstr "Soubor klíče nezačíná skupinou"
 
-#: glib/gkeyfile.c:1749
+#: glib/gkeyfile.c:1777
 #, c-format
 msgid "Invalid key name: %.*s"
 msgstr "Neplatný název klíče: %.*s"
 
-#: glib/gkeyfile.c:1777
+#: glib/gkeyfile.c:1809
 #, c-format
 msgid "Key file contains unsupported encoding “%s”"
 msgstr "Soubor klíče obsahuje nepodporované kódování „%s“"
 
-#: glib/gkeyfile.c:2024 glib/gkeyfile.c:2198 glib/gkeyfile.c:3674
-#: glib/gkeyfile.c:3776 glib/gkeyfile.c:3886 glib/gkeyfile.c:4015
-#: glib/gkeyfile.c:4159 glib/gkeyfile.c:4409 glib/gkeyfile.c:4483
+#: glib/gkeyfile.c:2055 glib/gkeyfile.c:2229 glib/gkeyfile.c:3705
+#: glib/gkeyfile.c:3807 glib/gkeyfile.c:3917 glib/gkeyfile.c:4046
+#: glib/gkeyfile.c:4190 glib/gkeyfile.c:4440 glib/gkeyfile.c:4514
 #, c-format
 msgid "Key file does not have group “%s”"
 msgstr "Soubor klíče nemá skupinu „%s“"
 
-#: glib/gkeyfile.c:2154
+#: glib/gkeyfile.c:2185
 #, c-format
 msgid "Key file does not have key “%s” in group “%s”"
 msgstr "Soubor klíče nemá klíč „%s“ ve skupině „%s“"
 
-#: glib/gkeyfile.c:2315 glib/gkeyfile.c:2432
+#: glib/gkeyfile.c:2346 glib/gkeyfile.c:2463
 #, c-format
 msgid "Key file contains key “%s” with value “%s” which is not UTF-8"
 msgstr "Soubor klíče obsahuje klíč „%s“ s hodnotou „%s“, která není v UTF-8"
 
-#: glib/gkeyfile.c:2335 glib/gkeyfile.c:2452 glib/gkeyfile.c:2914
+#: glib/gkeyfile.c:2366 glib/gkeyfile.c:2483 glib/gkeyfile.c:2945
 #, c-format
 msgid ""
 "Key file contains key “%s” which has a value that cannot be interpreted."
 msgstr ""
 "Soubor klíče obsahuje klíč „%s“, který má neinterpretovatelnou hodnotu."
 
-#: glib/gkeyfile.c:3128 glib/gkeyfile.c:3502
+#: glib/gkeyfile.c:3159 glib/gkeyfile.c:3533
 #, c-format
 msgid ""
 "Key file contains key “%s” in group “%s” which has a value that cannot be "
@@ -5481,39 +5602,45 @@ msgstr ""
 "Soubor klíče obsahuje klíč „%s“ ve skupině „%s“, který má "
 "neinterpretovatelnou hodnotu."
 
-#: glib/gkeyfile.c:3209 glib/gkeyfile.c:3289
+#: glib/gkeyfile.c:3240 glib/gkeyfile.c:3320
 #, c-format
 msgid "Key “%s” in group “%s” has value “%s” where %s was expected"
 msgstr "Klíč „%s“ ve skupině „%s“ má hodnotu „%s“, když byla očekávána „%s“"
 
-#: glib/gkeyfile.c:4739
+#: glib/gkeyfile.c:4770
 msgid "Key file contains escape character at end of line"
 msgstr "Soubor klíče obsahuje na konci řádku znak změny"
 
-#: glib/gkeyfile.c:4761
+#: glib/gkeyfile.c:4792
 #, c-format
 msgid "Key file contains invalid escape sequence “%s”"
 msgstr "Soubor klíče obsahuje neplatnou únikovou sekvenci „%s“"
 
-#: glib/gkeyfile.c:4913
+#: glib/gkeyfile.c:4944
 #, c-format
 msgid "Value “%s” cannot be interpreted as a number."
 msgstr "Hodnotu „%s“ nelze interpretovat jako číslo."
 
-#: glib/gkeyfile.c:4927
+#: glib/gkeyfile.c:4958
 #, c-format
 msgid "Integer value “%s” out of range"
 msgstr "Celočíselná hodnota „%s“ je mimo rozsah"
 
-#: glib/gkeyfile.c:4960
+#: glib/gkeyfile.c:4991
 #, c-format
 msgid "Value “%s” cannot be interpreted as a float number."
 msgstr "Hodnotu „%s“ nelze interpretovat jako reálné (plovoucí) číslo."
 
-#: glib/gkeyfile.c:4999
+#: glib/gkeyfile.c:5030
 #, c-format
 msgid "Value “%s” cannot be interpreted as a boolean."
 msgstr "Hodnotu „%s“ nelze interpretovat jako pravdivostní hodnotu."
+
+#: glib/gkeyfile.c:5142
+#, fuzzy
+#| msgid "Key file contains escape character at end of line"
+msgid "Key file contents are too long"
+msgstr "Soubor klíče obsahuje na konci řádku znak změny"
 
 #: glib/gmappedfile.c:137
 #, c-format
@@ -5801,186 +5928,186 @@ msgstr "Chyba volby %s při syntaktické analýze"
 msgid "Missing argument for %s"
 msgstr "Chybí parametr %s"
 
-#: glib/goption.c:2044
+#: glib/goption.c:2050
 #, c-format
 msgid "Unknown option %s"
 msgstr "Neznámý přepínač %s"
 
-#: glib/gregex.c:562
+#: glib/gregex.c:545
 msgid "corrupted object"
 msgstr "poškozený objekt"
 
-#: glib/gregex.c:564
+#: glib/gregex.c:547
 msgid "out of memory"
 msgstr "nedostatek paměti"
 
-#: glib/gregex.c:579
+#: glib/gregex.c:562
 msgid "internal error"
 msgstr "vnitřní chyba"
 
-#: glib/gregex.c:581
+#: glib/gregex.c:564
 msgid "the pattern contains items not supported for partial matching"
 msgstr "vzorek obsahuje položky nepodporované u částečného porovnávání"
 
-#: glib/gregex.c:583
+#: glib/gregex.c:566
 msgid "back references as conditions are not supported for partial matching"
 msgstr ""
 "zpětné odkazy coby podmínky nejsou podporované u částečného porovnávání"
 
-#: glib/gregex.c:589
+#: glib/gregex.c:572
 msgid "recursion limit reached"
 msgstr "dosažen limit rekurze"
 
-#: glib/gregex.c:591
+#: glib/gregex.c:574
 msgid "bad offset"
 msgstr "chybný offset"
 
-#: glib/gregex.c:593
+#: glib/gregex.c:576
 msgid "recursion loop"
 msgstr "rekurzivní smyčka"
 
 #. should not happen in GRegex since we check modes before each match
-#: glib/gregex.c:596
+#: glib/gregex.c:579
 msgid "matching mode is requested that was not compiled for JIT"
 msgstr "je požadován příslušný režim, který ale nebyl zkompilován pro JIT"
 
-#: glib/gregex.c:617 glib/gregex.c:2177
+#: glib/gregex.c:600 glib/gregex.c:2206
 msgid "unknown error"
 msgstr "neznámá chyba"
 
-#: glib/gregex.c:638
+#: glib/gregex.c:621
 msgid "\\ at end of pattern"
 msgstr "\\ na konci vzorku"
 
-#: glib/gregex.c:642
+#: glib/gregex.c:625
 msgid "\\c at end of pattern"
 msgstr "\\c na konci vzorku"
 
-#: glib/gregex.c:647
+#: glib/gregex.c:630
 msgid "unrecognized character following \\"
 msgstr "nerozpoznaný znak následuje po \\"
 
-#: glib/gregex.c:651
+#: glib/gregex.c:634
 msgid "numbers out of order in {} quantifier"
 msgstr "čísla v {} quantifier nejsou v pořádku"
 
-#: glib/gregex.c:655
+#: glib/gregex.c:638
 msgid "number too big in {} quantifier"
 msgstr "číslo v {} quantifier je příliš vysoké"
 
-#: glib/gregex.c:659
+#: glib/gregex.c:642
 msgid "missing terminating ] for character class"
 msgstr "schází koncový znak ] znakové třídy"
 
-#: glib/gregex.c:663
+#: glib/gregex.c:646
 msgid "invalid escape sequence in character class"
 msgstr "neplatná posloupnost pro změnu ve znakové třídě"
 
-#: glib/gregex.c:667
+#: glib/gregex.c:650
 msgid "range out of order in character class"
 msgstr "rozsah ve znakové třídě není v pořádku"
 
-#: glib/gregex.c:672
+#: glib/gregex.c:655
 msgid "nothing to repeat"
 msgstr "nic k opakování"
 
-#: glib/gregex.c:676
+#: glib/gregex.c:659
 msgid "unrecognized character after (? or (?-"
 msgstr "nerozpoznaný znak po (? nebo (?-"
 
-#: glib/gregex.c:680
+#: glib/gregex.c:663
 msgid "POSIX named classes are supported only within a class"
 msgstr "třídy nazvané po POSIX nejsou uvnitř třídy podporovány"
 
-#: glib/gregex.c:684
+#: glib/gregex.c:667
 msgid "POSIX collating elements are not supported"
 msgstr "Porovnávací prvky POSIX nejsou podporovány"
 
-#: glib/gregex.c:690
+#: glib/gregex.c:673
 msgid "missing terminating )"
 msgstr "schází koncový znak )"
 
-#: glib/gregex.c:694
+#: glib/gregex.c:677
 msgid "reference to non-existent subpattern"
 msgstr "odkaz na neexistující podřazený vzorek"
 
-#: glib/gregex.c:698
+#: glib/gregex.c:681
 msgid "missing ) after comment"
 msgstr "po komentáři schází znak )"
 
-#: glib/gregex.c:702
+#: glib/gregex.c:685
 msgid "regular expression is too large"
 msgstr "regulární výraz je příliš dlouhý"
 
-#: glib/gregex.c:706
+#: glib/gregex.c:689
 msgid "malformed number or name after (?("
 msgstr "nesprávně utvořené číslo nebo název po (?("
 
-#: glib/gregex.c:710
+#: glib/gregex.c:693
 msgid "lookbehind assertion is not fixed length"
 msgstr "zpětný výrok není pevné délky"
 
-#: glib/gregex.c:714
+#: glib/gregex.c:697
 msgid "conditional group contains more than two branches"
 msgstr "podmínková skupina obsahuje více než dvě větve"
 
-#: glib/gregex.c:718
+#: glib/gregex.c:701
 msgid "assertion expected after (?("
 msgstr "po (?( očekáván výrok"
 
-#: glib/gregex.c:722
+#: glib/gregex.c:705
 msgid "a numbered reference must not be zero"
 msgstr "číslovaná reference nesmí být nula"
 
-#: glib/gregex.c:726
+#: glib/gregex.c:709
 msgid "unknown POSIX class name"
 msgstr "neplatný název třídy POSIX"
 
-#: glib/gregex.c:731
+#: glib/gregex.c:714
 msgid "character value in \\x{...} sequence is too large"
 msgstr "znaková hodnota v posloupnosti \\x{…} je příliš vysoká"
 
-#: glib/gregex.c:735
+#: glib/gregex.c:718
 msgid "\\C not allowed in lookbehind assertion"
 msgstr "\\C není dovoleno ve zpětném výroku"
 
-#: glib/gregex.c:739
+#: glib/gregex.c:722
 msgid "missing terminator in subpattern name"
 msgstr "schází ukončovací člen v názvu podřazeného vzorku"
 
-#: glib/gregex.c:743
+#: glib/gregex.c:726
 msgid "two named subpatterns have the same name"
 msgstr "dva nazvané podřazené vzorky mají stejný název"
 
-#: glib/gregex.c:747
+#: glib/gregex.c:730
 msgid "malformed \\P or \\p sequence"
 msgstr "chybně utvořená posloupnost \\P nebo \\p"
 
-#: glib/gregex.c:751
+#: glib/gregex.c:734
 msgid "unknown property name after \\P or \\p"
 msgstr "neznámý název vlastnosti po \\P či \\p"
 
-#: glib/gregex.c:755
+#: glib/gregex.c:738
 msgid "subpattern name is too long (maximum 32 characters)"
 msgstr "název podřazeného vzorku je příliš dlouhý (maximem je 32 znaků)"
 
-#: glib/gregex.c:759
+#: glib/gregex.c:742
 msgid "too many named subpatterns (maximum 10,000)"
 msgstr "příliš mnoho nazvaných podřazených vzorků (maximem je 10 000)"
 
-#: glib/gregex.c:763
+#: glib/gregex.c:746
 msgid "octal value is greater than \\377"
 msgstr "osmičková hodnota je větší než \\377"
 
-#: glib/gregex.c:767
+#: glib/gregex.c:750
 msgid "DEFINE group contains more than one branch"
 msgstr "skupina DEFINE obsahuje více než jednu větev"
 
-#: glib/gregex.c:771
+#: glib/gregex.c:754
 msgid "inconsistent NEWLINE options"
 msgstr "neslučitelné volby NEWLINE"
 
-#: glib/gregex.c:775
+#: glib/gregex.c:758
 msgid ""
 "\\g is not followed by a braced, angle-bracketed, or quoted name or number, "
 "or by a plain number"
@@ -5988,122 +6115,122 @@ msgstr ""
 "po \\g nenásleduje název nebo číslo ve složené nebo lomené závorce nebo v "
 "uvozovkách, nebo nenulové číslo"
 
-#: glib/gregex.c:781
+#: glib/gregex.c:764
 msgid "syntax error in subpattern number (missing terminator?)"
 msgstr "chyba syntaxe v čísle podvzoru (nechybí ukončení řádku?)"
 
-#: glib/gregex.c:786
+#: glib/gregex.c:769
 msgid "an argument is not allowed for (*ACCEPT), (*FAIL), or (*COMMIT)"
 msgstr "argument není povolen u (*ACCEPT), (*FAIL) nebo (*COMMIT)"
 
-#: glib/gregex.c:790
+#: glib/gregex.c:773
 msgid "(*VERB) not recognized"
 msgstr "(*VERB) nerozpoznáno"
 
-#: glib/gregex.c:794
+#: glib/gregex.c:777
 msgid "number is too big"
 msgstr "číslo je příliš velké"
 
-#: glib/gregex.c:798
+#: glib/gregex.c:781
 msgid "missing subpattern name after (?&"
 msgstr "schází název podřazeného vzorku po (?&"
 
-#: glib/gregex.c:802
+#: glib/gregex.c:785
 msgid "different names for subpatterns of the same number are not allowed"
 msgstr "rozdílné názvy podřazených vzorků stejného čísla nejsou povoleny"
 
-#: glib/gregex.c:806
+#: glib/gregex.c:789
 msgid "(*MARK) must have an argument"
 msgstr "(*MARK) musí mít argument"
 
-#: glib/gregex.c:810
+#: glib/gregex.c:793
 msgid "\\c must be followed by an ASCII character"
 msgstr "po \\c nesmí následovat znak ASCII"
 
-#: glib/gregex.c:814
+#: glib/gregex.c:797
 msgid "\\k is not followed by a braced, angle-bracketed, or quoted name"
 msgstr ""
 "po \\k nenásleduje název ve složené nebo lomné závorce nebo v uvozovkách"
 
-#: glib/gregex.c:818
+#: glib/gregex.c:801
 msgid "\\N is not supported in a class"
 msgstr "\\N není podporováno ve třídě"
 
-#: glib/gregex.c:822
+#: glib/gregex.c:805
 msgid "name is too long in (*MARK), (*PRUNE), (*SKIP), or (*THEN)"
 msgstr "název je příliš dlouhý v (*MARK), (*PRUNE), (*SKIP) nebo (*THEN)"
 
-#: glib/gregex.c:826 glib/gregex.c:959
+#: glib/gregex.c:809 glib/gregex.c:942
 msgid "code overflow"
 msgstr "přetečení kódu"
 
-#: glib/gregex.c:830
+#: glib/gregex.c:813
 msgid "unrecognized character after (?P"
 msgstr "nerozpoznaný znak pře (?P"
 
-#: glib/gregex.c:834
+#: glib/gregex.c:817
 msgid "overran compiling workspace"
 msgstr "přetečení přijímaných informací překládaného pracovního prostoru"
 
-#: glib/gregex.c:838
+#: glib/gregex.c:821
 msgid "previously-checked referenced subpattern not found"
 msgstr "v předchozím kroku kontrolovaný odkazovaný podřazený vzorek nenalezen"
 
-#: glib/gregex.c:958 glib/gregex.c:1232 glib/gregex.c:2793
+#: glib/gregex.c:941 glib/gregex.c:1247 glib/gregex.c:2862
 #, c-format
 msgid "Error while matching regular expression %s: %s"
 msgstr "Chyba při porovnávání regulárního výrazu %s: %s"
 
-#: glib/gregex.c:2061
+#: glib/gregex.c:2088
 msgid "PCRE library is compiled without UTF8 support"
 msgstr "Knihovna PCRE byla přeložena bez podpory UTF-8"
 
-#: glib/gregex.c:2069
+#: glib/gregex.c:2096
 msgid "PCRE library is compiled with incompatible options"
 msgstr "Knihovna PCRE je přeložena s nekompatibilními volbami"
 
-#: glib/gregex.c:2186
+#: glib/gregex.c:2215
 #, c-format
 msgid "Error while compiling regular expression ‘%s’ at char %s: %s"
 msgstr "Chyba při kompilaci regulárního výrazu „%s“ na znaku %s: %s"
 
-#: glib/gregex.c:3244
+#: glib/gregex.c:3292
 msgid "hexadecimal digit or “}” expected"
 msgstr "očekávána šestnáctková číslice nebo „}“"
 
-#: glib/gregex.c:3260
+#: glib/gregex.c:3308
 msgid "hexadecimal digit expected"
 msgstr "očekávána šestnáctková číslice"
 
-#: glib/gregex.c:3300
+#: glib/gregex.c:3348
 msgid "missing “<” in symbolic reference"
 msgstr "v symbolickém odkazu chybí „<“"
 
-#: glib/gregex.c:3309
+#: glib/gregex.c:3357
 msgid "unfinished symbolic reference"
 msgstr "neukončený symbolický odkaz"
 
-#: glib/gregex.c:3316
+#: glib/gregex.c:3364
 msgid "zero-length symbolic reference"
 msgstr "symbolický odkaz o nulové délce"
 
-#: glib/gregex.c:3327
+#: glib/gregex.c:3375
 msgid "digit expected"
 msgstr "očekávána číslice"
 
-#: glib/gregex.c:3345
+#: glib/gregex.c:3393
 msgid "illegal symbolic reference"
 msgstr "nedovolený symbolický odkaz"
 
-#: glib/gregex.c:3408
+#: glib/gregex.c:3456
 msgid "stray final “\\”"
 msgstr "osamocené koncové „\\“"
 
-#: glib/gregex.c:3412
+#: glib/gregex.c:3460
 msgid "unknown escape sequence"
 msgstr "neznámá úniková sekvence"
 
-#: glib/gregex.c:3422
+#: glib/gregex.c:3470
 #, c-format
 msgid "Error while parsing replacement text “%s” at char %lu: %s"
 msgstr "Chyba při zpracování náhradního textu „%s“ na znaku %lu: %s"
@@ -6117,109 +6244,109 @@ msgid "Unmatched quotation mark in command line or other shell-quoted text"
 msgstr ""
 "Nenalezena uzavírací uvozovka v příkazovém řádku nebo jiném uvozeném textu"
 
-#: glib/gshell.c:583
+#: glib/gshell.c:585
 #, c-format
 msgid "Text ended just after a “\\” character. (The text was “%s”)"
 msgstr "Text skončil právě za znakem „\\“. (Text zněl „%s“)"
 
-#: glib/gshell.c:590 glib/gshell.c:607
+#: glib/gshell.c:592 glib/gshell.c:609
 #, c-format
 msgid "Text was empty (or contained only whitespace)"
 msgstr "Text je prázdný (nebo obsahuje pouze mezery)"
 
-#: glib/gshell.c:595
+#: glib/gshell.c:597
 #, c-format
 msgid "Text ended before matching quote was found for %c. (The text was “%s”)"
 msgstr ""
 "Text skončil před nalezením odpovídajících uvozovek znakem %c. (Text zněl "
 "„%s“)"
 
-#: glib/gspawn-posix.c:195
+#: glib/gspawn-posix.c:193
 #, c-format
 msgid "Failed to read data from child process (%s)"
 msgstr "Nelze číst data z procesu potomka (%s)"
 
-#: glib/gspawn-posix.c:305
+#: glib/gspawn-posix.c:303
 #, c-format
 msgid "Unexpected error in reading data from a child process (%s)"
 msgstr "Neočekávaná chyba při čtení dat z procesu potomka (%s)"
 
-#: glib/gspawn-posix.c:385
+#: glib/gspawn-posix.c:383
 #, c-format
 msgid "Unexpected error in waitpid() (%s)"
 msgstr "Neočekávaná chyba v waitpid() (%s)"
 
-#: glib/gspawn-posix.c:490 glib/gspawn-win32.c:1407
+#: glib/gspawn-posix.c:488 glib/gspawn-win32.c:1407
 #, c-format
 msgid "Child process exited with code %ld"
 msgstr "Proces potomka skončil s kódem %ld"
 
-#: glib/gspawn-posix.c:498
+#: glib/gspawn-posix.c:496
 #, c-format
 msgid "Child process killed by signal %ld"
 msgstr "Proces potomka byl zabit signálem %ld"
 
-#: glib/gspawn-posix.c:505
+#: glib/gspawn-posix.c:503
 #, c-format
 msgid "Child process stopped by signal %ld"
 msgstr "Proces potomka byl zastaven signálem %ld"
 
-#: glib/gspawn-posix.c:512
+#: glib/gspawn-posix.c:510
 #, c-format
 msgid "Child process exited abnormally"
 msgstr "Proces potomka neskončil normálně"
 
-#: glib/gspawn-posix.c:991 glib/gspawn-win32.c:450 glib/gspawn-win32.c:458
+#: glib/gspawn-posix.c:1020 glib/gspawn-win32.c:450 glib/gspawn-win32.c:458
 #, c-format
 msgid "Failed to read from child pipe (%s)"
 msgstr "Selhalo čtení z roury potomka (%s)"
 
-#: glib/gspawn-posix.c:1372
+#: glib/gspawn-posix.c:1472
 #, c-format
 msgid "Failed to spawn child process “%s” (%s)"
 msgstr "Selhalo zplození procesu potomka „%s“ (%s)"
 
-#: glib/gspawn-posix.c:1496
+#: glib/gspawn-posix.c:1598
 #, c-format
 msgid "Failed to fork (%s)"
 msgstr "Selhalo rozvětvení procesu (%s)"
 
-#: glib/gspawn-posix.c:1657 glib/gspawn-win32.c:481
+#: glib/gspawn-posix.c:1759 glib/gspawn-win32.c:481
 #, c-format
 msgid "Failed to change to directory “%s” (%s)"
 msgstr "Selhal přechod do složky „%s“ (%s)"
 
-#: glib/gspawn-posix.c:1667
+#: glib/gspawn-posix.c:1769
 #, c-format
 msgid "Failed to execute child process “%s” (%s)"
 msgstr "Selhalo spuštění procesu potomka „%s“ (%s)"
 
-#: glib/gspawn-posix.c:1677
+#: glib/gspawn-posix.c:1779
 #, c-format
 msgid "Failed to open file to remap file descriptor (%s)"
 msgstr "Selhalo otevření souboru pro přemapování popisovače souboru (%s)"
 
-#: glib/gspawn-posix.c:1685
+#: glib/gspawn-posix.c:1787
 #, c-format
 msgid "Failed to duplicate file descriptor for child process (%s)"
 msgstr "Selhalo zduplikování popisovače souboru pro proces potomka (%s)"
 
-#: glib/gspawn-posix.c:1694
+#: glib/gspawn-posix.c:1796
 #, c-format
 msgid "Failed to fork child process (%s)"
 msgstr "Selhalo rozvětvení procesu potomka (%s)"
 
-#: glib/gspawn-posix.c:1702
+#: glib/gspawn-posix.c:1804
 #, c-format
 msgid "Failed to close file descriptor for child process (%s)"
 msgstr "Selhalo zavření popisovače souboru pro proces potomka (%s)"
 
-#: glib/gspawn-posix.c:1710
+#: glib/gspawn-posix.c:1812
 #, c-format
 msgid "Unknown error executing child process “%s”"
 msgstr "Neznámá chyba při běhu procesu potomka „%s“"
 
-#: glib/gspawn-posix.c:1734
+#: glib/gspawn-posix.c:1836
 #, c-format
 msgid "Failed to read enough data from child pid pipe (%s)"
 msgstr "Nezdařilo se přečíst dostatek dat z roury pid potomka (%s)"
@@ -6368,133 +6495,133 @@ msgid "Character out of range for UTF-16"
 msgstr "Znak je mimo rozsah UTF-16"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 kB"
-#: glib/gutils.c:2854
+#: glib/gutils.c:2976
 msgid "kB"
 msgstr "kB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 MB"
-#: glib/gutils.c:2856
+#: glib/gutils.c:2978
 msgid "MB"
 msgstr "MB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 GB"
-#: glib/gutils.c:2858
+#: glib/gutils.c:2980
 msgid "GB"
 msgstr "GB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 TB"
-#: glib/gutils.c:2860
+#: glib/gutils.c:2982
 msgid "TB"
 msgstr "TB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 PB"
-#: glib/gutils.c:2862
+#: glib/gutils.c:2984
 msgid "PB"
 msgstr "PB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 EB"
-#: glib/gutils.c:2864
+#: glib/gutils.c:2986
 msgid "EB"
 msgstr "EB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 KiB"
-#: glib/gutils.c:2868
+#: glib/gutils.c:2990
 msgid "KiB"
 msgstr "KiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 MiB"
-#: glib/gutils.c:2870
+#: glib/gutils.c:2992
 msgid "MiB"
 msgstr "MiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 GiB"
-#: glib/gutils.c:2872
+#: glib/gutils.c:2994
 msgid "GiB"
 msgstr "GiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 TiB"
-#: glib/gutils.c:2874
+#: glib/gutils.c:2996
 msgid "TiB"
 msgstr "TiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 PiB"
-#: glib/gutils.c:2876
+#: glib/gutils.c:2998
 msgid "PiB"
 msgstr "PiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 EiB"
-#: glib/gutils.c:2878
+#: glib/gutils.c:3000
 msgid "EiB"
 msgstr "EiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 kbit"
-#: glib/gutils.c:2882
+#: glib/gutils.c:3004
 msgid "kbit"
 msgstr "kbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Mbit"
-#: glib/gutils.c:2884
+#: glib/gutils.c:3006
 msgid "Mbit"
 msgstr "Mbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Gbit"
-#: glib/gutils.c:2886
+#: glib/gutils.c:3008
 msgid "Gbit"
 msgstr "Gbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Tbit"
-#: glib/gutils.c:2888
+#: glib/gutils.c:3010
 msgid "Tbit"
 msgstr "Tbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Pbit"
-#: glib/gutils.c:2890
+#: glib/gutils.c:3012
 msgid "Pbit"
 msgstr "Pbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Ebit"
-#: glib/gutils.c:2892
+#: glib/gutils.c:3014
 msgid "Ebit"
 msgstr "Ebit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Kibit"
-#: glib/gutils.c:2896
+#: glib/gutils.c:3018
 msgid "Kibit"
 msgstr "Kibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Mibit"
-#: glib/gutils.c:2898
+#: glib/gutils.c:3020
 msgid "Mibit"
 msgstr "Mibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Gibit"
-#: glib/gutils.c:2900
+#: glib/gutils.c:3022
 msgid "Gibit"
 msgstr "Gibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Tibit"
-#: glib/gutils.c:2902
+#: glib/gutils.c:3024
 msgid "Tibit"
 msgstr "Tibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Pibit"
-#: glib/gutils.c:2904
+#: glib/gutils.c:3026
 msgid "Pibit"
 msgstr "Pibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Eibit"
-#: glib/gutils.c:2906
+#: glib/gutils.c:3028
 msgid "Eibit"
 msgstr "Eibit"
 
-#: glib/gutils.c:2944
+#: glib/gutils.c:3066
 msgid "byte"
 msgid_plural "bytes"
 msgstr[0] "bajt"
 msgstr[1] "bajty"
 msgstr[2] "bajtů"
 
-#: glib/gutils.c:2948
+#: glib/gutils.c:3070
 msgid "bit"
 msgid_plural "bits"
 msgstr[0] "bit"
@@ -6503,7 +6630,7 @@ msgstr[2] "bitů"
 
 #. Translators: The "%u" is replaced with the size value, like "13"; it could
 #. * be part of "13 bytes", but only the number is requested this time.
-#: glib/gutils.c:2956
+#: glib/gutils.c:3078
 #, c-format
 msgctxt "format-size"
 msgid "%u"
@@ -6511,7 +6638,7 @@ msgstr "%u"
 
 #. Translators: The first "%u" is replaced with the value, the "%s" with a unit of the value.
 #. * The order can be changed with "%$2s %$1u". An example: "13 bytes"
-#: glib/gutils.c:2961
+#: glib/gutils.c:3083
 #, c-format
 msgctxt "format-size"
 msgid "%u %s"
@@ -6519,7 +6646,7 @@ msgstr "%u %s"
 
 #. Translators: The "%.1f" is replaced with the size value, like "13.0"; it could
 #. * be part of "13.0 MB", but only the number is requested this time.
-#: glib/gutils.c:2997
+#: glib/gutils.c:3119
 #, c-format
 msgctxt "format-size"
 msgid "%.1f"
@@ -6528,14 +6655,14 @@ msgstr "%.1f"
 #. Translators: The first "%.1f" is replaced with the value, the "%s" with a unit of the value.
 #. * The order can be changed with "%$2s %$1.1f". Keep the no-break space between the value and
 #. * the unit symbol. An example: "13.0 MB"
-#: glib/gutils.c:3003
+#: glib/gutils.c:3125
 #, c-format
 msgctxt "format-size"
 msgid "%.1f %s"
 msgstr "%.1f %s"
 
 #. Translators: the %s in "%s bytes" will always be replaced by a number.
-#: glib/gutils.c:3043
+#: glib/gutils.c:3165
 #, c-format
 msgid "%s byte"
 msgid_plural "%s bytes"
@@ -6544,7 +6671,7 @@ msgstr[1] "%s bajty"
 msgstr[2] "%s bajtů"
 
 #. Translators: the %s in "%s bits" will always be replaced by a number.
-#: glib/gutils.c:3048
+#: glib/gutils.c:3170
 #, c-format
 msgid "%s bit"
 msgid_plural "%s bits"
@@ -6552,7 +6679,7 @@ msgstr[0] "%s bit"
 msgstr[1] "%s bity"
 msgstr[2] "%s bitů"
 
-#: glib/gutils.c:3089
+#: glib/gutils.c:3211
 #, c-format
 msgid "%u byte"
 msgid_plural "%u bytes"
@@ -6565,35 +6692,45 @@ msgstr[2] "%u bajtů"
 #. * compatibility.  Users will not see this string unless a program is using this deprecated function.
 #. * Please translate as literally as possible.
 #.
-#: glib/gutils.c:3102
+#: glib/gutils.c:3224
 #, c-format
 msgid "%.1f KB"
 msgstr "%.1f KB"
 
-#: glib/gutils.c:3107
+#: glib/gutils.c:3229
 #, c-format
 msgid "%.1f MB"
 msgstr "%.1f MB"
 
-#: glib/gutils.c:3112
+#: glib/gutils.c:3234
 #, c-format
 msgid "%.1f GB"
 msgstr "%.1f GB"
 
-#: glib/gutils.c:3117
+#: glib/gutils.c:3239
 #, c-format
 msgid "%.1f TB"
 msgstr "%.1f TB"
 
-#: glib/gutils.c:3122
+#: glib/gutils.c:3244
 #, c-format
 msgid "%.1f PB"
 msgstr "%.1f PB"
 
-#: glib/gutils.c:3127
+#: glib/gutils.c:3249
 #, c-format
 msgid "%.1f EB"
 msgstr "%.1f EB"
+
+#~ msgid "Unexpected lack of content trying to read a line"
+#~ msgstr "Neočekávaně scházející obsah při pokusu o přečtení řádkug"
+
+#~ msgid "Application information lacks an identifier"
+#~ msgstr "Informace o aplikaci postrádá identifikátor"
+
+#, c-format
+#~ msgid "Error removing old file: %s"
+#~ msgstr "Chyba při odstraňování starého souboru: %s"
 
 #, c-format
 #~ msgid "Error on line %d char %d: "
