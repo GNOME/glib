@@ -96,6 +96,7 @@ static Test global_test[] = {
   { "\x80\xbf\x80\xbf\x80\xbf", -1, 0, FALSE },
   { "\x80\xbf\x80\xbf\x80\xbf\x80", -1, 0, FALSE },
   { "\xe0\xa0\x20", -1, 0, FALSE },
+  { "\xe0\x20\xa0", -1, 0, FALSE },
   { "\xe1\x80\x20", -1, 0, FALSE },
   { "\xed\x80\x20", -1, 0, FALSE },
   { "\xf0\xc0\x80\x80", -1, 0, FALSE },
