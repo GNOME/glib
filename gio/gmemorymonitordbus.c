@@ -196,9 +196,15 @@ lmm_list_names_cb (GDBusConnection *connection,
   GVariantIter *iter;
   gboolean found_lmm = FALSE;
   const gchar *str = NULL;
+  GError *error = NULL;
 
-  result = g_dbus_connection_call_finish (connection, res, NULL);
-  if (result)
+  result = g_dbus_connection_call_finish (connection, res, &error);
+  if (result == NULL)
+    {
+      g_debug ("Failed to list D-Bus names: %s", error->message);
+      g_clear_error (&error);
+    }
+  else
     {
       g_variant_get (result, "(as)", &iter);
       while (g_variant_iter_loop (iter, "&s", &str))
@@ -212,8 +218,8 @@ lmm_list_names_cb (GDBusConnection *connection,
             }
         }
       g_variant_iter_free (iter);
+      g_variant_unref (result);
     }
-  g_variant_unref (result);
 
   if (!found_lmm)
     lmm_start_fallback_backends (dbus);
