@@ -517,14 +517,14 @@ g_scanner_scope_remove_symbol (GScanner    *scanner,
 /**
  * g_scanner_lookup_symbol:
  * @scanner: a scanner
- * @symbol: the symbol to look up
+ * @symbol: (nullable): the symbol to look up; `NULL` will be passed through
  *
  * Looks up a symbol in the current scope and returns its value.
  *
  * If the symbol is not bound in the current scope, `NULL` is returned.
  *
  * Returns: (nullable): the value of @symbol in the current scope, or `NULL`
- *   if @symbol is not bound in the current scope
+ *   if @symbol is `NULL` or is not bound in the current scope
  */
 gpointer
 g_scanner_lookup_symbol (GScanner       *scanner,
@@ -553,14 +553,14 @@ g_scanner_lookup_symbol (GScanner       *scanner,
  * g_scanner_scope_lookup_symbol:
  * @scanner: a scanner
  * @scope_id: the scope ID
- * @symbol: the symbol to look up
+ * @symbol: (nullable): the symbol to look up; `NULL` will be passed through
  *
  * Looks up a symbol in a scope and returns its value.
  *
  * If the symbol is not bound in the scope, `NULL` is returned.
  *
  * Returns: (nullable): the value of @symbol in the given scope, or `NULL`
- *   if @symbol is not bound in the given scope
+ *   if @symbol is `NULL` or is not bound in the given scope
  */
 gpointer
 g_scanner_scope_lookup_symbol (GScanner       *scanner,
