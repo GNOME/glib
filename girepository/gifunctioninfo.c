@@ -172,6 +172,9 @@ gi_function_info_get_property (GIFunctionInfo *info)
   rinfo = (GIRealInfo *)info;
   blob = (FunctionBlob *)&rinfo->typelib->data[rinfo->offset];
 
+  if (!(blob->getter || blob->setter))
+    return NULL;
+
   if (gi_base_info_get_info_type ((GIBaseInfo *) rinfo->container) == GI_INFO_TYPE_INTERFACE)
     {
       GIInterfaceInfo *container = (GIInterfaceInfo *)rinfo->container;

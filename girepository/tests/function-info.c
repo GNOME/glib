@@ -45,6 +45,38 @@ test_function_info_invoker (RepositoryFixture *fx,
   g_clear_pointer (&function_info, gi_base_info_unref);
 }
 
+static void
+test_function_info_get_property_non_property (RepositoryFixture *fx,
+                            const void *unused)
+{
+  GIObjectInfo *object_info = NULL;
+  GIFunctionInfo *function_info = NULL;
+  GIPropertyInfo *property_info = NULL;
+
+  object_info = GI_OBJECT_INFO (gi_repository_find_by_name (fx->repository, "Gio", "Application"));
+  g_assert_nonnull (object_info);
+  function_info = GI_FUNCTION_INFO (gi_object_info_find_method (object_info, "activate"));
+  g_assert_nonnull (function_info);
+
+  property_info = GI_PROPERTY_INFO (gi_function_info_get_property(function_info));
+  g_assert_null (property_info);
+
+  g_clear_pointer (&object_info, gi_base_info_unref);
+  g_clear_pointer (&function_info, gi_base_info_unref);
+
+  object_info = GI_OBJECT_INFO (gi_repository_find_by_name (fx->repository, "Gio", "NativeSocketAddress"));
+  g_assert_nonnull (object_info);
+  function_info = GI_FUNCTION_INFO (gi_object_info_find_method (object_info, "new"));
+  g_assert_nonnull (function_info);
+
+  property_info = GI_PROPERTY_INFO (gi_function_info_get_property(function_info));
+  g_assert_null (property_info);
+
+  g_clear_pointer (&object_info, gi_base_info_unref);
+  g_clear_pointer (&function_info, gi_base_info_unref);
+}
+
+
 int
 main (int   argc,
       char *argv[])
@@ -52,6 +84,7 @@ main (int   argc,
   repository_init (&argc, &argv);
 
   ADD_REPOSITORY_TEST ("/function-info/invoker", test_function_info_invoker, &typelib_load_spec_glib);
+  ADD_REPOSITORY_TEST ("/function-info/get-property-non-property", test_function_info_get_property_non_property, &typelib_load_spec_gio);
 
   return g_test_run ();
 }
