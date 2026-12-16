@@ -48,21 +48,23 @@
 /**
  * GApplication:
  *
- * `GApplication` is the core class for application support.
+ * Core class for application support.
  *
  * A `GApplication` is the foundation of an application. It wraps some
  * low-level platform-specific services and is intended to act as the
  * foundation for higher-level application classes such as
- * [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) or `MxApplication`. In general, you should not use
- * this class outside of a higher level framework.
+ * [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html)
+ * or `MxApplication`. In general, you should not use this class outside
+ * of a higher level framework.
  *
  * `GApplication` provides convenient life-cycle management by maintaining
  * a "use count" for the primary application instance. The use count can
  * be changed using [method@Gio.Application.hold] and
- * [method@Gio.Application.release]. If it drops to zero, the application
- * exits. Higher-level classes such as [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) employ the use count
- * to ensure that the application stays alive as long as it has any opened
- * windows.
+ * [method@Gio.Application.release]. If it drops to zero, the application exits.
+ * Higher-level classes such as
+ * [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html)
+ * employ the use count to ensure that the application stays alive as long
+ * as it has any opened windows.
  *
  * Another feature that `GApplication` (optionally) provides is process
  * uniqueness. Applications can make use of this functionality by
@@ -94,7 +96,8 @@
  * [D-Bus well-known bus name](https://dbus.freedesktop.org/doc/dbus-specification.html#message-protocol-names-bus).
  * Examples include: `com.example.MyApp`, `org.example.internal_apps.Calculator`,
  * `org._7_zip.Archiver`.
- * For details on valid application identifiers, see [func@Gio.Application.id_is_valid].
+ * For details on valid application identifiers,
+ * see [func@Gio.Application.id_is_valid].
  *
  * On Linux, the application identifier is claimed as a well-known bus name
  * on the user's session bus. This means that the uniqueness of your
@@ -104,30 +107,31 @@
  * should be done with the shared GDBus session bus. Note that due to the
  * internal architecture of GDBus, method calls can be dispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure that
- * any object paths that you wish to register are registered before [class@Application]
- * attempts to acquire the bus name of your application (which happens in
- * [method@Gio.Application.register]). Unfortunately, this means that you cannot
- * use [property@Gio.Application:is-remote] to decide if you want to register
+ * any object paths that you wish to register are registered
+ * before [class@Application] attempts to acquire the bus name of
+ * your application (which happens in [method@Gio.Application.register]).
+ * Unfortunately, this means that you cannot use
+ * [property@Gio.Application:is-remote] to decide if you want to register
  * object paths.
  *
- * `GApplication` also implements the [iface@Gio.ActionGroup] and [iface@Gio.ActionMap]
- * interfaces and lets you easily export actions by adding them with
- * [method@Gio.ActionMap.add_action]. When invoking an action by calling
+ * `GApplication` also implements the [iface@Gio.ActionGroup] and
+ * [iface@Gio.ActionMap] interfaces and lets you export actions by adding them
+ * with [method@Gio.ActionMap.add_action]. When invoking an action by calling
  * [method@Gio.ActionGroup.activate_action] on the application, it is always
  * invoked in the primary instance. The actions are also exported on
  * the session bus, and GIO provides the [class@Gio.DBusActionGroup] wrapper to
- * conveniently access them remotely. GIO provides a [class@Gio.DBusMenuModel] wrapper
- * for remote access to exported [class@Gio.MenuModel]s.
+ * conveniently access them remotely. GIO provides a [class@Gio.DBusMenuModel]
+ * wrapper for remote access to exported [class@Gio.MenuModel] instances.
  *
  * Note: Due to the fact that actions are exported on the session bus,
  * using `maybe` parameters is not supported, since D-Bus does not support
  * `maybe` types.
  *
- * There is a number of different entry points into a `GApplication`:
+ * There are a number of different entry points into a `GApplication`:
  *
- * - via 'Activate' (i.e. just starting the application)
+ * - via [signal@Application::activate] (i.e. starting the application)
  *
- * - via 'Open' (i.e. opening some files)
+ * - via [signal@Application::open] (i.e. opening some files)
  *
  * - by handling a command-line
  *
@@ -153,10 +157,11 @@
  * `cwd`), and optionally the environment (ie the set of environment
  * variables and their values) of the calling process (key `environ`).
  * The environment is only added to the platform data if the
- * [flags@Gio.ApplicationFlags.SEND_ENVIRONMENT] flag is set. `GApplication` subclasses
- * can add their own platform data by overriding the
+ * [flags@Gio.ApplicationFlags.SEND_ENVIRONMENT] flag is set.
+ * `GApplication` subclasses can add their own platform data by overriding the
  * [vfunc@Gio.Application.add_platform_data] virtual function. For instance,
- * [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) adds startup notification data in this way.
+ * [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) adds
+ * startup notification data in this way.
  *
  * To parse commandline arguments you may handle the
  * [signal@Gio.Application::command-line] signal or override the
@@ -179,44 +184,48 @@
  * GApplicationClass:
  * @startup: invoked on the primary instance immediately after registration
  * @shutdown: invoked only on the registered primary instance immediately
- *      after the main loop terminates
+ *   after the main loop terminates
  * @activate: invoked on the primary instance when an activation occurs
  * @open: invoked on the primary instance when there are files to open
  * @command_line: invoked on the primary instance when a command-line is
  *   not handled locally
  * @local_command_line: invoked (locally). The virtual function has the chance
- *     to inspect (and possibly replace) command line arguments. See
- *     [method@Application.run] for more information. Also see the
- *     [signal@Application::handle-local-options] signal, which is a simpler
- *     alternative to handling some commandline options locally
- * @before_emit: invoked on the primary instance before 'activate', 'open',
- *     'command-line' or any action invocation, gets the 'platform data' from
- *     the calling instance. Must chain up
- * @after_emit: invoked on the primary instance after 'activate', 'open',
- *     'command-line' or any action invocation, gets the 'platform data' from
- *     the calling instance. Must chain up
+ *   to inspect (and possibly replace) command line arguments. See
+ *   [method@Application.run] for more information. Also see the
+ *   [signal@Application::handle-local-options] signal, which is a simpler
+ *   alternative to handling some commandline options locally
+ * @before_emit: invoked on the primary instance before
+ *   [signal@Application::activate], [signal@Application::open],
+ *   [signal@Application::command-line] or any action invocation,
+ *   gets the 'platform data' from the calling instance. Must chain up
+ * @after_emit: invoked on the primary instance after
+ *   [signal@Application::activate], [signal@Application::open],
+ *   [signal@Application::command-line] or any action invocation,
+ *   gets the 'platform data' from the calling instance. Must chain up
  * @add_platform_data: invoked (locally) to add 'platform data' to be sent to
- *     the primary instance when activating, opening or invoking actions. Must chain up
- * @quit_mainloop: Used to be invoked on the primary instance when the use
- *     count of the application drops to zero (and after any inactivity
- *     timeout, if requested). Not used anymore since 2.32
- * @run_mainloop: Used to be invoked on the primary instance from
- *     [method@Application.run] if the use-count is non-zero. Since 2.32,
- *     GApplication is iterating the main context directly and is not
- *     using @run_mainloop anymore
+ *   the primary instance when activating, opening or invoking actions.
+ *   Must chain up
+ * @quit_mainloop: used to be invoked on the primary instance when the use
+ *   count of the application drops to zero (and after any inactivity
+ *   timeout, if requested). Not used anymore since 2.32
+ * @run_mainloop: used to be invoked on the primary instance from
+ *   [method@Application.run] if the use-count is non-zero. Since 2.32,
+ *   GApplication is iterating the main context directly and is not
+ *   using @run_mainloop anymore
  * @dbus_register: invoked locally during registration, if the application is
- *     using its D-Bus backend. You can use this to export extra objects on the
- *     bus, that need to exist before the application tries to own the bus name.
- *     The function is passed the [class@DBusConnection] to to session bus, and the
- *     object path that [class@Application] will use to export its D-Bus API.
- *     If this function returns true, registration will proceed; otherwise
- *     registration will abort. Since: 2.34
+ *   using its D-Bus backend. You can use this to export extra objects on the
+ *   bus, that need to exist before the application tries to own the bus name.
+ *   The function is passed the [class@DBusConnection] to to session bus, and
+ *   the object path that [class@Application] will use to export its D-Bus API.
+ *   If this function returns true, registration will proceed; otherwise
+ *   registration will abort. Since: 2.34
  * @dbus_unregister: invoked locally during unregistration, if the application
- *     is using its D-Bus backend. Use this to undo anything done by
- *     the @dbus_register vfunc. Since: 2.34
+ *   is using its D-Bus backend. Use this to undo anything done by
+ *   the @dbus_register vfunc. Since: 2.34
  * @handle_local_options: invoked locally after the parsing of the commandline
  *  options has occurred. Since: 2.40
- * @name_lost: invoked when another instance is taking over the name. Since: 2.60
+ * @name_lost: invoked when another instance is taking over the name.
+ *   Since: 2.60
  *
  * Virtual function table for [class@Application].
  *
@@ -671,7 +680,7 @@ add_packed_option (GApplication *application,
 
 /**
  * g_application_add_main_option_entries:
- * @application: a [class@Application]
+ * @application: an application
  * @entries: (array zero-terminated=1) (element-type GOptionEntry): the
  *   main options for the application
  *
@@ -681,28 +690,30 @@ add_packed_option (GApplication *application,
  *
  * After the commandline arguments are parsed, the
  * [signal@Application::handle-local-options] signal will be emitted.  At this
- * point, the application can inspect the values pointed to by @arg_data
+ * point, the application can inspect the values pointed to by `arg_data`
  * in the given [struct@GLib.OptionEntry] instances.
  *
- * Unlike [struct@GLib.OptionContext], [class@Application] supports giving a `NULL`
- * @arg_data for a non-callback [struct@GLib.OptionEntry].  This results in the
- * argument in question being packed into a [struct@GLib.VariantDict] which is also
- * passed to [signal@Application::handle-local-options], where it can be
- * inspected and modified.  If [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] is
+ * Unlike [struct@GLib.OptionContext], [class@Application] supports giving
+ * a `NULL` `arg_data` for a non-callback [struct@GLib.OptionEntry].
+ * This results in the argument in question being packed into a
+ * [struct@GLib.VariantDict] which is also passed to
+ * [signal@Application::handle-local-options], where it can be inspected and
+ * modified.  If [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] is
  * set, then the resulting dictionary is sent to the primary instance,
  * where [method@ApplicationCommandLine.get_options_dict] will return it.
  * As it has been passed outside the process at this point, the types of all
  * values in the options dict must be checked before being used.
- * This "packing" is done according to the type of the argument --
+ * This ‘packing’ is done according to the type of the argument —
  * booleans for normal flags, strings for strings, bytestrings for
- * filenames, etc.  The packing only occurs if the flag is given (ie: we
- * do not pack a "false" [struct@GLib.Variant] in the case that a flag is missing).
+ * filenames, etc.  The packing only occurs if the flag is given (i.e.
+ * no placeholder [struct@GLib.Variant] is packed in the case that a flag
+ * is missing).
  *
  * In general, it is recommended that all commandline arguments are
  * parsed locally.  The options dictionary should then be used to
  * transmit the result of the parsing to the primary instance, where
  * [method@GLib.VariantDict.lookup] can be used.  For local options, it is
- * possible to either use @arg_data in the usual way, or to consult (and
+ * possible to either use `arg_data` in the usual way, or to consult (and
  * potentially remove) the option from the options dictionary.
  *
  * This function is new in GLib 2.40.  Before then, the only real choice
@@ -715,14 +726,14 @@ add_packed_option (GApplication *application,
  *
  * If [signal@Application::handle-local-options] needs to see the list of
  * filenames, then the use of [const@GLib.OPTION_REMAINING] is recommended.  If
- * @arg_data is `NULL` then [const@GLib.OPTION_REMAINING] can be used as a key into
- * the options dictionary.  If you do use [const@GLib.OPTION_REMAINING] then you
- * need to handle these arguments for yourself because once they are
+ * `arg_data` is `NULL` then [const@GLib.OPTION_REMAINING] can be used as a key
+ * into the options dictionary.  If you do use [const@GLib.OPTION_REMAINING]
+ * then you need to handle these arguments for yourself because once they are
  * consumed, they will no longer be visible to the default handling
  * (which treats them as filenames to be opened).
  *
- * It is important to use the proper GVariant format when retrieving
- * the options with [method@GLib.VariantDict.lookup]:
+ * It is important to use the proper [struct@GLib.Variant] format when
+ * retrieving the options with [method@GLib.VariantDict.lookup]:
  *
  * - for [enum@GLib.OptionArg.NONE], use `b`
  * - for [enum@GLib.OptionArg.STRING], use `&s`
@@ -768,20 +779,20 @@ g_application_add_main_option_entries (GApplication       *application,
 
 /**
  * g_application_add_main_option:
- * @application: the [class@Application]
- * @long_name: the long name of an option used to specify it in a commandline
- * @short_name: the short name of an option
- * @flags: flags from [flags@GLib.OptionFlags]
- * @arg: the type of the option, as a [enum@GLib.OptionArg]
+ * @application: the application
+ * @long_name: the long name of the option, used to specify it in a commandline
+ * @short_name: the short name of the option
+ * @flags: flags to modify the option
+ * @arg: the expected type of the option
  * @description: the description for the option in `--help` output
- * @arg_description: (nullable): the placeholder to use for the extra argument
- *    parsed by the option in `--help` output
+ * @arg_description: (nullable): a placeholder to use for the extra argument
+ *   parsed by the option in `--help` output
  *
- * Add an option to be handled by @application.
+ * Adds an option to be handled by @application.
  *
  * Calling this function is the equivalent of calling
- * [method@Application.add_main_option_entries] with a single [struct@GLib.OptionEntry]
- * that has its arg_data member set to `NULL`.
+ * [method@Application.add_main_option_entries] with a single
+ * [struct@GLib.OptionEntry] that has its `arg_data` member set to `NULL`.
  *
  * The parsed arguments will be packed into a [struct@GLib.VariantDict] which
  * is passed to [signal@Application::handle-local-options]. If
@@ -826,15 +837,15 @@ g_application_add_main_option (GApplication *application,
 
 /**
  * g_application_add_option_group:
- * @application: the [class@Application]
- * @group: (transfer full): a [struct@GLib.OptionGroup]
+ * @application: the application
+ * @group: (transfer full): an option group
  *
  * Adds a [struct@GLib.OptionGroup] to the commandline handling of @application.
  *
  * This function is comparable to [method@GLib.OptionContext.add_group].
  *
  * Unlike [method@Application.add_main_option_entries], this function does
- * not deal with `NULL` @arg_data and never transmits options to the
+ * not deal with `NULL` `arg_data` and never transmits options to the
  * primary instance.
  *
  * The reason for that is because, by the time the options arrive at the
@@ -845,13 +856,13 @@ g_application_add_main_option (GApplication *application,
  * application, the existing instance may already have been running for
  * a very long time.
  *
- * This means that the options from [struct@GLib.OptionGroup] are only really usable
- * in the case that the instance of the application being run is the
+ * This means that the options from [struct@GLib.OptionGroup] are only really
+ * usable in the case that the instance of the application being run is the
  * first instance.  Passing options like `--display=` or `--gdk-debug=`
  * on future runs will have no effect on the existing primary instance.
  *
  * Calling this function will cause the options in the supplied option
- * group to be parsed, but it does not cause you to be "opted in" to the
+ * group to be parsed, but it does not cause you to be ‘opted in’ to the
  * new functionality whereby unrecognized options are rejected even if
  * [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] was given.
  *
@@ -869,16 +880,20 @@ g_application_add_option_group (GApplication *application,
 
 /**
  * g_application_set_option_context_parameter_string:
- * @application: the [class@Application]
+ * @application: the application
  * @parameter_string: (nullable): a string which is displayed
- *   in the first line of `--help` output, after the usage summary `programname [OPTION...]`.
+ *   in the first line of `--help` output, after the usage summary
+ *   `programname [OPTION...]`
  *
- * Sets the parameter string to be used by the commandline handling of @application.
+ * Sets the parameter string to be used by the commandline handling
+ * of @application.
  *
- * This function registers the argument to be passed to [func@GLib.OptionContext.new]
- * when the internal [struct@GLib.OptionContext] of @application is created.
+ * This function registers the argument to be passed to
+ * [func@GLib.OptionContext.new] when the internal [struct@GLib.OptionContext]
+ * of @application is created.
  *
- * See [func@GLib.OptionContext.new] for more information about @parameter_string.
+ * See [func@GLib.OptionContext.new] for more information
+ * about @parameter_string.
  *
  * Since: 2.56
  */
@@ -894,9 +909,9 @@ g_application_set_option_context_parameter_string (GApplication *application,
 
 /**
  * g_application_set_option_context_summary:
- * @application: the [class@Application]
+ * @application: the application
  * @summary: (nullable): a string to be shown in `--help` output
- *  before the list of options, or `NULL`
+ *  before the list of options
  *
  * Adds a summary to the @application option context.
  *
@@ -916,9 +931,9 @@ g_application_set_option_context_summary (GApplication *application,
 
 /**
  * g_application_set_option_context_description:
- * @application: the [class@Application]
+ * @application: the application
  * @description: (nullable): a string to be shown in `--help` output
- *  after the list of options, or `NULL`
+ *  after the list of options
  *
  * Adds a description to the @application option context.
  *
@@ -1312,8 +1327,8 @@ g_application_set_property (GObject      *object,
 
 /**
  * g_application_set_action_group:
- * @application: a [class@Application]
- * @action_group: (nullable): a [iface@ActionGroup], or `NULL`
+ * @application: an application
+ * @action_group: (nullable): an action group
  *
  * This used to be how actions were associated with a [class@Application].
  * Now there is [iface@ActionMap] for that.
@@ -1630,7 +1645,7 @@ g_application_class_init (GApplicationClass *class)
    * Since: 2.28
    * Deprecated: 2.32: Use the [iface@Gio.ActionMap] interface instead.
    *   Never ever mix use of this API with use of `GActionMap` on the
-   *   same @application or things will go very badly wrong.
+   *   same application or things will go very badly wrong.
    */
   g_object_class_install_property (object_class, PROP_ACTION_GROUP,
     g_param_spec_object ("action-group", NULL, NULL,
@@ -1653,8 +1668,8 @@ g_application_class_init (GApplicationClass *class)
    * GApplication::startup:
    * @application: the application
    *
-   * The ::startup signal is emitted on the primary instance immediately
-   * after registration. See [method@Application.register].
+   * Emitted on the primary instance immediately after registration.
+   * See [method@Application.register].
    */
   g_application_signals[SIGNAL_STARTUP] =
     g_signal_new (I_("startup"), G_TYPE_APPLICATION, G_SIGNAL_RUN_FIRST,
@@ -1665,8 +1680,8 @@ g_application_class_init (GApplicationClass *class)
    * GApplication::shutdown:
    * @application: the application
    *
-   * The ::shutdown signal is emitted only on the registered primary instance
-   * immediately after the main loop terminates.
+   * Emitted immediately after the main loop terminates,
+   * only on the registered primary instance.
    */
   g_application_signals[SIGNAL_SHUTDOWN] =
     g_signal_new (I_("shutdown"), G_TYPE_APPLICATION, G_SIGNAL_RUN_LAST,
@@ -1677,8 +1692,8 @@ g_application_class_init (GApplicationClass *class)
    * GApplication::activate:
    * @application: the application
    *
-   * The ::activate signal is emitted on the primary instance when an
-   * activation occurs. See [method@Application.activate].
+   * Emitted on the primary instance when an activation occurs.
+   * See [method@Application.activate].
    */
   g_application_signals[SIGNAL_ACTIVATE] =
     g_signal_new (I_("activate"), G_TYPE_APPLICATION, G_SIGNAL_RUN_LAST,
@@ -1689,12 +1704,13 @@ g_application_class_init (GApplicationClass *class)
   /**
    * GApplication::open:
    * @application: the application
-   * @files: (array length=n_files) (element-type GFile): an array of [iface@File] instances
+   * @files: (array length=n_files) (element-type GFile): an array of [iface@File]
+   *   instances
    * @n_files: the length of @files
    * @hint: a hint provided by the calling instance
    *
-   * The ::open signal is emitted on the primary instance when there are
-   * files to open. See [method@Application.open] for more information.
+   * Emitted on the primary instance when there are files to open.
+   * See [method@Application.open] for more information.
    */
   g_application_signals[SIGNAL_OPEN] =
     g_signal_new (I_("open"), G_TYPE_APPLICATION, G_SIGNAL_RUN_LAST,
@@ -1709,12 +1725,11 @@ g_application_class_init (GApplicationClass *class)
   /**
    * GApplication::command-line:
    * @application: the application
-   * @command_line: a [class@ApplicationCommandLine] representing the
-   *     passed commandline
+   * @command_line: a command line invocation
    *
-   * The ::command-line signal is emitted on the primary instance when
-   * a commandline is not handled locally. See [method@Application.run] and
-   * the [class@ApplicationCommandLine] documentation for more information.
+   * Emitted on the primary instance when a commandline is not handled locally.
+   * See [method@Application.run] and the [class@ApplicationCommandLine]
+   * documentation for more information.
    *
    * Returns: An integer that is set as the exit status for the calling
    *   process. See [method@ApplicationCommandLine.set_exit_status].
@@ -1734,27 +1749,27 @@ g_application_class_init (GApplicationClass *class)
    * @application: the application
    * @options: the options dictionary
    *
-   * The ::handle-local-options signal is emitted on the local instance
-   * after the parsing of the commandline options has occurred.
+   * Emitted on the local instance after the parsing of the commandline options
+   * has occurred.
    *
    * You can add options to be recognised during commandline option
    * parsing using [method@Application.add_main_option_entries] and
    * [method@Application.add_option_group].
    *
    * Signal handlers can inspect @options (along with values pointed to
-   * from the @arg_data of installed [struct@GLib.OptionEntry] instances) in order to
-   * decide to perform certain actions, including direct local handling
-   * (which may be useful for options like --version).
+   * from the `arg_data` of installed [struct@GLib.OptionEntry] instances)
+   * in order to decide to perform certain actions, including direct
+   * local handling (which may be useful for options like `--version`).
    *
    * In the event that the application is marked
-   * [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] the "normal processing" will
-   * send the @options dictionary to the primary instance where it can be
+   * [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] the ‘normal processing’
+   * will send the @options dictionary to the primary instance where it can be
    * read with [method@ApplicationCommandLine.get_options_dict].  The signal
    * handler can modify the dictionary before returning, and the
    * modified dictionary will be sent.
    *
-   * In the event that [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] is not set,
-   * "normal processing" will treat the remaining uncollected command
+   * In the event that [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] is
+   * not set, ‘normal processing’ will treat the remaining uncollected command
    * line arguments as filenames or URIs.  If there are no arguments,
    * the application is activated by [method@Application.activate].  One or
    * more arguments results in a call to [method@Application.open].
@@ -1763,18 +1778,18 @@ g_application_class_init (GApplicationClass *class)
    * by converting them to calls to [method@Application.open] or
    * [method@ActionGroup.activate_action] then you must be sure to register
    * the application first.  You should probably not call
-   * [method@Application.activate] for yourself, however: just return -1 and
+   * [method@Application.activate] for yourself, however: return `-1` and
    * allow the default handler to do it for you.  This will ensure that
    * the `--gapplication-service` switch works properly (i.e. no activation
    * in that case).
    *
    * Note that this signal is emitted from the default implementation of
-   * local_command_line().  If you override that function and don't
-   * chain up then this signal will never be emitted.
+   * [vfunc@Application.local_command_line].  If you override that function
+   * and don’t chain up then this signal will never be emitted.
    *
-   * You can override local_command_line() if you need more powerful
-   * capabilities than what is provided here, but this should not
-   * normally be required.
+   * You can override [vfunc@Application.local_command_line]
+   * if you need more powerful capabilities than what is provided here,
+   * but this should not normally be required.
    *
    * Returns: an exit code. If you have handled your options and want
    * to exit the process, return a non-negative option, 0 for success,
@@ -1797,9 +1812,9 @@ g_application_class_init (GApplicationClass *class)
    * GApplication::name-lost:
    * @application: the application
    *
-   * The ::name-lost signal is emitted only on the registered primary instance
-   * when a new instance has taken over. This can only happen if the application
-   * is using the [flags@Gio.ApplicationFlags.ALLOW_REPLACEMENT] flag.
+   * Emitted when a new instance has taken over, only on the registered
+   * primary instance. This can only happen if the application is using
+   * the [flags@Gio.ApplicationFlags.ALLOW_REPLACEMENT] flag.
    *
    * The default handler for this signal calls [method@Application.quit].
    *
@@ -1882,12 +1897,12 @@ g_application_id_is_valid (const gchar *application_id)
 /* Public Constructor {{{1 */
 /**
  * g_application_new:
- * @application_id: (nullable): the application id
+ * @application_id: (nullable): the application ID
  * @flags: the application flags
  *
  * Creates a new [class@Application] instance.
  *
- * If non-%NULL, the application id must be valid.  See
+ * If non-`NULL`, the application ID must be valid.  See
  * [func@Application.id_is_valid].
  *
  * If no application ID is given then some features of [class@Application]
@@ -1910,7 +1925,7 @@ g_application_new (const gchar       *application_id,
 /* Simple get/set: application id, flags, inactivity timeout {{{1 */
 /**
  * g_application_get_application_id:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Gets the unique identifier for @application.
  *
@@ -1928,15 +1943,15 @@ g_application_get_application_id (GApplication *application)
 
 /**
  * g_application_set_application_id:
- * @application: a [class@Application]
+ * @application: an application
  * @application_id: (nullable): the identifier for @application
  *
  * Sets the unique identifier for @application.
  *
- * The application id can only be modified if @application has not yet
+ * The application ID can only be modified if @application has not yet
  * been registered.
  *
- * If non-%NULL, the application id must be valid.  See
+ * If non-`NULL`, the application ID must be valid.  See
  * [func@Application.id_is_valid].
  *
  * Since: 2.28
@@ -1961,7 +1976,7 @@ g_application_set_application_id (GApplication *application,
 
 /**
  * g_application_get_version:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Gets the version of @application.
  *
@@ -1979,7 +1994,7 @@ g_application_get_version (GApplication *application)
 
 /**
  * g_application_set_version:
- * @application: a [class@Application]
+ * @application: an application
  * @version: the version of @application
  *
  * Sets the version number of @application. This will be used to implement
@@ -2005,11 +2020,11 @@ g_application_set_version (GApplication *application,
 
 /**
  * g_application_get_flags:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Gets the flags for @application.
  *
- * See [flags@ApplicationFlags].
+ * See [flags@Gio.ApplicationFlags].
  *
  * Returns: the flags for @application
  *
@@ -2025,7 +2040,7 @@ g_application_get_flags (GApplication *application)
 
 /**
  * g_application_set_flags:
- * @application: a [class@Application]
+ * @application: an application
  * @flags: the flags for @application
  *
  * Sets the flags for @application.
@@ -2033,7 +2048,7 @@ g_application_get_flags (GApplication *application)
  * The flags can only be modified if @application has not yet been
  * registered.
  *
- * See [flags@ApplicationFlags].
+ * See [flags@Gio.ApplicationFlags].
  *
  * Since: 2.28
  **/
@@ -2055,7 +2070,7 @@ g_application_set_flags (GApplication      *application,
 
 /**
  * g_application_get_resource_base_path:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Gets the resource base path of @application.
  *
@@ -2075,7 +2090,7 @@ g_application_get_resource_base_path (GApplication *application)
 
 /**
  * g_application_set_resource_base_path:
- * @application: a [class@Application]
+ * @application: an application
  * @resource_path: (nullable): the resource path to use
  *
  * Sets (or unsets) the base resource path of @application.
@@ -2086,16 +2101,16 @@ g_application_get_resource_base_path (GApplication *application)
  * fixed names relative to the given base path.
  *
  * By default, the resource base path is determined from the application
- * ID by prefixing '/' and replacing each '.' with '/'.  This is done at
+ * ID by prefixing `/` and replacing each `.` with `/`.  This is done at
  * the time that the [class@Application] object is constructed.  Changes to
  * the application ID after that point will not have an impact on the
  * resource base path.
  *
- * As an example, if the application has an ID of "org.example.app" then
- * the default resource base path will be "/org/example/app".  If this
- * is a [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html) (and you have not manually changed the path)
- * then Gtk will then search for the menus of the application at
- * "/org/example/app/gtk/menus.ui".
+ * As an example, if the application has an ID of `org.example.app` then
+ * the default resource base path will be `/org/example/app`.  If this
+ * is a [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html)
+ * (and you have not manually changed the path) then GTK will then search
+ * for the menus of the application at `/org/example/app/gtk/menus.ui`.
  *
  * See [struct@Resource] for more information about adding resources to your
  * application.
@@ -2107,8 +2122,8 @@ g_application_get_resource_base_path (GApplication *application)
  * not recommended.  The point at which the resource path is consulted
  * for forming paths for various purposes is unspecified.  When writing
  * a sub-class of [class@Application] you should either set the
- * [property@Application:resource-base-path] property at construction time, or call
- * this function during the instance initialization. Alternatively, you
+ * [property@Application:resource-base-path] property at construction time,
+ * or call this function during the instance initialization. Alternatively, you
  * can call this function in the [vfunc@Application.startup] virtual function,
  * before chaining up to the parent implementation.
  *
@@ -2133,7 +2148,7 @@ g_application_set_resource_base_path (GApplication *application,
 
 /**
  * g_application_get_inactivity_timeout:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Gets the current inactivity timeout for the application.
  *
@@ -2154,7 +2169,7 @@ g_application_get_inactivity_timeout (GApplication *application)
 
 /**
  * g_application_set_inactivity_timeout:
- * @application: a [class@Application]
+ * @application: an application
  * @inactivity_timeout: the timeout, in milliseconds
  *
  * Sets the current inactivity timeout for the application.
@@ -2184,7 +2199,7 @@ g_application_set_inactivity_timeout (GApplication *application,
 /* Read-only property getters (is registered, is remote, dbus stuff) {{{1 */
 /**
  * g_application_get_is_registered:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Checks if @application is registered.
  *
@@ -2205,7 +2220,7 @@ g_application_get_is_registered (GApplication *application)
 
 /**
  * g_application_get_is_remote:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Checks if @application is remote.
  *
@@ -2233,9 +2248,9 @@ g_application_get_is_remote (GApplication *application)
 
 /**
  * g_application_get_dbus_connection:
- * @application: a [class@Application]
+ * @application: an application
  *
- * Gets the [class@DBusConnection] being used by the application, or `NULL`.
+ * Gets the [class@DBusConnection] being used by the application.
  *
  * If [class@Application] is using its D-Bus backend then this function will
  * return the [class@DBusConnection] being used for uniqueness and
@@ -2243,13 +2258,13 @@ g_application_get_is_remote (GApplication *application)
  * application.
  *
  * If [class@Application] is not using D-Bus then this function will return
- * `NULL`.  This includes the situation where the D-Bus backend would
- * normally be in use but we were unable to connect to the bus.
+ * `NULL`. This includes the situation where the D-Bus backend would
+ * normally be in use but it was not possible to connect to the bus.
  *
  * This function must not be called before the application has been
  * registered.  See [method@Application.get_is_registered].
  *
- * Returns: (nullable) (transfer none): a [class@DBusConnection], or `NULL`
+ * Returns: (nullable) (transfer none): a [class@DBusConnection]
  *
  * Since: 2.34
  **/
@@ -2264,9 +2279,9 @@ g_application_get_dbus_connection (GApplication *application)
 
 /**
  * g_application_get_dbus_object_path:
- * @application: a [class@Application]
+ * @application: an application
  *
- * Gets the D-Bus object path being used by the application, or `NULL`.
+ * Gets the D-Bus object path being used by the application
  *
  * If [class@Application] is using its D-Bus backend then this function will
  * return the D-Bus object path that [class@Application] is using.  If the
@@ -2276,12 +2291,12 @@ g_application_get_dbus_connection (GApplication *application)
  *
  * If [class@Application] is not using D-Bus then this function will return
  * `NULL`.  This includes the situation where the D-Bus backend would
- * normally be in use but we were unable to connect to the bus.
+ * normally be in use but it was not possible to connect to the bus.
  *
  * This function must not be called before the application has been
  * registered.  See [method@Application.get_is_registered].
  *
- * Returns: (nullable): the object path, or `NULL`
+ * Returns: (nullable): the object path
  *
  * Since: 2.34
  **/
@@ -2298,9 +2313,9 @@ g_application_get_dbus_object_path (GApplication *application)
 /* Register {{{1 */
 /**
  * g_application_register:
- * @application: a [class@Application]
- * @cancellable: (nullable): a [class@Cancellable], or `NULL`
- * @error: a pointer to a NULL [struct@GLib.Error], or `NULL`
+ * @application: an application
+ * @cancellable: (nullable): a cancellable
+ * @error: a pointer to a recoverable error
  *
  * Attempts registration of the application.
  *
@@ -2310,8 +2325,8 @@ g_application_get_dbus_object_path (GApplication *application)
  * application identifier as a unique bus name on the session bus using
  * GDBus.
  *
- * If there is no application ID or if [flags@Gio.ApplicationFlags.NON_UNIQUE] was
- * given, then this process will always become the primary instance.
+ * If there is no application ID or if [flags@Gio.ApplicationFlags.NON_UNIQUE]
+ * was given, then this process will always become the primary instance.
  *
  * Due to the internal architecture of GDBus, method calls can be
  * dispatched at any time (even if a main loop is not running).  For
@@ -2381,7 +2396,7 @@ g_application_register (GApplication  *application,
 /* Hold/release {{{1 */
 /**
  * g_application_hold:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Increases the use count of @application.
  *
@@ -2418,7 +2433,7 @@ inactivity_timeout_expired (gpointer data)
 
 /**
  * g_application_release:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Decrease the use count of @application.
  *
@@ -2443,7 +2458,7 @@ g_application_release (GApplication *application)
 /* Activate, Open {{{1 */
 /**
  * g_application_activate:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Activates the application.
  *
@@ -2477,22 +2492,22 @@ g_application_activate (GApplication *application)
 
 /**
  * g_application_open:
- * @application: a [class@Application]
+ * @application: an application
  * @files: (array length=n_files): an array of [iface@File] instances to open
  * @n_files: the length of the @files array
- * @hint: a hint (or ""), but never `NULL`
+ * @hint: a hint (or the empty string), but never `NULL`
  *
  * Opens the given files.
  *
- * In essence, this results in the [signal@Application::open] signal being emitted
- * in the primary instance.
+ * In essence, this results in the [signal@Application::open] signal being
+ * emitted in the primary instance.
  *
  * @n_files must be greater than zero.
  *
- * @hint is simply passed through to the ::open signal.  It is
+ * @hint is passed through to the [signal@Application::open] signal.  It is
  * intended to be used by applications that have multiple modes for
- * opening files (eg: "view" vs "edit", etc).  Unless you have a need
- * for this functionality, you should use "".
+ * opening files (for example, `"view"` vs `"edit"`).  Unless you have a need
+ * for this functionality, you should use the empty string.
  *
  * The application must be registered before calling this function
  * and it must have the [flags@Gio.ApplicationFlags.HANDLES_OPEN] flag set.
@@ -2529,10 +2544,10 @@ g_application_open (GApplication  *application,
 /* Run {{{1 */
 /**
  * g_application_run:
- * @application: a [class@Application]
+ * @application: an application
  * @argc: the argc from main() (or 0 if @argv is `NULL`)
  * @argv: (array length=argc) (element-type filename) (nullable):
- *     the argv from main(), or `NULL`
+ *   the argv from `main()`
  *
  * Runs the application.
  *
@@ -2548,30 +2563,31 @@ g_application_open (GApplication  *application,
  * can add commandline flags to the list of recognised options by way of
  * [method@Application.add_main_option_entries].  After this, the
  * [signal@Application::handle-local-options] signal is emitted, from which the
- * application can inspect the values of its [struct@GLib.OptionEntry] instances.
+ * application can inspect the values of
+ * its [struct@GLib.OptionEntry] instances.
  *
  * [signal@Application::handle-local-options] is a good place to handle options
  * such as `--version`, where an immediate reply from the local process is
  * desired (instead of communicating with an already-running instance).
- * A [signal@Application::handle-local-options] handler can stop further processing
- * by returning a non-negative value, which then becomes the exit status of
- * the process.
+ * A [signal@Application::handle-local-options] handler can stop further
+ * processing by returning a non-negative value, which then becomes
+ * the exit status of the process.
  *
  * What happens next depends on the flags: if
- * [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] was specified then the remaining
- * commandline arguments are sent to the primary instance, where a
+ * [flags@Gio.ApplicationFlags.HANDLES_COMMAND_LINE] was specified then
+ * the remaining commandline arguments are sent to the primary instance, where a
  * [signal@Application::command-line] signal is emitted.  Otherwise, the
  * remaining commandline arguments are assumed to be a list of files.
  * If there are no files listed, the application is activated via the
  * [signal@Application::activate] signal.  If there are one or more files, and
- * [flags@Gio.ApplicationFlags.HANDLES_OPEN] was specified then the files are opened
- * via the [signal@Application::open] signal.
+ * [flags@Gio.ApplicationFlags.HANDLES_OPEN] was specified then the files
+ * are opened via the [signal@Application::open] signal.
  *
  * If you are interested in doing more complicated local handling of the
  * commandline then you should implement your own [class@Application] subclass
- * and override local_command_line(). In this case, you most likely want
- * to return true from your local_command_line() implementation to
- * suppress the default handling. See
+ * and override [vfunc@Application.local_command_line]. In this case,
+ * you most likely want to return true from your implementation to suppress
+ * the default handling. See
  * [gapplication-example-cmdline2.c](https://gitlab.gnome.org/GNOME/glib/-/blob/HEAD/gio/tests/gapplication-example-cmdline2.c)
  * for an example.
  *
@@ -2580,31 +2596,32 @@ g_application_open (GApplication  *application,
  * non-zero then the default main context is iterated until the use count
  * falls to zero, at which point 0 is returned.
  *
- * If the [flags@Gio.ApplicationFlags.IS_SERVICE] flag is set, then the service will
- * run for as much as 10 seconds with a use count of zero while waiting
+ * If the [flags@Gio.ApplicationFlags.IS_SERVICE] flag is set, then the service
+ * will run for as much as 10 seconds with a use count of zero while waiting
  * for the message that caused the activation to arrive.  After that,
  * if the use count falls to zero the application will exit immediately,
  * except in the case that [method@Application.set_inactivity_timeout] is in
  * use.
  *
  * This function sets the prgname ([func@GLib.set_prgname]), if not already set,
- * to the basename of argv[0].
+ * to the basename of `argv[0]`.
  *
- * Much like [method@GLib.MainLoop.run], this function will acquire the main context
- * for the duration that the application is running.
+ * Much like [method@GLib.MainLoop.run], this function will acquire
+ * the main context for the duration that the application is running.
  *
  * Since 2.40, applications that are not explicitly flagged as services
  * or launchers (ie: neither [flags@Gio.ApplicationFlags.IS_SERVICE] or
- * [flags@Gio.ApplicationFlags.IS_LAUNCHER] are given as flags) will check (from the
- * default handler for local_command_line) if "--gapplication-service"
- * was given in the command line.  If this flag is present then normal
- * commandline processing is interrupted and the
- * [flags@Gio.ApplicationFlags.IS_SERVICE] flag is set.  This provides a "compromise"
- * solution whereby running an application directly from the commandline
- * will invoke it in the normal way (which can be useful for debugging)
- * while still allowing applications to be D-Bus activated in service
+ * [flags@Gio.ApplicationFlags.IS_LAUNCHER] are given as flags) will check
+ * (from the default handler for
+ * [local_command_line][vfunc@Application.local_command_line])
+ * if `--gapplication-service` was given in the command line.  If this flag
+ * is present then normal commandline processing is interrupted and the
+ * [flags@Gio.ApplicationFlags.IS_SERVICE] flag is set.  This provides
+ * a ‘compromise’ solution whereby running an application directly from the
+ * commandline will invoke it in the normal way (which can be useful for
+ * debugging) while still allowing applications to be D-Bus activated in service
  * mode.  The D-Bus service file should invoke the executable with
- * "--gapplication-service" as the sole commandline argument.  This
+ * `--gapplication-service` as the sole commandline argument.  This
  * approach is suitable for use by most graphical applications but
  * should not be used from applications like editors that need precise
  * control over when processes invoked via the commandline will exit and
@@ -2934,7 +2951,7 @@ static GApplication *default_app;
  *
  * If there is no default application then `NULL` is returned.
  *
- * Returns: (nullable) (transfer none): the default application for this process, or `NULL`
+ * Returns: (nullable) (transfer none): the default application for this process
  *
  * Since: 2.32
  **/
@@ -2946,7 +2963,7 @@ g_application_get_default (void)
 
 /**
  * g_application_set_default:
- * @application: (nullable): the application to set as default, or `NULL`
+ * @application: (nullable): the application to set as default
  *
  * Sets or unsets the default application for the process, as returned
  * by [func@Application.get_default].
@@ -2965,18 +2982,19 @@ g_application_set_default (GApplication *application)
 
 /**
  * g_application_quit:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Immediately quits the application.
  *
  * Upon return to the mainloop, [method@Application.run] will return,
- * calling only the 'shutdown' function before doing so.
+ * calling only the [shutdown][vfunc@Application.shutdown] function
+ * before doing so.
  *
  * The hold count is ignored.
- * Take care if your code has called [method@Application.hold] on the application and
- * is therefore still expecting it to exist.
- * (Note that you may have called [method@Application.hold] indirectly, for example
- * through gtk_application_add_window().)
+ * Take care if your code has called [method@Application.hold] on
+ * the application and is therefore still expecting it to exist.
+ * (Note that you may have called [method@Application.hold] indirectly,
+ * for example through `gtk_application_add_window()`.)
  *
  * The result of calling [method@Application.run] again after it returns is
  * unspecified.
@@ -2993,7 +3011,7 @@ g_application_quit (GApplication *application)
 
 /**
  * g_application_mark_busy:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Increases the busy count of @application.
  *
@@ -3030,7 +3048,7 @@ g_application_mark_busy (GApplication *application)
 
 /**
  * g_application_unmark_busy:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Decreases the busy count of @application.
  *
@@ -3059,7 +3077,7 @@ g_application_unmark_busy (GApplication *application)
 
 /**
  * g_application_get_is_busy:
- * @application: a [class@Application]
+ * @application: an application
  *
  * Gets the application's current busy state, as set through
  * [method@Application.mark_busy] or [method@Application.bind_busy_property].
@@ -3080,9 +3098,9 @@ g_application_get_is_busy (GApplication *application)
 
 /**
  * g_application_send_notification:
- * @application: a [class@Application]
- * @id: (nullable): id of the notification, or `NULL`
- * @notification: the [class@Notification] to send
+ * @application: an application
+ * @id: (nullable): an ID for the notification
+ * @notification: the notification to send
  *
  * Sends a notification on behalf of @application to the desktop shell.
  * There is no guarantee that the notification is displayed immediately,
@@ -3106,7 +3124,7 @@ g_application_get_is_busy (GApplication *application)
  * execution of the application, as long as @id is the same string.
  *
  * @id may be `NULL`, but it is impossible to replace or withdraw
- * notifications without an id.
+ * notifications without an ID.
  *
  * If @notification is no longer relevant, it can be withdrawn with
  * [method@Gio.Application.withdraw_notification].
@@ -3148,8 +3166,8 @@ g_application_send_notification (GApplication  *application,
 
 /**
  * g_application_withdraw_notification:
- * @application: a [class@Application]
- * @id: id of a previously sent notification
+ * @application: an application
+ * @id: the ID of a previously sent notification
  *
  * Withdraws a notification that was sent with
  * [method@Application.send_notification].
@@ -3224,8 +3242,8 @@ g_application_notify_busy_binding (GObject    *object,
 
 /**
  * g_application_bind_busy_property:
- * @application: a [class@Application]
- * @object: (type GObject.Object): a [class@GObject.Object]
+ * @application: an application
+ * @object: (type GObject.Object): an object containing the property to bind
  * @property: the name of a boolean property of @object
  *
  * Marks @application as busy (see [method@Application.mark_busy]) while
@@ -3279,8 +3297,8 @@ g_application_bind_busy_property (GApplication *application,
 
 /**
  * g_application_unbind_busy_property:
- * @application: a [class@Application]
- * @object: (type GObject.Object): a [class@GObject.Object]
+ * @application: an application
+ * @object: (type GObject.Object): an object containing the property to unbind
  * @property: the name of a boolean property of @object
  *
  * Destroys a binding between @property and the busy state of
