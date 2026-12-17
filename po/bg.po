@@ -1042,7 +1042,7 @@ msgstr "Неуспешно зареждане на „%s“ или „%s“: "
 #: gio/gdbusproxy.c:1554
 #, c-format
 msgid "Error calling StartServiceByName for %s: "
-msgstr "Грешка при извикване на „StartServiceByName“ за %s:"
+msgstr "Грешка при извикване на „StartServiceByName“ за %s: "
 
 #: gio/gdbusproxy.c:1577
 #, c-format
@@ -2549,7 +2549,7 @@ msgstr ""
 
 #: gio/gio-tool-trash.c:60 gio/gio-tool-trash.c:64
 msgid "The options --restore, --list, and --empty are not supported on macOS"
-msgstr "Опциитеs „--restore“, „--list“ и „--empty“ не се поддържат под macOS"
+msgstr "Опциите „--restore“, „--list“ и „--empty“ не се поддържат под macOS"
 
 #: gio/gio-tool-trash.c:174
 msgid "Unable to find original path"
@@ -5802,7 +5802,7 @@ msgstr "Документът завършва неочаквано в името
 
 #: glib/gmarkup.c:1873
 msgid "Document ended unexpectedly inside an element-opening tag."
-msgstr "Документът завършва неочаквано в отварящ етикет на елемент "
+msgstr "Документът завършва неочаквано в отварящ етикет на елемент."
 
 #: glib/gmarkup.c:1879
 msgid ""
@@ -6595,8 +6595,8 @@ msgstr[1] "байта"
 #: glib/gutils.c:2948
 msgid "bit"
 msgid_plural "bits"
-msgstr[0] "%u бит"
-msgstr[1] "%u бита"
+msgstr[0] "бит"
+msgstr[1] "бита"
 
 #. Translators: The "%u" is replaced with the size value, like "13"; it could
 #. * be part of "13 bytes", but only the number is requested this time.
