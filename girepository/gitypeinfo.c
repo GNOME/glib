@@ -125,13 +125,22 @@ gi_type_info_get_tag (GITypeInfo *info)
 
 /**
  * gi_type_info_get_param_type:
- * @info: a #GITypeInfo
- * @n: index of the parameter
+ * @info: type info
+ * @n: the index of the type parameter
  *
- * Obtain the parameter type @n, or `NULL` if the type is not an array.
+ * Returns the @n-th parameter type of the @info type.
  *
- * Returns: (transfer full) (nullable): the param type info, or `NULL` if the
- *   type is not an array
+ * This is used for ‘generic container’ types, such as
+ * [enum@GIRepository.TypeTag.ARRAY], [enum@GIRepository.TypeTag.GLIST]
+ * and [enum@GIRepository.TypeTag.GSLIST] (where @n can only be 0),
+ * or [enum@GIRepository.TypeTag.GHASH] (where there are 2 type parameters).
+ *
+ * If @info is not a type with nested type parameters, this function
+ * returns `NULL`.
+ *
+ * It is an error to call this function with an invalid @n.
+ *
+ * Returns: (transfer full) (nullable): the info of the type parameter
  * Since: 2.80
  */
 GITypeInfo *
