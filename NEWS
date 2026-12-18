@@ -1,3 +1,48 @@
+Overview of changes in GLib 2.90.3, 2026-12-18
+==============================================
+
+* Various security fixes
+
+* Fix Europe/Dublin timezone when using slim tzdata files (#4114)
+
+* Bugs fixed:
+  - GNOME/gtksourceview#341 Changes in symlinked file cannot be saved (Christian
+    Hergert)
+  - #4044 (CVE-2026-86469) (#YWH-PGM9867-289) TOCTOU on GLib through
+    g_file_replace() in gio/glocalfileoutputstream.c via
+    G_FILE_CREATE_REPLACE_DESTINATION leads to Arbitrary File Overwrite
+    (Matthias Clasen)
+  - #4109 (CVE-2026-140063) GDBusWorker eagerly allocates up to 128 MiB from an
+    authenticated peer’s message header (Nieves Montero Fernandez)
+  - #4114 gtimezone: explicit zero DST offset in POSIX TZ string is treated as
+    absent (breaks Europe/Dublin) (Philip Withnall)
+  - #4140 GVariant: data race on STATE_SERIALISED in
+    g_variant_ensure_serialised() (qaliboire)
+  - !5526 Backport !5521 “glocalfileoutputstream: preserve errno when following
+    symlinks” to glib-2-90
+  - !5549 Backport !5548 “gdbus: Disconnect peers when read buffer allocation
+    fails” to glib-2-90
+  - !5550 Backport !5527 “gtimezone: Fix parsing of 0-offset alternate timezones
+    in TZ strings” to glib-2-90
+  - !5571 Backport !5568 “gvariant-core: Fix data race on STATE_SERIALISED” to
+    glib-2-90
+  - !5576 Backport !5564 “glocalfileoutputstream: simplify
+    handle_overwrite_open()” to glib-2-90
+  - !5577 Update Catalan (Valencian) translation
+  - !5587 Update Catalan (Valencian) translation
+  - !5593 glocalfileoutputstream: Mark a backported string as not translatable
+  - !5595 Update Occitan translation
+  - !5600 Backport !5598 “gio: gmemorymonitordbus: Don't unref a NULL result
+    when ListNames fails” to glib-2-90
+  - !5601 Update Czech translation
+  - !5605 Update Bulgarian translation
+
+* Translation updates:
+  - Bulgarian (Alexander Alexandrov Shopov)
+  - Czech (Daniel Rusek)
+  - Occitan (post 1500) (Quentin PAGÈS)
+
+
 Overview of changes in GLib 2.90.2, 2026-11-25
 ==============================================
 
