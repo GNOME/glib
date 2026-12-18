@@ -1,5 +1,8 @@
-Overview of changes in GLib 2.92.0
-==================================
+Overview of changes in GLib 2.91.1, 2026-12-18
+==============================================
+
+* Fix a TOCTTOU race in `g_file_replace()` (#4044, CVE-2026-86469, work by
+  Michael Catanzaro and Matthias Clasen)
 
 * Behaviour changes on Windows:
   - Locales without an LCID, such as Latin Serbian (`sr-Latn`), Tifinagh
@@ -14,6 +17,66 @@ Overview of changes in GLib 2.92.0
   - g_win32_getlocale() now names the script of Serbian (Latin), Azeri and
     Uzbek locales as the translation catalogs do: "sr_RS@latin", not
     "sr_CS@Latn".
+
+* Bugs fixed:
+  - #3878 Don't use g_win32_getlocale in guniprop.c (Dimitriy Ryazantcev)
+  - #3910 gpoll-win32: g_poll should use MWMO_INPUTAVAILABLE flag (otaxhu)
+  - #3944 GDBus,Windows: timeout in SHA1 authentication (uncertain keyring
+    location) (Dimitriy Ryazantcev)
+  - #4044 (CVE-2026-86469) (#YWH-PGM9867-289) TOCTOU on GLib through
+    g_file_replace() in gio/glocalfileoutputstream.c via
+    G_FILE_CREATE_REPLACE_DESTINATION leads to Arbitrary File Overwrite
+    (Matthias Clasen)
+  - #4123 gdbus-auth test fails when run as installed-test (Philip Withnall)
+  - #4138 GError: Turn simple ERROR_OVERWRITTEN_WARNING warnings into critical
+    warnings (Gaël Bonithon)
+  - #4140 GVariant: data race on STATE_SERIALISED in
+    g_variant_ensure_serialised() (qaliboire)
+  - #4148 gmessages.h: analyzer fallbacks of g_error() and friends lack
+    G_GNUC_PRINTF (Simon Marchi)
+  - #4149 msys2-clang64 CI fails with ca-certificates install/use error (Philip
+    Withnall)
+  - #4154 gi_function_info_get_property erroneous behavior for non-accessors
+    (Roberto Vidal)
+  - !5531 gunidecomp: Reimplement Canonical Ordering Algorithm using merge sort
+  - !5536 gscanner: Various documentation and unit test tidyups
+  - !5540 Use refcount helpers and report reference count overflow
+  - !5545 docs: Add an LLM contribution policy
+  - !5546 win32: Add a private locale-name layer
+  - !5547 tests: Write Unicode characters in the tests with \u escapes
+  - !5551 tests/gdbus-server-auth: Create the long path inside the tmp dir
+  - !5555 tests: Fix some sign-conversion errors with clang
+  - !5558 gdatetime: Factor out the preferred date and time formats
+  - !5559 tests: Table-drive the GDateTime modifier, month name and era tests
+  - !5560 win32: drop unnecessary shcore dependency
+  - !5562 gibaseinfo: annotate get_container with nullable return type
+  - !5563 gbitlock: only define ASM_GOTO with GCC before 12
+  - !5565 Update Slovenian translation
+  - !5569 Misc Meson enhancements
+  - !5570 gdbusauthmechanismsha1: Add some assertions to help static analysis
+  - !5572 tests: Restore the locale after each test and drop the manual restores
+  - !5573 glib/gspawn: Use posix_spawn_file_actions_addchdir_np()
+  - !5578 Add Catalan (Valencian) translation
+  - !5579 tests: Add a missing UTF-8 validation test
+  - !5580 grefcount: Always inline init functions on GCC
+  - !5581 ci: Temporarily disable msys2-clang64 CI
+  - !5583 docs: Make it clear that we don’t want inline patches in issues
+  - !5585 Update Slovenian translation
+  - !5586 girepository: drop gio as dependency
+  - !5588 unicode: fix errors in format string advice
+  - !5589 gfile: Fix data loss when g_file_replace_contents() fails to write
+  - !5596 Add Occitan translation
+  - !5598 gmemorymonitordbus: Don't unref a NULL result when ListNames fails
+  - !5602 Update Czech translation
+  - !5604 girepository: elaborate `gi_type_info_get_param_type` docs
+  - !5607 Update Bulgarian translation
+
+* Translation updates:
+  - Bulgarian (Alexander Alexandrov Shopov)
+  - Czech (Daniel Rusek)
+  - Occitan (post 1500) (Quentin PAGÈS)
+  - Slovenian (Martin)
+
 
 Overview of changes in GLib 2.91.0, 2026-11-25
 ==============================================
