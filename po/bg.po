@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: glib main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/glib/-/issues\n"
-"POT-Creation-Date: 2026-08-13 14:20+0000\n"
-"PO-Revision-Date: 2026-08-16 15:47+0200\n"
+"POT-Creation-Date: 2026-12-15 21:54+0000\n"
+"PO-Revision-Date: 2026-12-18 12:11+0100\n"
 "Last-Translator: twlvnn kraftwerk <kraft_werk@tutanota.com>\n"
 "Language-Team: Bulgarian <dict-notifications@fsa-bg.org>\n"
 "Language: bg\n"
@@ -303,7 +303,7 @@ msgstr ""
 
 #: gio/gbufferedinputstream.c:422 gio/gbufferedinputstream.c:500
 #: gio/ginputstream.c:181 gio/ginputstream.c:381 gio/ginputstream.c:651
-#: gio/ginputstream.c:1056 gio/goutputstream.c:227 gio/goutputstream.c:1052
+#: gio/ginputstream.c:1056 gio/goutputstream.c:227 gio/goutputstream.c:1062
 #: gio/gpollableinputstream.c:217 gio/gpollableoutputstream.c:289
 #, c-format
 msgid "Too large count value passed to %s"
@@ -319,7 +319,7 @@ msgid "Cannot truncate GBufferedInputStream"
 msgstr "„GBufferedInputStream“ не може да се съкрати"
 
 #: gio/gbufferedinputstream.c:986 gio/ginputstream.c:1252 gio/giostream.c:321
-#: gio/goutputstream.c:2214
+#: gio/goutputstream.c:2224
 msgid "Stream is already closed"
 msgstr "Потокът вече е затворен"
 
@@ -327,7 +327,7 @@ msgstr "Потокът вече е затворен"
 msgid "Truncate not supported on base stream"
 msgstr "Основният поток не може да се съкращава"
 
-#: gio/gcancellable.c:327 gio/gdbusconnection.c:2009 gio/gdbusprivate.c:1434
+#: gio/gcancellable.c:327 gio/gdbusconnection.c:2039 gio/gdbusprivate.c:1500
 #: gio/gsimpleasyncresult.c:871 gio/gsimpleasyncresult.c:897
 #, c-format
 msgid "Operation was cancelled"
@@ -342,27 +342,28 @@ msgid "Incomplete multibyte sequence in input"
 msgstr "Непълна байтова последователност на входа"
 
 #: gio/gcharsetconverter.c:330 gio/gcharsetconverter.c:339
+#: gio/gzlibcompressor.c:494
 msgid "Not enough space in destination"
 msgstr "Няма достатъчно място в целта"
 
 #: gio/gcharsetconverter.c:357 gio/gdatainputstream.c:842
 #: gio/gdatainputstream.c:1276 glib/gconvert.c:358 glib/gconvert.c:790
-#: glib/giochannel.c:1543 glib/giochannel.c:1585 glib/giochannel.c:2446
+#: glib/giochannel.c:1544 glib/giochannel.c:1586 glib/giochannel.c:2448
 #: glib/gutf8.c:967 glib/gutf8.c:1424
 msgid "Invalid byte sequence in conversion input"
 msgstr "Грешна байтова последователност на входа за преобразуване"
 
 #: gio/gcharsetconverter.c:362 glib/gconvert.c:366 glib/gconvert.c:704
-#: glib/giochannel.c:1550 glib/giochannel.c:2461
+#: glib/giochannel.c:1551 glib/giochannel.c:2463
 #, c-format
 msgid "Error during conversion: %s"
 msgstr "Грешка по време на преобразуване: %s"
 
-#: gio/gcharsetconverter.c:460 gio/gsocket.c:1241
+#: gio/gcharsetconverter.c:460 gio/gsocket.c:1242
 msgid "Cancellable initialization not supported"
 msgstr "Не се поддържа отменима инициализация"
 
-#: gio/gcharsetconverter.c:471 glib/gconvert.c:231 glib/giochannel.c:1371
+#: gio/gcharsetconverter.c:471 glib/gconvert.c:231 glib/giochannel.c:1372
 #, c-format
 msgid "Conversion from character set “%s” to “%s” is not supported"
 msgstr "Преобразуването от набора знаци „%s“ към „%s“ не се поддържа"
@@ -390,25 +391,25 @@ msgstr "Вид на файла „%s“"
 msgid "Unexpected data after end of conversion"
 msgstr "Неочаквани данни след края на преобразуваното"
 
-#: gio/gcredentials.c:327
+#: gio/gcredentials.c:337
 msgid "GCredentials contains invalid data"
 msgstr "„GCredentials“ съдържат неправилни данни"
 
-#: gio/gcredentials.c:387 gio/gcredentials.c:682
+#: gio/gcredentials.c:459 gio/gcredentials.c:754
 msgid "GCredentials is not implemented on this OS"
 msgstr "Операционната система няма реализация на „GCredentials“"
 
-#: gio/gcredentials.c:546 gio/gcredentials.c:564
+#: gio/gcredentials.c:618 gio/gcredentials.c:636
 msgid "There is no GCredentials support for your platform"
 msgstr "Платформата не поддържа „GCredentials“"
 
-#: gio/gcredentials.c:622
+#: gio/gcredentials.c:694
 msgid "GCredentials does not contain a process ID on this OS"
 msgstr ""
 "Реализацията на „GCredentials“ върху тази операционна система не съдържа "
 "идентификатор на процес"
 
-#: gio/gcredentials.c:676
+#: gio/gcredentials.c:748
 msgid "Credentials spoofing is not possible on this OS"
 msgstr ""
 "Замяната на данни за идентификация е невъзможна на тази операционна система"
@@ -433,8 +434,8 @@ msgid ""
 "Address “%s” is invalid (need exactly one of path, dir, tmpdir, or abstract "
 "keys)"
 msgstr ""
-"Адресът „%s“ е грешен (трябва да съдържа само едно от следните: път, "
-"директория, временна директория или абстрактни ключове)"
+"Адресът „%s“ е грешен (трябва да съдържа само едно от следните: път, папка, "
+"временна папка или абстрактни ключове)"
 
 #: gio/gdbusaddress.c:246 gio/gdbusaddress.c:257 gio/gdbusaddress.c:272
 #: gio/gdbusaddress.c:333 gio/gdbusaddress.c:344
@@ -559,7 +560,7 @@ msgstr ""
 "Адресът на шината на сесията не може да се определи (липсва реализация за "
 "тази операционна система)"
 
-#: gio/gdbusaddress.c:1377 gio/gdbusconnection.c:7928
+#: gio/gdbusaddress.c:1377 gio/gdbusconnection.c:7987
 #, c-format
 msgid ""
 "Cannot determine bus address from DBUS_STARTER_BUS_TYPE environment variable "
@@ -568,7 +569,7 @@ msgstr ""
 "Адресът на шината не може да се определи от променливата на обкръжението "
 "„DBUS_STARTER_BUS_TYPE“ — непозната стойност „%s“"
 
-#: gio/gdbusaddress.c:1386 gio/gdbusconnection.c:7937
+#: gio/gdbusaddress.c:1386 gio/gdbusconnection.c:7996
 msgid ""
 "Cannot determine bus address because the DBUS_STARTER_BUS_TYPE environment "
 "variable is not set"
@@ -581,19 +582,15 @@ msgstr ""
 msgid "Unknown bus type %d"
 msgstr "Непознат вид шина %d"
 
-#: gio/gdbusauth.c:321
-msgid "Unexpected lack of content trying to read a line"
-msgstr "Неочаквана липса на съдържание при опит за четене на ред"
-
-#: gio/gdbusauth.c:359
+#: gio/gdbusauth.c:332
 msgid "Malformed D-Bus authentication line"
 msgstr "Сгрешен ред за идентификация за D-Bus"
 
-#: gio/gdbusauth.c:377
+#: gio/gdbusauth.c:350
 msgid "Unexpected lack of content trying to (safely) read a line"
 msgstr "Неочаквана липса на съдържание при опит за (безопасно) четене на ред"
 
-#: gio/gdbusauth.c:521
+#: gio/gdbusauth.c:494
 #, c-format
 msgid ""
 "Exhausted all available authentication mechanisms (tried: %s) (available: %s)"
@@ -601,21 +598,27 @@ msgstr ""
 "Изчерпване на наличните механизми за идентификация (пробвани: %s) (налични: "
 "%s)"
 
-#: gio/gdbusauth.c:1084
+#: gio/gdbusauth.c:1106
 msgid "Unexpected lack of content trying to read a byte"
 msgstr "Неочаквана липса на съдържание при опит за байт"
 
-#: gio/gdbusauth.c:1235
+#: gio/gdbusauth.c:1257
 msgid "User IDs must be the same for peer and server"
 msgstr ""
 "Идентификаторите за потребител от сървъра и отсрещната страна трябва да са "
 "еднакви"
 
-#: gio/gdbusauth.c:1247
+#: gio/gdbusauth.c:1269
 msgid "Cancelled via GDBusAuthObserver::authorize-authenticated-peer"
 msgstr "Прекъсване чрез „GDBusAuthObserver::authorize-authenticated-peer“"
 
-#: gio/gdbusauthmechanismsha1.c:294
+#: gio/gdbusauthmechanismsha1.c:330
+msgid ""
+"Error accessing D-Bus keyring: cannot find the profile folder of the user"
+msgstr ""
+"Грешка при достъп до ключодържател на D-Bus: папката на потребителя липсва"
+
+#: gio/gdbusauthmechanismsha1.c:373
 msgid ""
 "Error accessing D-Bus keyring: keyring-based authentication is not supported "
 "when running as setuid"
@@ -623,12 +626,12 @@ msgstr ""
 "Грешка при достъп до ключодържател на D-Bus: идентификацията чрез "
 "ключодържател не се поддържа при сменен потребител чрез „setuid“"
 
-#: gio/gdbusauthmechanismsha1.c:321
+#: gio/gdbusauthmechanismsha1.c:392
 #, c-format
 msgid "Error when getting information for directory “%s”: %s"
 msgstr "Грешка при получаване на информация за папка „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:336
+#: gio/gdbusauthmechanismsha1.c:407
 #, c-format
 msgid ""
 "Permissions on directory “%s” are malformed. Expected mode 0700, got 0%o"
@@ -636,160 +639,171 @@ msgstr ""
 "Права̀та за достъп до папката „%s“ са повредени. Очакван режим 0700, получен "
 "0%o"
 
-#: gio/gdbusauthmechanismsha1.c:367
+#: gio/gdbusauthmechanismsha1.c:424
+#, c-format
+msgid ""
+"Cannot use the directory “%s” (remove it, or set "
+"G_DBUS_COOKIE_SHA1_KEYRING_DIR_IGNORE_PERMISSION to use it anyway): "
+msgstr ""
+"Папката „%s“ не може да се ползва (или я изтрийте, или задайте "
+"„G_DBUS_COOKIE_SHA1_KEYRING_DIR_IGNORE_PERMISSION“, за да я ползвате въпреки "
+"това): "
+
+#: gio/gdbusauthmechanismsha1.c:457
 #, c-format
 msgid "Error creating directory “%s”: %s"
 msgstr "Грешка при създаване на папка „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:412
+#: gio/gdbusauthmechanismsha1.c:499
 #, c-format
 msgid "Error opening keyring “%s” for reading: "
 msgstr "Грешка при отваряне на ключодържателя „%s“ за четене: "
 
-#: gio/gdbusauthmechanismsha1.c:435 gio/gdbusauthmechanismsha1.c:776
+#: gio/gdbusauthmechanismsha1.c:522 gio/gdbusauthmechanismsha1.c:872
 #, c-format
 msgid "Line %d of the keyring at “%s” with content “%s” is malformed"
 msgstr "Ред %d на ключодържателя „%s“, съдържащ „%s“, е повреден"
 
-#: gio/gdbusauthmechanismsha1.c:449 gio/gdbusauthmechanismsha1.c:790
+#: gio/gdbusauthmechanismsha1.c:536 gio/gdbusauthmechanismsha1.c:886
 #, c-format
 msgid ""
 "First token of line %d of the keyring at “%s” with content “%s” is malformed"
 msgstr ""
 "Първата лексема на ред %d на ключодържателя „%s“, съдържащ „%s“, е повреден"
 
-#: gio/gdbusauthmechanismsha1.c:463 gio/gdbusauthmechanismsha1.c:804
+#: gio/gdbusauthmechanismsha1.c:550 gio/gdbusauthmechanismsha1.c:900
 #, c-format
 msgid ""
 "Second token of line %d of the keyring at “%s” with content “%s” is malformed"
 msgstr ""
 "Втората лексема на ред %d на ключодържателя „%s“, съдържащ „%s“, е повредена"
 
-#: gio/gdbusauthmechanismsha1.c:487
+#: gio/gdbusauthmechanismsha1.c:574
 #, c-format
 msgid "Didn’t find cookie with id %d in the keyring at “%s”"
 msgstr "Не е намерена бисквитка с идентификатор %d в ключодържателя в „%s“"
 
-#: gio/gdbusauthmechanismsha1.c:544
+#: gio/gdbusauthmechanismsha1.c:631
 #, c-format
 msgid "Error creating lock file “%s”: %s"
 msgstr "Грешка при създаване на файла за синхронизация „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:617
+#: gio/gdbusauthmechanismsha1.c:704
 #, c-format
 msgid "Error deleting stale lock file “%s”: %s"
 msgstr "Грешка при изтриване на остарелия файл за синхронизация „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:656
+#: gio/gdbusauthmechanismsha1.c:743
 #, c-format
 msgid "Error closing (unlinked) lock file “%s”: %s"
 msgstr ""
 "Грешка при затваряне на възможно изтрития файл за синхронизация „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:667
+#: gio/gdbusauthmechanismsha1.c:754
 #, c-format
 msgid "Error unlinking lock file “%s”: %s"
 msgstr "Грешка при изтриване на файла за синхронизация „%s“: %s"
 
-#: gio/gdbusauthmechanismsha1.c:743
+#: gio/gdbusauthmechanismsha1.c:839
 #, c-format
 msgid "Error opening keyring “%s” for writing: "
 msgstr "Грешка при отваряне на ключодържателя „%s“ за запис: "
 
-#: gio/gdbusauthmechanismsha1.c:937
+#: gio/gdbusauthmechanismsha1.c:1048
 #, c-format
 msgid "(Additionally, releasing the lock for “%s” also failed: %s) "
 msgstr "(Допълнително, отключването на „%s“ бе също неуспешно: %s) "
 
-#: gio/gdbusconnection.c:734 gio/gdbusconnection.c:2766
+#: gio/gdbusconnection.c:736 gio/gdbusconnection.c:2796
 msgid "The connection is closed"
 msgstr "Връзката прекъсна"
 
-#: gio/gdbusconnection.c:2041
+#: gio/gdbusconnection.c:2071
 msgid "Timeout was reached"
 msgstr "Времето за изчакване е просрочено"
 
-#: gio/gdbusconnection.c:2889
+#: gio/gdbusconnection.c:2919
 msgid ""
 "Unsupported flags encountered when constructing a client-side connection"
 msgstr "Неподдържани флагове при създаване на изходяща връзка"
 
 #. Translators: The first placeholder is a D-Bus interface,
 #. * the second is the path of an object.
-#: gio/gdbusconnection.c:4733 gio/gdbusconnection.c:5088
-#: gio/gdbusconnection.c:5459 gio/gdbusconnection.c:7868
+#: gio/gdbusconnection.c:4764 gio/gdbusconnection.c:4835
+#: gio/gdbusconnection.c:5145 gio/gdbusconnection.c:5518
+#: gio/gdbusconnection.c:7927
 #, c-format
 msgid "No such interface “%s” on object at path %s"
 msgstr "Липсва интерфейс „%s“ към обекта в „%s“"
 
-#: gio/gdbusconnection.c:4879
+#: gio/gdbusconnection.c:4934
 #, c-format
 msgid "No such property “%s”"
 msgstr "Липсва свойство „%s“"
 
-#: gio/gdbusconnection.c:4891
+#: gio/gdbusconnection.c:4946
 #, c-format
 msgid "Property “%s” is not readable"
 msgstr "Свойството „%s“ не поддържа четене"
 
-#: gio/gdbusconnection.c:4902
+#: gio/gdbusconnection.c:4957
 #, c-format
 msgid "Property “%s” is not writable"
 msgstr "Свойството „%s“ не поддържа запис"
 
-#: gio/gdbusconnection.c:4922
+#: gio/gdbusconnection.c:4977
 #, c-format
 msgid "Error setting property “%s”: Expected type “%s” but got “%s”"
 msgstr ""
 "Грешка при задаване на свойството „%s“: Очакван е вид „%s“, а е получен „%s“"
 
-#: gio/gdbusconnection.c:5027 gio/gdbusconnection.c:5243
-#: gio/gdbusconnection.c:7348
+#: gio/gdbusconnection.c:5083 gio/gdbusconnection.c:5302
+#: gio/gdbusconnection.c:7407
 #, c-format
 msgid "No such interface “%s”"
 msgstr "Липсва интерфейс „%s“"
 
-#: gio/gdbusconnection.c:5560
+#: gio/gdbusconnection.c:5619
 #, c-format
 msgid "No such method “%s”"
 msgstr "Липсва метод „%s“"
 
-#: gio/gdbusconnection.c:5591
+#: gio/gdbusconnection.c:5650
 #, c-format
 msgid "Type of message, “%s”, does not match expected type “%s”"
 msgstr "Видът на съобщението („%s“) не съвпада с очаквания („%s“)"
 
-#: gio/gdbusconnection.c:5795
+#: gio/gdbusconnection.c:5854
 #, c-format
 msgid "An object is already exported for the interface %s at %s"
 msgstr "Вече е наличен обект за интерфейса „%s“ в „%s“"
 
-#: gio/gdbusconnection.c:6030
+#: gio/gdbusconnection.c:6089
 #, c-format
 msgid "Unable to retrieve property %s.%s"
 msgstr "Свойството „%s.%s“ не може да бъде получено"
 
-#: gio/gdbusconnection.c:6086
+#: gio/gdbusconnection.c:6145
 #, c-format
 msgid "Unable to set property %s.%s"
 msgstr "Свойството „%s.%s“ не може да бъде зададено"
 
-#: gio/gdbusconnection.c:6384
+#: gio/gdbusconnection.c:6443
 #, c-format
 msgid "Method “%s” returned type “%s”, but expected “%s”"
 msgstr "Методът „%s“ върна вид „%s“, а се очаква „%s“"
 
-#: gio/gdbusconnection.c:7460
+#: gio/gdbusconnection.c:7519
 #, c-format
 msgid "Method “%s” on interface “%s” with signature “%s” does not exist"
 msgstr "Не съществува метод „%s“ на интерфейса „%s“ със сигнатура „%s“"
 
-#: gio/gdbusconnection.c:7581
+#: gio/gdbusconnection.c:7640
 #, c-format
 msgid "A subtree is already exported for %s"
 msgstr "Вече е изнесено поддърво за „%s“"
 
-#: gio/gdbusconnection.c:7876
+#: gio/gdbusconnection.c:7935
 #, c-format
 msgid "Object does not exist at path “%s”"
 msgstr "Обектът липсва в пътя „%s“"
@@ -938,7 +952,7 @@ msgstr ""
 msgid "Invalid major protocol version. Expected 1 but found %d"
 msgstr "Недопустима главна версия на протокола. Очаква се 1, а е открита %d"
 
-#: gio/gdbusmessage.c:2455 gio/gdbusmessage.c:3071
+#: gio/gdbusmessage.c:2455 gio/gdbusmessage.c:3079
 msgid "Signature header found but is not of type signature"
 msgstr "Заглавната част със сигнатура е намерена, на тя не е за вид"
 
@@ -985,13 +999,13 @@ msgstr ""
 msgid "Cannot serialize message: "
 msgstr "Неуспешна сериализация на съобщението: "
 
-#: gio/gdbusmessage.c:3089
+#: gio/gdbusmessage.c:3097
 #, c-format
 msgid "Message body has signature “%s” but there is no signature header"
 msgstr ""
 "Тялото на съобщението има сигнатура „%s“, но няма заглавна част за сигнатура"
 
-#: gio/gdbusmessage.c:3110
+#: gio/gdbusmessage.c:3118
 #, c-format
 msgid ""
 "Message body has type signature “%s” but signature in the header field is "
@@ -1000,41 +1014,41 @@ msgstr ""
 "Тялото на съобщението има сигнатура за вид „%s“, но полето в заглавната част "
 "за сигнатури е „%s“"
 
-#: gio/gdbusmessage.c:3124
+#: gio/gdbusmessage.c:3132
 #, c-format
 msgid "Message body is empty but signature in the header field is “(%s)”"
 msgstr ""
 "Тялото на съобщението е празно, а сигнатурата в полето на заглавната част е "
 "„(%s)“"
 
-#: gio/gdbusmessage.c:3706
+#: gio/gdbusmessage.c:3714
 #, c-format
 msgid "Error return with body of type “%s”"
 msgstr "Връщане на грешка с тяло от вид „%s“"
 
-#: gio/gdbusmessage.c:3714
+#: gio/gdbusmessage.c:3722
 msgid "Error return with empty body"
 msgstr "Връщане на грешка с празно тяло на съобщението"
 
-#: gio/gdbusprivate.c:2201
+#: gio/gdbusprivate.c:2269
 #, c-format
 msgid "(Type any character to close this window)\n"
 msgstr "(Въведете произволен знак, за да затворите този прозорец)\n"
 
-#: gio/gdbusprivate.c:2395
+#: gio/gdbusprivate.c:2463
 #, c-format
 msgid "Session dbus not running, and autolaunch failed"
 msgstr ""
 "Шината на сесията D-Bus не е стартирана. Автоматичното ѝ стартиране бе също "
 "неуспешно"
 
-#: gio/gdbusprivate.c:2418
+#: gio/gdbusprivate.c:2486
 #, c-format
 msgid "Unable to get Hardware profile: %s"
 msgstr "Неуспешно определяне на хардуерния профил: %s"
 
 #. Translators: Both placeholders are file paths
-#: gio/gdbusprivate.c:2474
+#: gio/gdbusprivate.c:2542
 #, c-format
 msgid "Unable to load %s or %s: "
 msgstr "Неуспешно зареждане на „%s“ или „%s“: "
@@ -1042,7 +1056,7 @@ msgstr "Неуспешно зареждане на „%s“ или „%s“: "
 #: gio/gdbusproxy.c:1554
 #, c-format
 msgid "Error calling StartServiceByName for %s: "
-msgstr "Грешка при извикване на „StartServiceByName“ за %s:"
+msgstr "Грешка при извикване на „StartServiceByName“ за %s: "
 
 #: gio/gdbusproxy.c:1577
 #, c-format
@@ -1059,25 +1073,25 @@ msgstr ""
 "без собственик „%s“, а е създаден с флага "
 "„G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START“"
 
-#: gio/gdbusserver.c:750
+#: gio/gdbusserver.c:780
 msgid "Abstract namespace not supported"
 msgstr "Не се поддържа абстрактно пространство за имена"
 
-#: gio/gdbusserver.c:842
+#: gio/gdbusserver.c:872
 msgid "Cannot specify nonce file when creating a server"
 msgstr "Не може да се задава моментен файл при създаване на сървър"
 
-#: gio/gdbusserver.c:924
+#: gio/gdbusserver.c:954
 #, c-format
 msgid "Error writing nonce file at “%s”: %s"
 msgstr "Грешка при запис в моментен файл „%s“: %s"
 
-#: gio/gdbusserver.c:1099
+#: gio/gdbusserver.c:1132
 #, c-format
 msgid "The string “%s” is not a valid D-Bus GUID"
 msgstr "Низът „%s“ не е допустим глобален идентификатор (GIUD) в D-Bus"
 
-#: gio/gdbusserver.c:1137
+#: gio/gdbusserver.c:1170
 #, c-format
 msgid "Cannot listen on unsupported transport “%s”"
 msgstr "Невъзможно е да се чака за връзки по неподдържан транспорт „%s“"
@@ -1383,48 +1397,54 @@ msgstr "Грешка: „%s“ не е известно име на шина.\n"
 msgid "Not authorized to change debug settings"
 msgstr "Няма права̀ за смяната на настройки за изчистване на грешки"
 
-#: gio/gdesktopappinfo.c:2285 gio/gdesktopappinfo.c:5275
+#: gio/gdesktopappinfo.c:2543 gio/gdesktopappinfo.c:6393
 #: gio/gwin32appinfo.c:4257
 msgid "Unnamed"
 msgstr "Без име"
 
-#: gio/gdesktopappinfo.c:2716
+#: gio/gdesktopappinfo.c:3118
 msgid "Desktop file didn’t specify Exec field"
 msgstr "Във файла „.desktop“ липсва поле за изпълнение (Exec)"
 
-#: gio/gdesktopappinfo.c:3032
+#: gio/gdesktopappinfo.c:3434
 msgid "Unable to find terminal required for application"
 msgstr "Не може да се открие терминал за приложението"
 
-#: gio/gdesktopappinfo.c:3093
+#: gio/gdesktopappinfo.c:3495
 #, c-format
 msgid "Program ‘%s’ not found in $PATH"
 msgstr "Програмата „%s“ липсва в „$PATH“"
 
-#: gio/gdesktopappinfo.c:3846
+#: gio/gdesktopappinfo.c:4568
+msgid "Saving application information is not supported when running as setuid"
+msgstr ""
+"Запазването на информацията на приложението не се поддържа при сменен "
+"потребител чрез „setuid“"
+
+#: gio/gdesktopappinfo.c:4601
 #, c-format
 msgid "Can’t create user application configuration folder %s: %s"
 msgstr "Не може да се създаде папката с потребителските настройки %s: %s"
 
-#: gio/gdesktopappinfo.c:3850
+#: gio/gdesktopappinfo.c:4605
 #, c-format
 msgid "Can’t create user MIME configuration folder %s: %s"
 msgstr "Не може да се създаде папката с настройките за MIME %s: %s"
 
-#: gio/gdesktopappinfo.c:4080
+#: gio/gdesktopappinfo.c:4842
 msgid "MIME apps information is too long"
 msgstr "Прекалено дълга информация по MIME за приложения"
 
-#: gio/gdesktopappinfo.c:4111 gio/gdesktopappinfo.c:4135
-msgid "Application information lacks an identifier"
-msgstr "Липсва идентификатор в информацията за програма"
+#: gio/gdesktopappinfo.c:5025
+msgid "Intent apps information is too long"
+msgstr "Прекалено дълга информация за приложение"
 
-#: gio/gdesktopappinfo.c:4388
+#: gio/gdesktopappinfo.c:5322
 #, c-format
 msgid "Can’t create user desktop file %s"
 msgstr "Не може да се създаде файл „.desktop“: „%s“"
 
-#: gio/gdesktopappinfo.c:4508
+#: gio/gdesktopappinfo.c:5446
 #, c-format
 msgid "Custom definition for %s"
 msgstr "Потребителска дефиниция за %s"
@@ -1496,10 +1516,10 @@ msgstr "Очакваше се „GEmblem“ за „GEmblemedIcon“"
 
 #: gio/gfile.c:1112 gio/gfile.c:1370 gio/gfile.c:1508 gio/gfile.c:1745
 #: gio/gfile.c:1800 gio/gfile.c:1858 gio/gfile.c:1942 gio/gfile.c:1999
-#: gio/gfile.c:2063 gio/gfile.c:2118 gio/gfile.c:4113 gio/gfile.c:4292
-#: gio/gfile.c:4699 gio/gfile.c:5167 gio/gfile.c:5579 gio/gfile.c:5664
-#: gio/gfile.c:5754 gio/gfile.c:5851 gio/gfile.c:5938 gio/gfile.c:6037
-#: gio/gfile.c:9214 gio/gfile.c:9304 gio/gfile.c:9388
+#: gio/gfile.c:2063 gio/gfile.c:2118 gio/gfile.c:4120 gio/gfile.c:4299
+#: gio/gfile.c:4706 gio/gfile.c:5174 gio/gfile.c:5586 gio/gfile.c:5671
+#: gio/gfile.c:5761 gio/gfile.c:5858 gio/gfile.c:5945 gio/gfile.c:6044
+#: gio/gfile.c:9242 gio/gfile.c:9332 gio/gfile.c:9416
 #: gio/win32/gwinhttpfile.c:453
 msgid "Operation not supported"
 msgstr "Действието не се поддържа"
@@ -1512,7 +1532,7 @@ msgstr "Действието не се поддържа"
 msgid "Containing mount does not exist"
 msgstr "Съдържащият монтиран обект не съществува"
 
-#: gio/gfile.c:2677 gio/glocalfile.c:2760
+#: gio/gfile.c:2677 gio/glocalfile.c:2754
 msgid "Can’t copy over directory"
 msgstr "Не може да се копира върху папка"
 
@@ -1528,71 +1548,71 @@ msgstr "Целевият файл съществува"
 msgid "Can’t recursively copy directory"
 msgstr "Папката не може да се копира рекурсивно"
 
-#: gio/gfile.c:3077 gio/gfile.c:3125
+#: gio/gfile.c:3081 gio/gfile.c:3129
 #, c-format
 msgid "Copy file range not supported"
 msgstr "Не се поддържа копиране на обхват на файлове"
 
-#: gio/gfile.c:3083 gio/gfile.c:3194
+#: gio/gfile.c:3087 gio/gfile.c:3201
 #, c-format
 msgid "Error splicing file: %s"
 msgstr "Грешка при прилепване (splice) на файл: %s"
 
-#: gio/gfile.c:3190
+#: gio/gfile.c:3197
 msgid "Splice not supported"
 msgstr "Не се поддържа прилепване (splice)"
 
-#: gio/gfile.c:3354
+#: gio/gfile.c:3361
 msgid "Copy (reflink/clone) between mounts is not supported"
 msgstr ""
 "Копирането между различни монтирани дялове чрез „reflink“/„clone“ не се "
 "поддържа"
 
-#: gio/gfile.c:3358
+#: gio/gfile.c:3365
 msgid "Copy (reflink/clone) is not supported or invalid"
 msgstr ""
 "Копирането чрез „reflink“/„clone“ не се поддържа или е извършено неправилно"
 
-#: gio/gfile.c:3363
+#: gio/gfile.c:3370
 msgid "Copy (reflink/clone) is not supported or didn’t work"
 msgstr "Копирането чрез „reflink“/„clone“ не се поддържа или не проработи"
 
-#: gio/gfile.c:3411 gio/gfile.c:3422
+#: gio/gfile.c:3418 gio/gfile.c:3429
 #, c-format
 msgid "Cannot retrieve attribute %s"
 msgstr "Атрибут „%s“ не може да се извлече"
 
-#: gio/gfile.c:3442
+#: gio/gfile.c:3449
 msgid "Can’t copy special file"
 msgstr "Не може да се копира специален файл"
 
-#: gio/gfile.c:4516
+#: gio/gfile.c:4523
 msgid "Invalid symlink value given"
 msgstr "Зададена е неправилна стойност на символна връзка"
 
-#: gio/gfile.c:4526 glib/gfileutils.c:2436
+#: gio/gfile.c:4533 glib/gfileutils.c:2447
 msgid "Symbolic links not supported"
 msgstr "Символни връзки не се поддържат"
 
-#: gio/gfile.c:4810
+#: gio/gfile.c:4817
 msgid "Trash not supported"
 msgstr "Не се поддържа кошче"
 
-#: gio/gfile.c:4920
+#: gio/gfile.c:4927
 #, c-format
 msgid "File names cannot contain “%c”"
 msgstr "Файловите имена не може да съдържат „%c“"
 
-#: gio/gfile.c:7346 gio/gfile.c:7472
+#: gio/gfile.c:7353 gio/gfile.c:7479
 #, c-format
 msgid "Failed to create a temporary directory for template “%s”: %s"
 msgstr "Неуспешно създаване на временна папка за шаблона „%s“: %s"
 
-#: gio/gfile.c:7790 gio/gvolume.c:368
+#: gio/gfile.c:7797 gio/gvolume.c:368
 msgid "volume doesn’t implement mount"
 msgstr "томът не поддържа монтиране"
 
-#: gio/gfile.c:7904 gio/gfile.c:7981
+#: gio/gfile.c:7911 gio/gfile.c:7988
 msgid "No application is registered as handling this file"
 msgstr "Не е регистрирано приложение за обработка на този вид файлове"
 
@@ -1600,12 +1620,12 @@ msgstr "Не е регистрирано приложение за обрабо�
 msgid "Enumerator is closed"
 msgstr "Броячът е затворен"
 
-#: gio/gfileenumerator.c:212 gio/gfileenumerator.c:271
-#: gio/gfileenumerator.c:416 gio/gfileenumerator.c:516
+#: gio/gfileenumerator.c:212 gio/gfileenumerator.c:273
+#: gio/gfileenumerator.c:420 gio/gfileenumerator.c:520
 msgid "File enumerator has outstanding operation"
 msgstr "Файловият брояч все още не е привършил"
 
-#: gio/gfileenumerator.c:407 gio/gfileenumerator.c:507
+#: gio/gfileenumerator.c:411 gio/gfileenumerator.c:511
 msgid "File enumerator is already closed"
 msgstr "Файловият брояч вече е затворен"
 
@@ -1724,7 +1744,7 @@ msgid "Could not parse “%s” as IP address mask"
 msgstr "„%s“ не е маска за адреси на IP"
 
 #: gio/ginetsocketaddress.c:199 gio/ginetsocketaddress.c:216
-#: gio/gnativesocketaddress.c:108 gio/gunixsocketaddress.c:222
+#: gio/gnativesocketaddress.c:108 gio/gunixsocketaddress.c:268
 msgid "Not enough space for socket address"
 msgstr "Няма достатъчно място за адреса на гнездо"
 
@@ -1742,7 +1762,7 @@ msgstr "Входният поток не поддържа четене"
 #. Translators: This is an error you get if there is
 #. * already an operation running against this stream when
 #. * you try to start one
-#: gio/ginputstream.c:1262 gio/giostream.c:331 gio/goutputstream.c:2224
+#: gio/ginputstream.c:1262 gio/giostream.c:331 gio/goutputstream.c:2234
 msgid "Stream has outstanding operation"
 msgstr "Действията върху потока не са привършили"
 
@@ -1797,7 +1817,7 @@ msgstr "Създаване на папки"
 
 #: gio/gio-tool.c:239
 msgid "Monitor files and directories for changes"
-msgstr "Наблюдаване на файлове и директории за промени"
+msgstr "Наблюдаване на файлове и папки за промени"
 
 #: gio/gio-tool.c:240
 msgid "Mount or unmount the locations"
@@ -1852,7 +1872,7 @@ msgstr "Грешка при извеждане към стандартния и�
 #: gio/gio-tool-cat.c:135 gio/gio-tool-info.c:383 gio/gio-tool-list.c:178
 #: gio/gio-tool-mkdir.c:50 gio/gio-tool-monitor.c:39 gio/gio-tool-monitor.c:41
 #: gio/gio-tool-monitor.c:43 gio/gio-tool-monitor.c:45
-#: gio/gio-tool-monitor.c:206 gio/gio-tool-mount.c:1236 gio/gio-tool-open.c:72
+#: gio/gio-tool-monitor.c:206 gio/gio-tool-mount.c:1238 gio/gio-tool-open.c:72
 #: gio/gio-tool-remove.c:50 gio/gio-tool-rename.c:47 gio/gio-tool-set.c:95
 #: gio/gio-tool-trash.c:291 gio/gio-tool-tree.c:246
 msgid "LOCATION"
@@ -1874,7 +1894,7 @@ msgstr ""
 "файлове. Така може да ползвате „smb://server/resource/file.txt“, например."
 
 #: gio/gio-tool-cat.c:164 gio/gio-tool-info.c:414 gio/gio-tool-mkdir.c:78
-#: gio/gio-tool-monitor.c:231 gio/gio-tool-mount.c:1287 gio/gio-tool-open.c:98
+#: gio/gio-tool-monitor.c:231 gio/gio-tool-mount.c:1289 gio/gio-tool-open.c:98
 #: gio/gio-tool-remove.c:74 gio/gio-tool-trash.c:388
 msgid "No locations given"
 msgstr "Не са дадени местоположения"
@@ -2222,7 +2242,7 @@ msgstr ""
 
 #: gio/gio-tool-monitor.c:39
 msgid "Monitor a directory (default: depends on type)"
-msgstr "Следене на директория (стандартно: зависи от вида)"
+msgstr "Следене на папка (стандартно: зависи от вида)"
 
 #: gio/gio-tool-monitor.c:41
 msgid "Monitor a file (default: depends on type)"
@@ -2248,99 +2268,103 @@ msgstr "Следене за събития по монтиране"
 
 #: gio/gio-tool-monitor.c:211
 msgid "Monitor files or directories for changes."
-msgstr "Следене на файлове или директории за промени."
+msgstr "Следене на файлове или папки за промени."
 
-#: gio/gio-tool-mount.c:65
+#: gio/gio-tool-mount.c:66
 msgid "Mount as mountable"
 msgstr "Монтиране като подлежащо за монтиране"
 
-#: gio/gio-tool-mount.c:66
+#: gio/gio-tool-mount.c:67
 msgid "Mount volume with device file, or other identifier"
 msgstr "Монтиране на том чрез файла му за устройство или друг идентификатор"
 
-#: gio/gio-tool-mount.c:66
+#: gio/gio-tool-mount.c:67
 msgid "ID"
 msgstr "ИДЕНТИФИКАТОР"
 
-#: gio/gio-tool-mount.c:67
+#: gio/gio-tool-mount.c:68
 msgid "Unmount"
 msgstr "Демонтиране"
 
-#: gio/gio-tool-mount.c:68
+#: gio/gio-tool-mount.c:69
 msgid "Eject"
 msgstr "Изваждане"
 
-#: gio/gio-tool-mount.c:69
+#: gio/gio-tool-mount.c:70
 msgid "Stop drive with device file"
 msgstr "Спиране на устройството, отговарящо на файла за устройство"
 
-#: gio/gio-tool-mount.c:69
+#: gio/gio-tool-mount.c:70
 msgid "DEVICE"
 msgstr "УСТРОЙСТВО"
 
-#: gio/gio-tool-mount.c:70
+#: gio/gio-tool-mount.c:71
 msgid "Unmount all mounts with the given scheme"
 msgstr "Демонтиране на всичко монтирано с текущата схема"
 
-#: gio/gio-tool-mount.c:70
+#: gio/gio-tool-mount.c:71
 msgid "SCHEME"
 msgstr "СХЕМА"
 
-#: gio/gio-tool-mount.c:71
+#: gio/gio-tool-mount.c:72
 msgid "Ignore outstanding file operations when unmounting or ejecting"
 msgstr "При демонтиране или изваждане предстоящите операции да се прескочат"
 
-#: gio/gio-tool-mount.c:72
+#: gio/gio-tool-mount.c:73
 msgid "Use an anonymous user when authenticating"
 msgstr "Идентификация като анонимен потребител"
 
-#. Translator: List here is a verb as in 'List all mounts'
 #: gio/gio-tool-mount.c:74
+msgid "Mount read-only"
+msgstr "Монтиране само за четене"
+
+#. Translator: List here is a verb as in 'List all mounts'
+#: gio/gio-tool-mount.c:76
 msgid "List user-interesting volumes, drives and mounts"
 msgstr ""
 "Извеждане на всички монтирания, томове и устройства, които интересуват "
 "потребителя"
 
-#: gio/gio-tool-mount.c:75
+#: gio/gio-tool-mount.c:77
 msgid "Monitor user-interesting volume, drive and mount events"
 msgstr ""
 "Наблюдаване на всички събития за всички монтирания, томове и устройства, "
 "които интересуват потребителя"
 
-#: gio/gio-tool-mount.c:76
+#: gio/gio-tool-mount.c:78
 msgid "Show extra information"
 msgstr "Показване на допълнителна информация"
 
-#: gio/gio-tool-mount.c:77
+#: gio/gio-tool-mount.c:79
 msgid "The numeric PIM when unlocking a VeraCrypt volume"
 msgstr ""
 "Личен мултипликатор на итерациите (PIM) при дешифрирането на том на VeraCrypt"
 
-#: gio/gio-tool-mount.c:77
+#: gio/gio-tool-mount.c:79
 msgid "PIM"
 msgstr "PIM"
 
-#: gio/gio-tool-mount.c:78
+#: gio/gio-tool-mount.c:80
 msgid "Mount a TCRYPT hidden volume"
 msgstr "Монтиране на том скрит с TCRYPT"
 
-#: gio/gio-tool-mount.c:79
+#: gio/gio-tool-mount.c:81
 msgid "Mount a TCRYPT system volume"
 msgstr "Монтиране на системен том с TCRYPT"
 
-#: gio/gio-tool-mount.c:276 gio/gio-tool-mount.c:308
+#: gio/gio-tool-mount.c:278 gio/gio-tool-mount.c:310
 msgid "Anonymous access denied"
 msgstr "Анонимният достъп е отказан"
 
-#: gio/gio-tool-mount.c:559
+#: gio/gio-tool-mount.c:561
 msgid "No drive for device file"
 msgstr "Няма устройство към файла за устройство"
 
-#: gio/gio-tool-mount.c:1051
+#: gio/gio-tool-mount.c:1053
 msgid "No volume for given ID"
 msgstr "Няма том с такъв идентификатор"
 
-#: gio/gio-tool-mount.c:1240
+#: gio/gio-tool-mount.c:1242
 msgid "Mount or unmount the locations."
 msgstr "Монтиране или демонтиране на местоположенията."
 
@@ -2528,7 +2552,7 @@ msgstr ""
 
 #: gio/gio-tool-trash.c:35
 msgid "Move/Restore files or directories to the trash."
-msgstr "Преместване/възстановяване на файлове или директории от кошчето."
+msgstr "Преместване/възстановяване на файлове или папки от кошчето."
 
 #: gio/gio-tool-trash.c:36
 msgid "Empty the trash"
@@ -2549,7 +2573,7 @@ msgstr ""
 
 #: gio/gio-tool-trash.c:60 gio/gio-tool-trash.c:64
 msgid "The options --restore, --list, and --empty are not supported on macOS"
-msgstr "Опциитеs „--restore“, „--list“ и „--empty“ не се поддържат под macOS"
+msgstr "Опциите „--restore“, „--list“ и „--empty“ не се поддържат под macOS"
 
 #: gio/gio-tool-trash.c:174
 msgid "Unable to find original path"
@@ -2584,7 +2608,7 @@ msgstr ""
 
 #: gio/gio-tool-tree.c:251
 msgid "List contents of directories in a tree-like format."
-msgstr "Извеждане на съдържанието на директориите в дървовиден вариант."
+msgstr "Извеждане на съдържанието на папките в дървовиден вариант."
 
 #: gio/glib-compile-resources.c:142 gio/glib-compile-schemas.c:1514
 #, c-format
@@ -3217,7 +3241,7 @@ msgstr ""
 msgid "Invalid filename %s"
 msgstr "Неправилно име на файл: %s"
 
-#: gio/glocalfile.c:1017
+#: gio/glocalfile.c:959
 #, c-format
 msgid "Error getting filesystem info for %s: %s"
 msgstr "Грешка при получаване на информация за файловата система за „%s“: %s"
@@ -3226,131 +3250,131 @@ msgstr "Грешка при получаване на информация за 
 #. * the enclosing (user visible) mount of a file, but none
 #. * exists.
 #.
-#: gio/glocalfile.c:1155
+#: gio/glocalfile.c:1097
 #, c-format
 msgid "Containing mount for file %s not found"
 msgstr "Съдържащият монтиран обект за файла „%s“ не съществува"
 
-#: gio/glocalfile.c:1178
+#: gio/glocalfile.c:1120
 msgid "Can’t rename root directory"
 msgstr "Кореновата папка не може да се преименува"
 
-#: gio/glocalfile.c:1196 gio/glocalfile.c:1221
+#: gio/glocalfile.c:1138 gio/glocalfile.c:1163
 #, c-format
 msgid "Error renaming file %s: %s"
 msgstr "Грешка при преименуване на файла „%s“: %s"
 
-#: gio/glocalfile.c:1204
+#: gio/glocalfile.c:1146
 msgid "Can’t rename file, filename already exists"
 msgstr "Файлът не може да се преименува — съществува друг файл с такова име"
 
-#: gio/glocalfile.c:1218 gio/glocalfile.c:2654 gio/glocalfile.c:2682
-#: gio/glocalfile.c:2821 gio/glocalfileoutputstream.c:658
+#: gio/glocalfile.c:1160 gio/glocalfile.c:2648 gio/glocalfile.c:2676
+#: gio/glocalfile.c:2815 gio/glocalfileoutputstream.c:658
 msgid "Invalid filename"
 msgstr "Неправилно име на файл"
 
-#: gio/glocalfile.c:1421 gio/glocalfile.c:1432
+#: gio/glocalfile.c:1363 gio/glocalfile.c:1374
 #, c-format
 msgid "Error opening file %s: %s"
 msgstr "Грешка при отваряне на файла „%s“: %s"
 
-#: gio/glocalfile.c:1557
+#: gio/glocalfile.c:1499
 #, c-format
 msgid "Error removing file %s: %s"
 msgstr "Грешка при изтриване на файла „%s“: %s"
 
-#: gio/glocalfile.c:2111
+#: gio/glocalfile.c:2109
 #, c-format
 msgid "Unable to trash child file %s"
 msgstr "Неуспешно преместване на дъщерен файл в кошчето „%s“"
 
-#: gio/glocalfile.c:2175 gio/glocalfile.c:2186 gio/glocalfile.c:2216
+#: gio/glocalfile.c:2173 gio/glocalfile.c:2184 gio/glocalfile.c:2214
 #, c-format
 msgid "Error trashing file %s: %s"
 msgstr "Грешка при преместване на файл в кошчето „%s“: %s"
 
-#: gio/glocalfile.c:2237
+#: gio/glocalfile.c:2235
 #, c-format
 msgid "Unable to create trash directory %s: %s"
 msgstr "Неуспешно създаване на папката за кошче „%s“: %s"
 
-#: gio/glocalfile.c:2258
+#: gio/glocalfile.c:2256
 #, c-format
 msgid "Unable to find toplevel directory to trash %s"
 msgstr ""
 "Не може да се открие най-горната папка за преместване в кошчето на „%s“"
 
-#: gio/glocalfile.c:2266
+#: gio/glocalfile.c:2264
 #, c-format
 msgid "Trashing on system internal mounts is not supported"
 msgstr ""
 "Преместване в кошчето на монтираните вътрешни системни томове не се поддържа"
 
-#: gio/glocalfile.c:2352 gio/glocalfile.c:2380
+#: gio/glocalfile.c:2350 gio/glocalfile.c:2378
 #, c-format
 msgid "Unable to find or create trash directory %s to trash %s"
 msgstr "Не може да се създаде папката за кошче „%s“ за изхвърлянето на „%s“"
 
-#: gio/glocalfile.c:2477
+#: gio/glocalfile.c:2471
 #, c-format
 msgid "Unable to create trashing info file for %s: %s"
 msgstr "Неуспешно създаване на файл с информация за кошчето за „%s“: %s"
 
-#: gio/glocalfile.c:2565
+#: gio/glocalfile.c:2559
 #, c-format
 msgid "Unable to trash file %s across filesystem boundaries"
 msgstr "Неуспешно преместване на файл в кошче на друга файлова система: %s"
 
-#: gio/glocalfile.c:2569 gio/glocalfile.c:2625
+#: gio/glocalfile.c:2563 gio/glocalfile.c:2619
 #, c-format
 msgid "Unable to trash file %s: %s"
 msgstr "Неуспешно преместване на файл в кошчето „%s“: %s"
 
-#: gio/glocalfile.c:2631
+#: gio/glocalfile.c:2625
 #, c-format
 msgid "Unable to trash file %s"
 msgstr "Неуспешно преместване на файл в кошчето „%s“"
 
-#: gio/glocalfile.c:2657
+#: gio/glocalfile.c:2651
 #, c-format
 msgid "Error creating directory %s: %s"
 msgstr "Грешка при създаване на папка „%s“: %s"
 
-#: gio/glocalfile.c:2686
+#: gio/glocalfile.c:2680
 #, c-format
 msgid "Filesystem does not support symbolic links"
 msgstr "Файловата система не поддържа символни връзки"
 
-#: gio/glocalfile.c:2689
+#: gio/glocalfile.c:2683
 #, c-format
 msgid "Error making symbolic link %s: %s"
 msgstr "Грешка при създаване на символна връзка „%s“: %s"
 
-#: gio/glocalfile.c:2732 gio/glocalfile.c:2767 gio/glocalfile.c:2824
+#: gio/glocalfile.c:2726 gio/glocalfile.c:2761 gio/glocalfile.c:2818
 #, c-format
 msgid "Error moving file %s: %s"
 msgstr "Грешка при преместване на файл „%s“: %s"
 
-#: gio/glocalfile.c:2755
+#: gio/glocalfile.c:2749
 msgid "Can’t move directory over directory"
 msgstr "Папка не може да бъде преместена върху папка"
 
-#: gio/glocalfile.c:2781 gio/glocalfileoutputstream.c:1110
-#: gio/glocalfileoutputstream.c:1124 gio/glocalfileoutputstream.c:1139
-#: gio/glocalfileoutputstream.c:1156 gio/glocalfileoutputstream.c:1176
+#: gio/glocalfile.c:2775 gio/glocalfileoutputstream.c:1126
+#: gio/glocalfileoutputstream.c:1140 gio/glocalfileoutputstream.c:1155
+#: gio/glocalfileoutputstream.c:1172 gio/glocalfileoutputstream.c:1192
 msgid "Backup file creation failed"
 msgstr "Неуспешно създаване на резервен файл"
 
-#: gio/glocalfile.c:2800
+#: gio/glocalfile.c:2794
 #, c-format
 msgid "Error removing target file: %s"
 msgstr "Грешка при премахване на целевия файл: %s"
 
-#: gio/glocalfile.c:2814
+#: gio/glocalfile.c:2808
 msgid "Move between mounts not supported"
 msgstr "Не се поддържа местене между монтирани местоположения"
 
-#: gio/glocalfile.c:2990
+#: gio/glocalfile.c:2984
 #, c-format
 msgid "Could not determine the disk usage of %s: %s"
 msgstr "Не може да се определи заетото място на %s: %s"
@@ -3372,119 +3396,119 @@ msgstr "Неправилно име на допълнителен атрибут
 msgid "Error setting extended attribute “%s”: %s"
 msgstr "Грешка при задаване на разширен атрибут „%s“: %s"
 
-#: gio/glocalfileinfo.c:1783 gio/win32/gwinhttpfile.c:191
+#: gio/glocalfileinfo.c:1788 gio/win32/gwinhttpfile.c:191
 msgid " (invalid encoding)"
 msgstr " (неправилно кодиране)"
 
-#: gio/glocalfileinfo.c:1948 gio/glocalfileoutputstream.c:945
-#: gio/glocalfileoutputstream.c:997
+#: gio/glocalfileinfo.c:1953 gio/glocalfileoutputstream.c:948
+#: gio/glocalfileoutputstream.c:1000
 #, c-format
 msgid "Error when getting information for file “%s”: %s"
 msgstr "Грешка при получаване на информация за файла „%s“: %s"
 
-#: gio/glocalfileinfo.c:2265
+#: gio/glocalfileinfo.c:2270
 #, c-format
 msgid "Error when getting information for file descriptor: %s"
 msgstr "Грешка при получаване на информация за файловия дескриптор: %s"
 
-#: gio/glocalfileinfo.c:2310
+#: gio/glocalfileinfo.c:2315
 msgid "Invalid attribute type (uint32 expected)"
 msgstr "Неправилен вид на атрибут (очакваше се uint32)"
 
-#: gio/glocalfileinfo.c:2328
+#: gio/glocalfileinfo.c:2333
 msgid "Invalid attribute type (uint64 expected)"
 msgstr "Неправилен вид на атрибут (очакваше се uint64)"
 
-#: gio/glocalfileinfo.c:2347 gio/glocalfileinfo.c:2366
+#: gio/glocalfileinfo.c:2352 gio/glocalfileinfo.c:2371
 msgid "Invalid attribute type (byte string expected)"
 msgstr "Неправилен вид на атрибут (очакваше се низ от байтове)"
 
-#: gio/glocalfileinfo.c:2413
+#: gio/glocalfileinfo.c:2418
 msgid "Cannot set permissions on symlinks"
 msgstr "Грешка при задаване на права̀та за достъп на символната връзка"
 
-#: gio/glocalfileinfo.c:2429
+#: gio/glocalfileinfo.c:2434
 #, c-format
 msgid "Error setting permissions: %s"
 msgstr "Грешка при задаване на права̀та за достъп: %s"
 
-#: gio/glocalfileinfo.c:2480
+#: gio/glocalfileinfo.c:2485
 #, c-format
 msgid "Error setting owner: %s"
 msgstr "Грешка при задаване на собственик: %s"
 
-#: gio/glocalfileinfo.c:2503
+#: gio/glocalfileinfo.c:2508
 msgid "symlink must be non-NULL"
 msgstr "символната връзка трябва да не е NULL"
 
-#: gio/glocalfileinfo.c:2513 gio/glocalfileinfo.c:2532
-#: gio/glocalfileinfo.c:2543
+#: gio/glocalfileinfo.c:2518 gio/glocalfileinfo.c:2537
+#: gio/glocalfileinfo.c:2548
 #, c-format
 msgid "Error setting symlink: %s"
 msgstr "Грешка при задаване на символна връзка: %s"
 
-#: gio/glocalfileinfo.c:2522
+#: gio/glocalfileinfo.c:2527
 msgid "Error setting symlink: file is not a symlink"
 msgstr "Грешка при задаване на символна връзка: файлът не е такава"
 
-#: gio/glocalfileinfo.c:2614
+#: gio/glocalfileinfo.c:2619
 #, c-format
 msgid "Extra nanoseconds %d for UNIX timestamp %lld are negative"
 msgstr ""
 "Допълнителните наносекунди %d за времевото клеймо по UNIX %lld са отрицателни"
 
-#: gio/glocalfileinfo.c:2623
+#: gio/glocalfileinfo.c:2628
 #, c-format
 msgid "Extra nanoseconds %d for UNIX timestamp %lld reach 1 second"
 msgstr ""
 "Допълнителните наносекунди %d за времевото клеймо по UNIX %lld стигат 1 "
 "секунда"
 
-#: gio/glocalfileinfo.c:2633
+#: gio/glocalfileinfo.c:2638
 #, c-format
 msgid "UNIX timestamp %lld does not fit into 64 bits"
 msgstr "Времевото клеймо по UNIX %lld не се помества в 64 бита"
 
-#: gio/glocalfileinfo.c:2644
+#: gio/glocalfileinfo.c:2649
 #, c-format
 msgid "UNIX timestamp %lld is outside of the range supported by Windows"
 msgstr "Времевото клеймо по UNIX %lld е извън диапазона, поддържан в Windows"
 
-#: gio/glocalfileinfo.c:2776
+#: gio/glocalfileinfo.c:2781
 #, c-format
 msgid "File name “%s” cannot be converted to UTF-16"
 msgstr "Името на файла „%s“ не може да се преобразува в UTF-16"
 
-#: gio/glocalfileinfo.c:2795
+#: gio/glocalfileinfo.c:2800
 #, c-format
 msgid "File “%s” cannot be opened: Windows Error %lu"
 msgstr "Файлът „%s“ не може да бъде отворен — грешка от Windows: %lu"
 
-#: gio/glocalfileinfo.c:2808
+#: gio/glocalfileinfo.c:2813
 #, c-format
 msgid "Error setting modification or access time for file “%s”: %lu"
 msgstr ""
 "Грешка при задаване на времето на промяна или достъп на файла „%s“: %lu"
 
-#: gio/glocalfileinfo.c:2985
+#: gio/glocalfileinfo.c:2990
 #, c-format
 msgid "Error setting modification or access time: %s"
 msgstr "Грешка при задаване на времето на промяна или достъп: %s"
 
-#: gio/glocalfileinfo.c:3008
+#: gio/glocalfileinfo.c:3013
 msgid "SELinux context must be non-NULL"
 msgstr "Контекстът на SELinux трябва да не е NULL"
 
-#: gio/glocalfileinfo.c:3015
+#: gio/glocalfileinfo.c:3020
 msgid "SELinux is not enabled on this system"
 msgstr "SELinux не е включен на тази система"
 
-#: gio/glocalfileinfo.c:3025
+#: gio/glocalfileinfo.c:3030
 #, c-format
 msgid "Error setting SELinux context: %s"
 msgstr "Грешка при задаване на контекста на SELinux: %s"
 
-#: gio/glocalfileinfo.c:3122
+#: gio/glocalfileinfo.c:3127
 #, c-format
 msgid "Setting attribute %s not supported"
 msgstr "Не се поддържа задаването на атрибута %s"
@@ -3501,7 +3525,7 @@ msgid "Error closing file: %s"
 msgstr "Грешка при затваряне на файл: %s"
 
 #: gio/glocalfileinputstream.c:274 gio/glocalfileoutputstream.c:565
-#: gio/glocalfileoutputstream.c:1194
+#: gio/glocalfileoutputstream.c:1210
 #, c-format
 msgid "Error seeking in file: %s"
 msgstr "Грешка при търсене във файл: %s"
@@ -3533,33 +3557,33 @@ msgstr "Грешка при създаване на резервно копие:
 msgid "Error renaming temporary file: %s"
 msgstr "Грешка при преименуване на временен файл: %s"
 
-#: gio/glocalfileoutputstream.c:611 gio/glocalfileoutputstream.c:1247
+#: gio/glocalfileoutputstream.c:611 gio/glocalfileoutputstream.c:1227
 #, c-format
 msgid "Error truncating file: %s"
 msgstr "Грешка при съкращаване на файл: %s"
 
-#: gio/glocalfileoutputstream.c:664 gio/glocalfileoutputstream.c:909
-#: gio/glocalfileoutputstream.c:1228 gio/gsubprocess.c:233
+#: gio/glocalfileoutputstream.c:664 gio/glocalfileoutputstream.c:912
+#: gio/gsubprocess.c:233
 #, c-format
 msgid "Error opening file “%s”: %s"
 msgstr "Грешка при отваряне на файла „%s“: %s"
 
-#: gio/glocalfileoutputstream.c:959
+#: gio/glocalfileoutputstream.c:962
 msgid "Target file is a directory"
 msgstr "Целевият файл е папка"
 
-#: gio/glocalfileoutputstream.c:973
+#: gio/glocalfileoutputstream.c:976
 msgid "Target file is not a regular file"
 msgstr "Целевият файл не е обикновен файл"
 
-#: gio/glocalfileoutputstream.c:1015
+#: gio/glocalfileoutputstream.c:1018
 msgid "The file was externally modified"
 msgstr "Файлът бе променен от външно приложение"
 
-#: gio/glocalfileoutputstream.c:1210
+#: gio/glocalfileoutputstream.c:1060
 #, c-format
-msgid "Error removing old file: %s"
-msgstr "Грешка при изтриване на стар файл: %s"
+msgid "Error creating temporary file: %s"
+msgstr "Грешка при създаване на временен файл: %s"
 
 #: gio/gmemoryinputstream.c:473 gio/gmemoryoutputstream.c:751
 msgid "Invalid GSeekType supplied"
@@ -3659,7 +3683,7 @@ msgstr "Мрежата е недостъпна"
 
 #: gio/gnetworkmonitorbase.c:259 gio/gnetworkmonitorbase.c:290
 #: gio/gnetworkmonitornetlink.c:833 gio/gnetworkmonitornetlink.c:854
-#: gio/gnetworkmonitornetlink.c:911
+#: gio/gnetworkmonitornetlink.c:918 gio/gnetworkmonitornetlink.c:941
 msgid "Host unreachable"
 msgstr "Хостът е недостъпен"
 
@@ -3687,16 +3711,16 @@ msgstr "„NetworkManager“ не работи"
 msgid "NetworkManager version too old"
 msgstr "Прекалено стара версия на „NetworkManager“"
 
-#: gio/goutputstream.c:236 gio/goutputstream.c:777
+#: gio/goutputstream.c:236 gio/goutputstream.c:784
 msgid "Output stream doesn’t implement write"
 msgstr "Изходният поток не поддържа запис"
 
-#: gio/goutputstream.c:474 gio/goutputstream.c:1539
+#: gio/goutputstream.c:474 gio/goutputstream.c:1549
 #, c-format
 msgid "Sum of vectors passed to %s too large"
 msgstr "Сумата на векторите подадена на „%s“ е прекалено голяма"
 
-#: gio/goutputstream.c:738 gio/goutputstream.c:1769
+#: gio/goutputstream.c:738 gio/goutputstream.c:1779
 msgid "Source stream is already closed"
 msgstr "Изходният поток вече е затворен"
 
@@ -3729,7 +3753,7 @@ msgstr "Неправилен домейн"
 msgid "The resource at “%s” does not exist"
 msgstr "Ресурсът при „%s“ не съществува"
 
-#: gio/gresource.c:915
+#: gio/gresource.c:923
 #, c-format
 msgid "The resource at “%s” failed to decompress"
 msgstr "Ресурсът при „%s“ не може да се декомпресира"
@@ -4119,7 +4143,7 @@ msgstr "Неправилно гнездо, неуспешна инициализ
 msgid "Socket is already closed"
 msgstr "Гнездото вече е затворено"
 
-#: gio/gsocket.c:465 gio/gsocket.c:3360 gio/gsocket.c:4732 gio/gsocket.c:4790
+#: gio/gsocket.c:465 gio/gsocket.c:3361 gio/gsocket.c:4733 gio/gsocket.c:4791
 #: gio/gthreadedresolver.c:1572
 msgid "Socket I/O timed out"
 msgstr "Просрочено време за отговор при входни-изходна операция с гнездото"
@@ -4142,150 +4166,150 @@ msgstr "Указан е непознат вид версия на протоко
 msgid "Unknown protocol was specified"
 msgstr "Указан е непознат протокол"
 
-#: gio/gsocket.c:1267
+#: gio/gsocket.c:1268
 #, c-format
 msgid "Cannot use datagram operations on a non-datagram socket."
 msgstr ""
 "Не може да се използват операции за дейтаграми върху гнезда, които не са за "
 "дейтаграми."
 
-#: gio/gsocket.c:1284
+#: gio/gsocket.c:1285
 #, c-format
 msgid "Cannot use datagram operations on a socket with a timeout set."
 msgstr ""
 "Не може да се използват операции за дейтаграми върху гнезда без зададено "
 "максимално време за операцията."
 
-#: gio/gsocket.c:2094
+#: gio/gsocket.c:2095
 #, c-format
 msgid "could not get local address: %s"
 msgstr "локалният адрес не може да бъде получен :%s"
 
-#: gio/gsocket.c:2140
+#: gio/gsocket.c:2141
 #, c-format
 msgid "could not get remote address: %s"
 msgstr "отдалеченият адрес не може да бъде получен :%s"
 
-#: gio/gsocket.c:2206
+#: gio/gsocket.c:2207
 #, c-format
 msgid "could not listen: %s"
 msgstr "не може да се слуша: %s"
 
-#: gio/gsocket.c:2310
+#: gio/gsocket.c:2311
 #, c-format
 msgid "Error binding to address %s: %s"
 msgstr "Грешка при свързване към адрес %s: %s"
 
-#: gio/gsocket.c:2448
+#: gio/gsocket.c:2449
 #, c-format
 msgid "Interface name too long"
 msgstr "Името на интерфейса е твърде дълго"
 
-#: gio/gsocket.c:2461 gio/gsocket.c:2786
+#: gio/gsocket.c:2462 gio/gsocket.c:2787
 #, c-format
 msgid "Interface not found: %s"
 msgstr "Интерфейсът липсва: %s"
 
-#: gio/gsocket.c:2542 gio/gsocket.c:2579 gio/gsocket.c:2689 gio/gsocket.c:2714
-#: gio/gsocket.c:2760 gio/gsocket.c:2818 gio/gsocket.c:2836
+#: gio/gsocket.c:2543 gio/gsocket.c:2580 gio/gsocket.c:2690 gio/gsocket.c:2715
+#: gio/gsocket.c:2761 gio/gsocket.c:2819 gio/gsocket.c:2837
 #, c-format
 msgid "Error joining multicast group: %s"
 msgstr "Грешка при включване към група за разпръскване: %s"
 
-#: gio/gsocket.c:2543 gio/gsocket.c:2580 gio/gsocket.c:2690 gio/gsocket.c:2715
-#: gio/gsocket.c:2761 gio/gsocket.c:2819 gio/gsocket.c:2837
+#: gio/gsocket.c:2544 gio/gsocket.c:2581 gio/gsocket.c:2691 gio/gsocket.c:2716
+#: gio/gsocket.c:2762 gio/gsocket.c:2820 gio/gsocket.c:2838
 #, c-format
 msgid "Error leaving multicast group: %s"
 msgstr "Грешка при напускане на група за разпръскване: %s"
 
-#: gio/gsocket.c:2544
+#: gio/gsocket.c:2545
 msgid "No support for source-specific multicast"
 msgstr "Липсва поддръжка за насочено разпръскване"
 
-#: gio/gsocket.c:2691
+#: gio/gsocket.c:2692
 msgid "Unsupported socket family"
 msgstr "Неподдържана фамилия гнездо"
 
-#: gio/gsocket.c:2716
+#: gio/gsocket.c:2717
 msgid "source-specific not an IPv4 address"
 msgstr "насочено разпръскване не към адрес по IPv4"
 
-#: gio/gsocket.c:2762
+#: gio/gsocket.c:2763
 msgid "No support for IPv4 source-specific multicast"
 msgstr "Липсва поддръжка за насочено разпръскване по IPv4"
 
-#: gio/gsocket.c:2820
+#: gio/gsocket.c:2821
 msgid "No support for IPv6 source-specific multicast"
 msgstr "Липсва поддръжка за насочено разпръскване по IPv6"
 
-#: gio/gsocket.c:3056
+#: gio/gsocket.c:3057
 #, c-format
 msgid "Error accepting connection: %s"
 msgstr "Грешка при приемане на връзка: %s"
 
-#: gio/gsocket.c:3185
+#: gio/gsocket.c:3186
 msgid "Connection in progress"
 msgstr "В момента се осъществява връзка"
 
-#: gio/gsocket.c:3236
+#: gio/gsocket.c:3237
 msgid "Unable to get pending error: "
 msgstr "Неуспешно получаване на текущата грешка: "
 
-#: gio/gsocket.c:3425
+#: gio/gsocket.c:3426
 #, c-format
 msgid "Error receiving data: %s"
 msgstr "Грешка при получаване на данни: %s"
 
-#: gio/gsocket.c:3764
+#: gio/gsocket.c:3765
 #, c-format
 msgid "Error sending data: %s"
 msgstr "Грешка при изпращане на данни: %s"
 
-#: gio/gsocket.c:3951
+#: gio/gsocket.c:3952
 #, c-format
 msgid "Unable to shutdown socket: %s"
 msgstr "Неуспешно изключване на гнездо: %s"
 
-#: gio/gsocket.c:4032
+#: gio/gsocket.c:4033
 #, c-format
 msgid "Error closing socket: %s"
 msgstr "Грешка при затваряне на гнездо: %s"
 
-#: gio/gsocket.c:4725
+#: gio/gsocket.c:4726
 #, c-format
 msgid "Waiting for socket condition: %s"
 msgstr "Изчакване за състояние на гнездо: %s"
 
-#: gio/gsocket.c:5115 gio/gsocket.c:5131 gio/gsocket.c:5144
+#: gio/gsocket.c:5116 gio/gsocket.c:5132 gio/gsocket.c:5145
 #, c-format
 msgid "Unable to send message: %s"
 msgstr "Неуспешно изпращане на съобщение: %s"
 
-#: gio/gsocket.c:5116 gio/gsocket.c:5132 gio/gsocket.c:5145
+#: gio/gsocket.c:5117 gio/gsocket.c:5133 gio/gsocket.c:5146
 msgid "Message vectors too large"
 msgstr "Векторите на съобщението са прекалено дълги"
 
-#: gio/gsocket.c:5161 gio/gsocket.c:5163 gio/gsocket.c:5310 gio/gsocket.c:5395
-#: gio/gsocket.c:5573 gio/gsocket.c:5613 gio/gsocket.c:5615
+#: gio/gsocket.c:5162 gio/gsocket.c:5164 gio/gsocket.c:5311 gio/gsocket.c:5396
+#: gio/gsocket.c:5574 gio/gsocket.c:5614 gio/gsocket.c:5616
 #, c-format
 msgid "Error sending message: %s"
 msgstr "Грешка при изпращане на съобщение: %s"
 
-#: gio/gsocket.c:5337
+#: gio/gsocket.c:5338
 msgid "GSocketControlMessage not supported on Windows"
 msgstr "„GSocketControlMessage“ не се поддържа под Windows"
 
-#: gio/gsocket.c:5810 gio/gsocket.c:5886 gio/gsocket.c:6112
+#: gio/gsocket.c:5811 gio/gsocket.c:5887 gio/gsocket.c:6113
 #, c-format
 msgid "Error receiving message: %s"
 msgstr "Грешка при изпращане на съобщение: %s"
 
-#: gio/gsocket.c:6397 gio/gsocket.c:6408 gio/gsocket.c:6471
+#: gio/gsocket.c:6398 gio/gsocket.c:6409 gio/gsocket.c:6472
 #, c-format
 msgid "Unable to read socket credentials: %s"
 msgstr "Неуспешно изчитане на права̀та на гнездо: %s"
 
-#: gio/gsocket.c:6480
+#: gio/gsocket.c:6481
 msgid "g_socket_get_credentials not implemented for this OS"
 msgstr ""
 "„g_socket_get_credentials“ не е реализирана на тази операционна система"
@@ -4326,29 +4350,34 @@ msgstr "Функцията за слушане вече е затворена"
 msgid "Added socket is closed"
 msgstr "Добавеното гнездо е затворено"
 
-#: gio/gsocks4aproxy.c:120
+#: gio/gsocks4aproxy.c:118 gio/gsocks5proxy.c:302
+#, c-format
+msgid "Invalid IP address “%s”"
+msgstr "Неправилен адрес IP „%s“"
+
+#: gio/gsocks4aproxy.c:127
 #, c-format
 msgid "SOCKSv4 does not support IPv6 address “%s”"
 msgstr "SOCKSv4 не поддържа адреса IPv6 „%s“"
 
-#: gio/gsocks4aproxy.c:138
+#: gio/gsocks4aproxy.c:145
 msgid "Username is too long for SOCKSv4 protocol"
 msgstr "Потребителското име е твърде дълго за протокола SOCKSv4"
 
-#: gio/gsocks4aproxy.c:155
+#: gio/gsocks4aproxy.c:162
 #, c-format
 msgid "Hostname “%s” is too long for SOCKSv4 protocol"
 msgstr "Името на хоста „%s“ е твърде дълго за протокола SOCKSv4"
 
-#: gio/gsocks4aproxy.c:181
+#: gio/gsocks4aproxy.c:188
 msgid "The server is not a SOCKSv4 proxy server."
 msgstr "Този сървър не е посредник чрез SOCKSv4."
 
-#: gio/gsocks4aproxy.c:188
+#: gio/gsocks4aproxy.c:195
 msgid "Connection through SOCKSv4 server was rejected"
 msgstr "Връзката през сървъра SOCKSv4 беше отхвърлена"
 
-#: gio/gsocks5proxy.c:155 gio/gsocks5proxy.c:356 gio/gsocks5proxy.c:366
+#: gio/gsocks5proxy.c:155 gio/gsocks5proxy.c:365 gio/gsocks5proxy.c:375
 msgid "The server is not a SOCKSv5 proxy server."
 msgstr "Този сървър не посредничи чрез SOCKSv5."
 
@@ -4374,44 +4403,44 @@ msgstr ""
 "Идентифицирането за SOCKSv4 не успя поради грешно потребителско име или "
 "парола."
 
-#: gio/gsocks5proxy.c:315
+#: gio/gsocks5proxy.c:324
 #, c-format
 msgid "Hostname “%s” is too long for SOCKSv5 protocol"
 msgstr "Името на хоста „%s“ е твърде дълго за протокола SOCKSv5"
 
-#: gio/gsocks5proxy.c:380
+#: gio/gsocks5proxy.c:389
 msgid "The SOCKSv5 proxy server uses unknown address type."
 msgstr "Сървърът-посредник за SOCKSv5 използва непознат вид адрес."
 
-#: gio/gsocks5proxy.c:387
+#: gio/gsocks5proxy.c:396
 msgid "Internal SOCKSv5 proxy server error."
 msgstr "Вътрешна грешка на сървъра-посредник за SOCKSv5."
 
-#: gio/gsocks5proxy.c:393
+#: gio/gsocks5proxy.c:402
 msgid "SOCKSv5 connection not allowed by ruleset."
 msgstr "Правилата не позволяват свързването по SOCKSv5."
 
-#: gio/gsocks5proxy.c:400
+#: gio/gsocks5proxy.c:409
 msgid "Host unreachable through SOCKSv5 server."
 msgstr "Хостът не е достъпен през сървъра за SOCKSv5."
 
-#: gio/gsocks5proxy.c:406
+#: gio/gsocks5proxy.c:415
 msgid "Network unreachable through SOCKSv5 proxy."
 msgstr "Мрежата не е достъпна през сървъра-посредник за SOCKSv5."
 
-#: gio/gsocks5proxy.c:412
+#: gio/gsocks5proxy.c:421
 msgid "Connection refused through SOCKSv5 proxy."
 msgstr "Връзката през посредник за SOCKSv5 е отказана."
 
-#: gio/gsocks5proxy.c:418
+#: gio/gsocks5proxy.c:427
 msgid "SOCKSv5 proxy does not support “connect” command."
 msgstr "Сървърът-посредник за SOCKSv5 не поддържа командата „connect“."
 
-#: gio/gsocks5proxy.c:424
+#: gio/gsocks5proxy.c:433
 msgid "SOCKSv5 proxy does not support provided address type."
 msgstr "Сървърът-посредник за SOCKSv5 не поддържа предоставения вид адрес."
 
-#: gio/gsocks5proxy.c:430
+#: gio/gsocks5proxy.c:439
 msgid "Unknown SOCKSv5 proxy error."
 msgstr "Неизвестна грешка със сървъра-посредник за SOCKSv5."
 
@@ -4592,7 +4621,7 @@ msgid "Error reading from file descriptor: %s"
 msgstr "Грешка при четене от файловия дескриптор: %s"
 
 #: gio/gunixinputstream.c:406 gio/gunixoutputstream.c:515
-#: gio/gwin32inputstream.c:216 gio/gwin32outputstream.c:203
+#: gio/gwin32inputstream.c:231 gio/gwin32outputstream.c:203
 #, c-format
 msgid "Error closing file descriptor: %s"
 msgstr "Грешка при затваряне на файловия дескриптор: %s"
@@ -4608,7 +4637,7 @@ msgstr "Коренова папка на файловата система"
 msgid "Error writing to file descriptor: %s"
 msgstr "Грешка при запис във файловия дескриптор: %s"
 
-#: gio/gunixsocketaddress.c:245
+#: gio/gunixsocketaddress.c:293
 msgid "Abstract UNIX domain socket addresses not supported on this system"
 msgstr "Тази система не поддържа абстрактни адреси на гнезда за домейни в Unix"
 
@@ -4623,24 +4652,24 @@ msgstr "томът не поддържа изваждане"
 msgid "volume doesn’t implement eject or eject_with_operation"
 msgstr "томът не поддържа нито изваждане, нито изваждане с действие"
 
-#: gio/gwin32appinfo.c:5286
+#: gio/gwin32appinfo.c:4935
 #, c-format
 msgid "The app ‘%s’ in the application object has no verbs"
 msgstr "Програмата „%s“ в обекта на програмата няма глаголи"
 
-#: gio/gwin32appinfo.c:5290
+#: gio/gwin32appinfo.c:4939
 #, c-format
 msgid ""
 "The app ‘%s’ and the handler ‘%s’ in the application object have no verbs"
 msgstr ""
 "Програмата „%s“ и манипулатора „%s“ в обекта на програмата нямат глаголи"
 
-#: gio/gwin32inputstream.c:184
+#: gio/gwin32inputstream.c:199
 #, c-format
 msgid "Error reading from handle: %s"
 msgstr "Грешка при четене от манипулатор: %s"
 
-#: gio/gwin32inputstream.c:231 gio/gwin32outputstream.c:218
+#: gio/gwin32inputstream.c:246 gio/gwin32outputstream.c:218
 #, c-format
 msgid "Error closing handle: %s"
 msgstr "Грешка при затваряне на манипулатор: %s"
@@ -4650,16 +4679,100 @@ msgstr "Грешка при затваряне на манипулатор: %s"
 msgid "Error writing to handle: %s"
 msgstr "Грешка при запис в манипулатор: %s"
 
-#: gio/gzlibcompressor.c:492 gio/gzlibdecompressor.c:341
-msgid "Not enough memory"
-msgstr "недостатъчно памет"
+#: gio/gwin32security.c:74
+#, c-format
+msgid "%s failed: %s"
+msgstr "%s неуспешно: %s"
 
-#: gio/gzlibcompressor.c:499 gio/gzlibdecompressor.c:348
+#: gio/gwin32security.c:96 gio/gwin32security.c:353
+#, c-format
+msgid "The name “%s” is not valid"
+msgstr "Името „%s“ е неправилно"
+
+#: gio/gwin32security.c:123
+#, c-format
+msgid "“%s” is not a plain directory"
+msgstr "„%s“ не е обикновена папка"
+
+#: gio/gwin32security.c:123
+#, c-format
+msgid "“%s” is not a plain file"
+msgstr "„%s“ не е обикновено име"
+
+#: gio/gwin32security.c:163
+#, c-format
+msgid "The access rights of “%s” are open to everyone"
+msgstr "Всеки има права̀ за достъп до „%s“"
+
+#: gio/gwin32security.c:171
+#, c-format
+msgid "The access rights of “%s” are not valid"
+msgstr "Права̀та за достъп до „%s“ са неправилни"
+
+#: gio/gwin32security.c:196
+#, c-format
+msgid ""
+"The access rights of “%s” have an entry of the type %d, which is not "
+"supported"
+msgstr ""
+"Права̀та за достъп до „%s“ съдържат запис от вид %d, а това не се поддържа"
+
+#: gio/gwin32security.c:206
+#, c-format
+msgid "The access rights of “%s” have an entry that is not valid"
+msgstr "Права̀та за достъп до „%s“ съдържат неправилен запис"
+
+#: gio/gwin32security.c:227
+#, c-format
+msgid "The access rights of “%s” give write access to %s"
+msgstr "Права̀та за достъп до „%s“ допускат писане от „%s“"
+
+#: gio/gwin32security.c:228
+#, c-format
+msgid "The access rights of “%s” give access to %s"
+msgstr "Права̀та за достъп до „%s“ допускат достъп от „%s“"
+
+#: gio/gwin32security.c:262
+#, c-format
+msgid ""
+"The volume of “%s” cannot be shown to keep access rights, so nothing on it "
+"is private"
+msgstr ""
+"Дял „%s“ не изглежда да запазва права̀та за достъп, така че всичко на него с "
+"публичен достъп"
+
+#: gio/gwin32security.c:287
+#, c-format
+msgid "“%s” is owned by %s, not by the user, SYSTEM or the administrators"
+msgstr ""
+"„%s“ принадлежи на „%s“, не на потребителя, системния потребител или "
+"администраторите"
+
+#: gio/gwin32security.c:374
+#, c-format
+msgid "“%s” exists already"
+msgstr "„%s“ вече съществува"
+
+#: gio/gwin32security.c:530
+#, c-format
+msgid "Cannot use the file “%s”"
+msgstr "Файлът „%s“ не може да се ползва"
+
+#: gio/gwin32security.c:602
+#, c-format
+msgid "Error writing to file “%s”: %s"
+msgstr "Грешка при запис във файла „%s“: %s"
+
+#: gio/gzlibcompressor.c:505 gio/gzlibdecompressor.c:341
+msgid "Not enough memory"
+msgstr "Недостатъчно памет"
+
+#: gio/gzlibcompressor.c:512 gio/gzlibdecompressor.c:348
 #, c-format
 msgid "Internal error: %s"
 msgstr "Вътрешна грешка: %s"
 
-#: gio/gzlibcompressor.c:512 gio/gzlibdecompressor.c:362
+#: gio/gzlibcompressor.c:525 gio/gzlibdecompressor.c:362
 msgid "Need more input"
 msgstr "Необходими са още данни от входа"
 
@@ -5400,7 +5513,7 @@ msgstr "Файлът „%s“ е прекалено голям"
 msgid "Failed to read from file “%s”: %s"
 msgstr "Неуспешно четене от файл „%s“: %s"
 
-#: glib/gfileutils.c:906 glib/gfileutils.c:981 glib/gfileutils.c:1510
+#: glib/gfileutils.c:906 glib/gfileutils.c:981 glib/gfileutils.c:1514
 #, c-format
 msgid "Failed to open file “%s”: %s"
 msgstr "Неуспешно отваряне на файл „%s“: %s"
@@ -5441,68 +5554,68 @@ msgstr "Неуспешен запис на файл „%s“: неуспешно
 msgid "Failed to write file “%s”: fsync() failed: %s"
 msgstr "Неуспешен запис на файл „%s“: неуспешно изпълнение на „fsync()“: %s"
 
-#: glib/gfileutils.c:1378 glib/gfileutils.c:1820
+#: glib/gfileutils.c:1382 glib/gfileutils.c:1824
 #, c-format
 msgid "Failed to create file “%s”: %s"
 msgstr "Неуспешно създаване на файл „%s“: %s"
 
-#: glib/gfileutils.c:1396
+#: glib/gfileutils.c:1400
 #, c-format
 msgid "Failed to set permissions of “%s”: %s"
 msgstr "Неуспешно задаване на права̀ на файл „%s“: %s"
 
-#: glib/gfileutils.c:1444
+#: glib/gfileutils.c:1448
 #, c-format
 msgid "Existing file “%s” could not be removed: g_unlink() failed: %s"
 msgstr ""
 "Неуспешно изтриване на съществуващия файл „%s“: неуспешно изпълнение на "
 "„g_unlink()“: %s"
 
-#: glib/gfileutils.c:1785
+#: glib/gfileutils.c:1789
 #, c-format
 msgid "Template “%s” invalid, should not contain a “%s”"
 msgstr "Шаблонът „%s“ е неправилен, не трябва да съдържа „%s“"
 
-#: glib/gfileutils.c:1798
+#: glib/gfileutils.c:1802
 #, c-format
 msgid "Template “%s” doesn’t contain XXXXXX"
 msgstr "Шаблонът „%s“ не съдържа „XXXXXX“"
 
-#: glib/gfileutils.c:2392 glib/gfileutils.c:2421
+#: glib/gfileutils.c:2403 glib/gfileutils.c:2432
 #, c-format
 msgid "Failed to read the symbolic link “%s”: %s"
 msgstr "Неуспешно четене на символната връзка „%s“: %s"
 
-#: glib/giochannel.c:1375
+#: glib/giochannel.c:1376
 #, c-format
 msgid "Could not open converter from “%s” to “%s”: %s"
 msgstr "Не може да се отвори конвертор от „%s“ към „%s“: %s"
 
-#: glib/giochannel.c:1728
+#: glib/giochannel.c:1729
 msgid "Can’t do a raw read in g_io_channel_read_line_string"
 msgstr "Не може да се чете от „g_io_channel_read_line_string“"
 
-#: glib/giochannel.c:1775 glib/giochannel.c:2034 glib/giochannel.c:2121
+#: glib/giochannel.c:1776 glib/giochannel.c:2036 glib/giochannel.c:2123
 msgid "Leftover unconverted data in read buffer"
 msgstr "В буфера за четене останаха непреобразувани данни"
 
-#: glib/giochannel.c:1857 glib/giochannel.c:1934
+#: glib/giochannel.c:1859 glib/giochannel.c:1936
 msgid "Channel terminates in a partial character"
 msgstr "Каналът прекъсна на непълен знак"
 
-#: glib/giochannel.c:1920
+#: glib/giochannel.c:1922
 msgid "Can’t do a raw read in g_io_channel_read_to_end"
 msgstr "Не може да се чете от „g_io_channel_read_to_end“"
 
-#: glib/gkeyfile.c:810 glib/gkeyfile.c:1321
+#: glib/gkeyfile.c:822 glib/gkeyfile.c:1333
 msgid "Valid key file could not be found in search dirs"
 msgstr "Не може да се открие валиден файл с ключове в папките с данни"
 
-#: glib/gkeyfile.c:847
+#: glib/gkeyfile.c:859
 msgid "Not a regular file"
 msgstr "Не е обикновен файл"
 
-#: glib/gkeyfile.c:1643
+#: glib/gkeyfile.c:1659
 #, c-format
 msgid ""
 "Key file contains line “%s” which is not a key-value pair, group, or comment"
@@ -5510,43 +5623,43 @@ msgstr ""
 "Ключовият файл съдържа реда „%s“, който не е нито двойка ключ-стойност, нито "
 "група, нито коментар"
 
-#: glib/gkeyfile.c:1700
+#: glib/gkeyfile.c:1722
 #, c-format
 msgid "Invalid group name: %s"
 msgstr "Неправилно име на група: „%s“"
 
-#: glib/gkeyfile.c:1725
+#: glib/gkeyfile.c:1747
 msgid "Key file does not start with a group"
 msgstr "Ключовият файл не започва с група"
 
-#: glib/gkeyfile.c:1749
+#: glib/gkeyfile.c:1777
 #, c-format
 msgid "Invalid key name: %.*s"
 msgstr "Неправилно име на ключ: „%.*s“"
 
-#: glib/gkeyfile.c:1777
+#: glib/gkeyfile.c:1809
 #, c-format
 msgid "Key file contains unsupported encoding “%s”"
 msgstr "Ключовият файл съдържа неподдържаното кодиране „%s“"
 
-#: glib/gkeyfile.c:2024 glib/gkeyfile.c:2198 glib/gkeyfile.c:3674
-#: glib/gkeyfile.c:3776 glib/gkeyfile.c:3886 glib/gkeyfile.c:4015
-#: glib/gkeyfile.c:4159 glib/gkeyfile.c:4409 glib/gkeyfile.c:4483
+#: glib/gkeyfile.c:2055 glib/gkeyfile.c:2229 glib/gkeyfile.c:3705
+#: glib/gkeyfile.c:3807 glib/gkeyfile.c:3917 glib/gkeyfile.c:4046
+#: glib/gkeyfile.c:4190 glib/gkeyfile.c:4440 glib/gkeyfile.c:4514
 #, c-format
 msgid "Key file does not have group “%s”"
 msgstr "Ключовият файл не съдържа групата „%s“"
 
-#: glib/gkeyfile.c:2154
+#: glib/gkeyfile.c:2185
 #, c-format
 msgid "Key file does not have key “%s” in group “%s”"
 msgstr "Ключовият файл не съдържа ключа „%s“ в групата „%s“"
 
-#: glib/gkeyfile.c:2315 glib/gkeyfile.c:2432
+#: glib/gkeyfile.c:2346 glib/gkeyfile.c:2463
 #, c-format
 msgid "Key file contains key “%s” with value “%s” which is not UTF-8"
 msgstr "Ключовият файл съдържа ключ „%s“ със стойност „%s“, която не е в UTF-8"
 
-#: glib/gkeyfile.c:2335 glib/gkeyfile.c:2452 glib/gkeyfile.c:2914
+#: glib/gkeyfile.c:2366 glib/gkeyfile.c:2483 glib/gkeyfile.c:2945
 #, c-format
 msgid ""
 "Key file contains key “%s” which has a value that cannot be interpreted."
@@ -5554,7 +5667,7 @@ msgstr ""
 "Ключовият файл съдържа ключа „%s“, чиято стойност не може да бъде "
 "анализирана."
 
-#: glib/gkeyfile.c:3128 glib/gkeyfile.c:3502
+#: glib/gkeyfile.c:3159 glib/gkeyfile.c:3533
 #, c-format
 msgid ""
 "Key file contains key “%s” in group “%s” which has a value that cannot be "
@@ -5563,40 +5676,44 @@ msgstr ""
 "Ключовият файл съдържа ключа „%s“ в групата „%s“, чиято стойност не може да "
 "бъде анализирана."
 
-#: glib/gkeyfile.c:3209 glib/gkeyfile.c:3289
+#: glib/gkeyfile.c:3240 glib/gkeyfile.c:3320
 #, c-format
 msgid "Key “%s” in group “%s” has value “%s” where %s was expected"
 msgstr "Ключът „%s“ в групата „%s“ има стойност „%s“, а се очакваше „%s“"
 
-#: glib/gkeyfile.c:4739
+#: glib/gkeyfile.c:4770
 msgid "Key file contains escape character at end of line"
 msgstr "Ключовият файл съдържа екранираща последователност в край на ред"
 
-#: glib/gkeyfile.c:4761
+#: glib/gkeyfile.c:4792
 #, c-format
 msgid "Key file contains invalid escape sequence “%s”"
 msgstr "Ключовият файл съдържа грешна екранираща последователност — „%s“"
 
-#: glib/gkeyfile.c:4913
+#: glib/gkeyfile.c:4944
 #, c-format
 msgid "Value “%s” cannot be interpreted as a number."
 msgstr "Стойността „%s“ не може да се интерпретира като число."
 
-#: glib/gkeyfile.c:4927
+#: glib/gkeyfile.c:4958
 #, c-format
 msgid "Integer value “%s” out of range"
 msgstr "Целочислената стойност „%s“ е извън интервала на допустими стойности"
 
-#: glib/gkeyfile.c:4960
+#: glib/gkeyfile.c:4991
 #, c-format
 msgid "Value “%s” cannot be interpreted as a float number."
 msgstr ""
 "Стойността „%s“ не може да се интерпретира като число с плаваща запетая."
 
-#: glib/gkeyfile.c:4999
+#: glib/gkeyfile.c:5030
 #, c-format
 msgid "Value “%s” cannot be interpreted as a boolean."
 msgstr "Стойността „%s“ не може да се интерпретира като булева."
+
+#: glib/gkeyfile.c:5142
+msgid "Key file contents are too long"
+msgstr "Съдържанието на ключовия файл е прекалено голямо"
 
 #: glib/gmappedfile.c:137
 #, c-format
@@ -5802,7 +5919,7 @@ msgstr "Документът завършва неочаквано в името
 
 #: glib/gmarkup.c:1873
 msgid "Document ended unexpectedly inside an element-opening tag."
-msgstr "Документът завършва неочаквано в отварящ етикет на елемент "
+msgstr "Документът завършва неочаквано в отварящ етикет на елемент."
 
 #: glib/gmarkup.c:1879
 msgid ""
@@ -5893,187 +6010,187 @@ msgstr "Грешка при анализа на опцията „%s“"
 msgid "Missing argument for %s"
 msgstr "Липсва аргумент за „%s“"
 
-#: glib/goption.c:2044
+#: glib/goption.c:2050
 #, c-format
 msgid "Unknown option %s"
 msgstr "Непозната опция „%s“"
 
-#: glib/gregex.c:562
+#: glib/gregex.c:545
 msgid "corrupted object"
 msgstr "повреден обект"
 
-#: glib/gregex.c:564
+#: glib/gregex.c:547
 msgid "out of memory"
 msgstr "недостатъчно памет"
 
-#: glib/gregex.c:579
+#: glib/gregex.c:562
 msgid "internal error"
 msgstr "вътрешна грешка"
 
-#: glib/gregex.c:581
+#: glib/gregex.c:564
 msgid "the pattern contains items not supported for partial matching"
 msgstr ""
 "шаблонът съдържа елементи, които не се поддържат при частично съвпадение"
 
-#: glib/gregex.c:583
+#: glib/gregex.c:566
 msgid "back references as conditions are not supported for partial matching"
 msgstr ""
 "обратните указатели не се поддържат като условие при частично съвпадение"
 
-#: glib/gregex.c:589
+#: glib/gregex.c:572
 msgid "recursion limit reached"
 msgstr "прекалено дълбока рекурсия"
 
-#: glib/gregex.c:591
+#: glib/gregex.c:574
 msgid "bad offset"
 msgstr "неправилно отместване"
 
-#: glib/gregex.c:593
+#: glib/gregex.c:576
 msgid "recursion loop"
 msgstr "зацикляне при рекурсия"
 
 #. should not happen in GRegex since we check modes before each match
-#: glib/gregex.c:596
+#: glib/gregex.c:579
 msgid "matching mode is requested that was not compiled for JIT"
 msgstr "заявеният начин за напасване на е компилиран с поддръжка на JIT"
 
-#: glib/gregex.c:617 glib/gregex.c:2177
+#: glib/gregex.c:600 glib/gregex.c:2206
 msgid "unknown error"
 msgstr "непозната грешка"
 
-#: glib/gregex.c:638
+#: glib/gregex.c:621
 msgid "\\ at end of pattern"
 msgstr "„\\“ в края на шаблон"
 
-#: glib/gregex.c:642
+#: glib/gregex.c:625
 msgid "\\c at end of pattern"
 msgstr "„\\c“ в края на шаблон"
 
-#: glib/gregex.c:647
+#: glib/gregex.c:630
 msgid "unrecognized character following \\"
 msgstr "след „\\“ следва непознат знак"
 
-#: glib/gregex.c:651
+#: glib/gregex.c:634
 msgid "numbers out of order in {} quantifier"
 msgstr "числата не са в правилен ред в определението за брой с „{}“"
 
-#: glib/gregex.c:655
+#: glib/gregex.c:638
 msgid "number too big in {} quantifier"
 msgstr "прекалено голямо число в определението за брой с „{}“"
 
-#: glib/gregex.c:659
+#: glib/gregex.c:642
 msgid "missing terminating ] for character class"
 msgstr "липсва завършващ знак „]“ за клас от знаци"
 
-#: glib/gregex.c:663
+#: glib/gregex.c:646
 msgid "invalid escape sequence in character class"
 msgstr "грешна екранираща последователност в класа от знаци"
 
-#: glib/gregex.c:667
+#: glib/gregex.c:650
 msgid "range out of order in character class"
 msgstr "знаците са в неправилен ред в класа от знаци"
 
-#: glib/gregex.c:672
+#: glib/gregex.c:655
 msgid "nothing to repeat"
 msgstr "няма какво да се повтори"
 
-#: glib/gregex.c:676
+#: glib/gregex.c:659
 msgid "unrecognized character after (? or (?-"
 msgstr "непознат знак след „(?“ или „(?-“"
 
-#: glib/gregex.c:680
+#: glib/gregex.c:663
 msgid "POSIX named classes are supported only within a class"
 msgstr "именованите класове от POSIX се поддържат само в клас"
 
-#: glib/gregex.c:684
+#: glib/gregex.c:667
 msgid "POSIX collating elements are not supported"
 msgstr "не се поддържат елементи на POSIX за подредба"
 
-#: glib/gregex.c:690
+#: glib/gregex.c:673
 msgid "missing terminating )"
 msgstr "липсва завършваща „)“"
 
-#: glib/gregex.c:694
+#: glib/gregex.c:677
 msgid "reference to non-existent subpattern"
 msgstr "указател към несъществуващ подшаблон"
 
-#: glib/gregex.c:698
+#: glib/gregex.c:681
 msgid "missing ) after comment"
 msgstr "липсва „)“ след коментар"
 
-#: glib/gregex.c:702
+#: glib/gregex.c:685
 msgid "regular expression is too large"
 msgstr "регулярният израз е прекалено голям"
 
-#: glib/gregex.c:706
+#: glib/gregex.c:689
 msgid "malformed number or name after (?("
 msgstr "неправилен номер или име след „(?(“"
 
-#: glib/gregex.c:710
+#: glib/gregex.c:693
 msgid "lookbehind assertion is not fixed length"
 msgstr "предположението за преглед назад не е с постоянна дължина"
 
-#: glib/gregex.c:714
+#: glib/gregex.c:697
 msgid "conditional group contains more than two branches"
 msgstr "условната група съдържа повече от две разклонения"
 
-#: glib/gregex.c:718
+#: glib/gregex.c:701
 msgid "assertion expected after (?("
 msgstr "очаква се предположение след „(?(“"
 
-#: glib/gregex.c:722
+#: glib/gregex.c:705
 msgid "a numbered reference must not be zero"
 msgstr "номерираният указател не трябва да е „0“"
 
-#: glib/gregex.c:726
+#: glib/gregex.c:709
 msgid "unknown POSIX class name"
 msgstr "непознато име на клас по POSIX"
 
-#: glib/gregex.c:731
+#: glib/gregex.c:714
 msgid "character value in \\x{...} sequence is too large"
 msgstr "знаковата стойност в последователността „\\x{…}“ е прекалено голяма"
 
-#: glib/gregex.c:735
+#: glib/gregex.c:718
 msgid "\\C not allowed in lookbehind assertion"
 msgstr "предположението за преглед назад не може да съдържа „\\C“"
 
-#: glib/gregex.c:739
+#: glib/gregex.c:722
 msgid "missing terminator in subpattern name"
 msgstr "липсва краен знак в име на подшаблон"
 
-#: glib/gregex.c:743
+#: glib/gregex.c:726
 msgid "two named subpatterns have the same name"
 msgstr "два именовани подшаблона са с еднакво име"
 
-#: glib/gregex.c:747
+#: glib/gregex.c:730
 msgid "malformed \\P or \\p sequence"
 msgstr "неправилни последователности „\\P“ или „\\p“"
 
-#: glib/gregex.c:751
+#: glib/gregex.c:734
 msgid "unknown property name after \\P or \\p"
 msgstr "непознато име на свойство след „\\P“ или „\\p“"
 
-#: glib/gregex.c:755
+#: glib/gregex.c:738
 msgid "subpattern name is too long (maximum 32 characters)"
 msgstr "името на подшаблон е прекалено дълго (максимално е 32 знака)"
 
-#: glib/gregex.c:759
+#: glib/gregex.c:742
 msgid "too many named subpatterns (maximum 10,000)"
 msgstr "прекалено много именовани подшаблони (максимумът е 10 000)"
 
-#: glib/gregex.c:763
+#: glib/gregex.c:746
 msgid "octal value is greater than \\377"
 msgstr "осмичната стойност е по-голяма от „\\377“"
 
-#: glib/gregex.c:767
+#: glib/gregex.c:750
 msgid "DEFINE group contains more than one branch"
 msgstr "група „DEFINE“ съдържа повече от едно разклонение"
 
-#: glib/gregex.c:771
+#: glib/gregex.c:754
 msgid "inconsistent NEWLINE options"
 msgstr "несъвместими опции за нов ред"
 
-#: glib/gregex.c:775
+#: glib/gregex.c:758
 msgid ""
 "\\g is not followed by a braced, angle-bracketed, or quoted name or number, "
 "or by a plain number"
@@ -6081,124 +6198,124 @@ msgstr ""
 "„\\g“ не е последвано от име, число във фигурни или квадратни скоби, "
 "цитирано име или обикновено число"
 
-#: glib/gregex.c:781
+#: glib/gregex.c:764
 msgid "syntax error in subpattern number (missing terminator?)"
 msgstr "синтактична грешка в номера на подшаблон (дали не липсва краен знак?)"
 
-#: glib/gregex.c:786
+#: glib/gregex.c:769
 msgid "an argument is not allowed for (*ACCEPT), (*FAIL), or (*COMMIT)"
 msgstr "„(*ACCEPT)“, „(*FAIL)“ и „(*COMMIT)“ не приемат аргументи"
 
-#: glib/gregex.c:790
+#: glib/gregex.c:773
 msgid "(*VERB) not recognized"
 msgstr "неразпознат „(*ГЛАГОЛ)“"
 
-#: glib/gregex.c:794
+#: glib/gregex.c:777
 msgid "number is too big"
 msgstr "числото е прекалено голямо"
 
-#: glib/gregex.c:798
+#: glib/gregex.c:781
 msgid "missing subpattern name after (?&"
 msgstr "липсва име на подшаблон след „(?&“"
 
-#: glib/gregex.c:802
+#: glib/gregex.c:785
 msgid "different names for subpatterns of the same number are not allowed"
 msgstr "не са позволени различни имена за подшаблони с еднакъв номер"
 
-#: glib/gregex.c:806
+#: glib/gregex.c:789
 msgid "(*MARK) must have an argument"
 msgstr "„(*MARK)“ изисква аргумент"
 
-#: glib/gregex.c:810
+#: glib/gregex.c:793
 msgid "\\c must be followed by an ASCII character"
 msgstr "„\\c“ трябва да се следва от знак от ASCII"
 
-#: glib/gregex.c:814
+#: glib/gregex.c:797
 msgid "\\k is not followed by a braced, angle-bracketed, or quoted name"
 msgstr ""
 "„\\k“ не е последвано от име във фигурни или квадратни скоби или от цитирано "
 "име"
 
-#: glib/gregex.c:818
+#: glib/gregex.c:801
 msgid "\\N is not supported in a class"
 msgstr "„\\N“ не се поддържа в клас"
 
-#: glib/gregex.c:822
+#: glib/gregex.c:805
 msgid "name is too long in (*MARK), (*PRUNE), (*SKIP), or (*THEN)"
 msgstr ""
 "името е прекалено дълго за „(*MARK)“, „(*PRUNE)“, „(*SKIP)“ и „(*THEN)“"
 
-#: glib/gregex.c:826 glib/gregex.c:959
+#: glib/gregex.c:809 glib/gregex.c:942
 msgid "code overflow"
 msgstr "препълване на кода"
 
-#: glib/gregex.c:830
+#: glib/gregex.c:813
 msgid "unrecognized character after (?P"
 msgstr "непознат знак след „(?P“"
 
-#: glib/gregex.c:834
+#: glib/gregex.c:817
 msgid "overran compiling workspace"
 msgstr "надхвърлено е работното пространство за компилация"
 
-#: glib/gregex.c:838
+#: glib/gregex.c:821
 msgid "previously-checked referenced subpattern not found"
 msgstr "не е открит указан предварително проверен подшаблон"
 
-#: glib/gregex.c:958 glib/gregex.c:1232 glib/gregex.c:2793
+#: glib/gregex.c:941 glib/gregex.c:1247 glib/gregex.c:2862
 #, c-format
 msgid "Error while matching regular expression %s: %s"
 msgstr "Грешка при напасването на регулярния израз „%s“: %s"
 
-#: glib/gregex.c:2061
+#: glib/gregex.c:2088
 msgid "PCRE library is compiled without UTF8 support"
 msgstr "Библиотеката PCRE е компилирана без поддръжка на UTF-8"
 
-#: glib/gregex.c:2069
+#: glib/gregex.c:2096
 msgid "PCRE library is compiled with incompatible options"
 msgstr "Библиотеката PCRE е компилирана с несъвместими опции"
 
-#: glib/gregex.c:2186
+#: glib/gregex.c:2215
 #, c-format
 msgid "Error while compiling regular expression ‘%s’ at char %s: %s"
 msgstr "Грешка при компилирането на регулярния израз „%s“, знак %s: %s"
 
-#: glib/gregex.c:3244
+#: glib/gregex.c:3292
 msgid "hexadecimal digit or “}” expected"
 msgstr "очаква се шестнадесетично число или „}“"
 
-#: glib/gregex.c:3260
+#: glib/gregex.c:3308
 msgid "hexadecimal digit expected"
 msgstr "очаква се шестнадесетично число"
 
-#: glib/gregex.c:3300
+#: glib/gregex.c:3348
 msgid "missing “<” in symbolic reference"
 msgstr "в символния указател липсва „<“"
 
-#: glib/gregex.c:3309
+#: glib/gregex.c:3357
 msgid "unfinished symbolic reference"
 msgstr "незавършен символен указател"
 
-#: glib/gregex.c:3316
+#: glib/gregex.c:3364
 msgid "zero-length symbolic reference"
 msgstr "символен указател с нулева дължина"
 
-#: glib/gregex.c:3327
+#: glib/gregex.c:3375
 msgid "digit expected"
 msgstr "очаква се цифра"
 
-#: glib/gregex.c:3345
+#: glib/gregex.c:3393
 msgid "illegal symbolic reference"
 msgstr "неправилен символен указател"
 
-#: glib/gregex.c:3408
+#: glib/gregex.c:3456
 msgid "stray final “\\”"
 msgstr "в края има един знак „\\“ в повече"
 
-#: glib/gregex.c:3412
+#: glib/gregex.c:3460
 msgid "unknown escape sequence"
 msgstr "непозната екранираща последователност"
 
-#: glib/gregex.c:3422
+#: glib/gregex.c:3470
 #, c-format
 msgid "Error while parsing replacement text “%s” at char %lu: %s"
 msgstr "Грешка при анализа на текста за замяна „%s“ при знак %lu: %s"
@@ -6212,110 +6329,110 @@ msgid "Unmatched quotation mark in command line or other shell-quoted text"
 msgstr ""
 "Липсват затварящи кавички в команден ред или друг текст цитиран за обвивката"
 
-#: glib/gshell.c:583
+#: glib/gshell.c:585
 #, c-format
 msgid "Text ended just after a “\\” character. (The text was “%s”)"
 msgstr "Текстът свърши веднага след знак „\\“. (Текстът е „%s“)"
 
-#: glib/gshell.c:590 glib/gshell.c:607
+#: glib/gshell.c:592 glib/gshell.c:609
 #, c-format
 msgid "Text was empty (or contained only whitespace)"
 msgstr "Текстът е празен (или съдържа само празни знаци)"
 
-#: glib/gshell.c:595
+#: glib/gshell.c:597
 #, c-format
 msgid "Text ended before matching quote was found for %c. (The text was “%s”)"
 msgstr ""
 "Текстът свърши преди откриването на затварящи кавички за „%c“. (Текстът е "
 "„%s“)"
 
-#: glib/gspawn-posix.c:195
+#: glib/gspawn-posix.c:193
 #, c-format
 msgid "Failed to read data from child process (%s)"
 msgstr "Неуспешно четене на данни от дъщерен процес (%s)"
 
-#: glib/gspawn-posix.c:305
+#: glib/gspawn-posix.c:303
 #, c-format
 msgid "Unexpected error in reading data from a child process (%s)"
 msgstr ""
 "Неочаквана грешка в „select()“ при четене на данни от дъщерен процес (%s)"
 
-#: glib/gspawn-posix.c:385
+#: glib/gspawn-posix.c:383
 #, c-format
 msgid "Unexpected error in waitpid() (%s)"
 msgstr "Неочаквана грешка в „waitpid()“ (%s)"
 
-#: glib/gspawn-posix.c:490 glib/gspawn-win32.c:1407
+#: glib/gspawn-posix.c:488 glib/gspawn-win32.c:1407
 #, c-format
 msgid "Child process exited with code %ld"
 msgstr "Дъщерният процес завърши с код %ld"
 
-#: glib/gspawn-posix.c:498
+#: glib/gspawn-posix.c:496
 #, c-format
 msgid "Child process killed by signal %ld"
 msgstr "Дъщерният процес бе убит от сигнал %ld"
 
-#: glib/gspawn-posix.c:505
+#: glib/gspawn-posix.c:503
 #, c-format
 msgid "Child process stopped by signal %ld"
 msgstr "Дъщерният процес бе спрян от сигнал %ld"
 
-#: glib/gspawn-posix.c:512
+#: glib/gspawn-posix.c:510
 #, c-format
 msgid "Child process exited abnormally"
 msgstr "Дъщерният процес завърши аварийно"
 
-#: glib/gspawn-posix.c:991 glib/gspawn-win32.c:450 glib/gspawn-win32.c:458
+#: glib/gspawn-posix.c:1020 glib/gspawn-win32.c:450 glib/gspawn-win32.c:458
 #, c-format
 msgid "Failed to read from child pipe (%s)"
 msgstr "Неуспешно четене от дъщерен канал (%s)"
 
-#: glib/gspawn-posix.c:1372
+#: glib/gspawn-posix.c:1472
 #, c-format
 msgid "Failed to spawn child process “%s” (%s)"
 msgstr "Неуспешно пораждане на дъщерен процес „%s“ (%s)"
 
-#: glib/gspawn-posix.c:1496
+#: glib/gspawn-posix.c:1598
 #, c-format
 msgid "Failed to fork (%s)"
 msgstr "Неуспешно пораждане (%s)"
 
-#: glib/gspawn-posix.c:1657 glib/gspawn-win32.c:481
+#: glib/gspawn-posix.c:1759 glib/gspawn-win32.c:481
 #, c-format
 msgid "Failed to change to directory “%s” (%s)"
 msgstr "Неуспешна смяна към папка „%s“ (%s)"
 
-#: glib/gspawn-posix.c:1667
+#: glib/gspawn-posix.c:1769
 #, c-format
 msgid "Failed to execute child process “%s” (%s)"
 msgstr "Неуспешно изпълнение на дъщерен процес „%s“ (%s)"
 
-#: glib/gspawn-posix.c:1677
+#: glib/gspawn-posix.c:1779
 #, c-format
 msgid "Failed to open file to remap file descriptor (%s)"
 msgstr "Неуспешно отваряне на файл за заместване на файлов дескриптор (%s)"
 
-#: glib/gspawn-posix.c:1685
+#: glib/gspawn-posix.c:1787
 #, c-format
 msgid "Failed to duplicate file descriptor for child process (%s)"
 msgstr "Неуспешно дублиране на файлов дескриптор за дъщерен процес (%s)"
 
-#: glib/gspawn-posix.c:1694
+#: glib/gspawn-posix.c:1796
 #, c-format
 msgid "Failed to fork child process (%s)"
 msgstr "Неуспешно разклоняване на дъщерен процес (%s)"
 
-#: glib/gspawn-posix.c:1702
+#: glib/gspawn-posix.c:1804
 #, c-format
 msgid "Failed to close file descriptor for child process (%s)"
 msgstr "Неуспешно затваряне на файловия дескриптор на дъщерен процес (%s)"
 
-#: glib/gspawn-posix.c:1710
+#: glib/gspawn-posix.c:1812
 #, c-format
 msgid "Unknown error executing child process “%s”"
 msgstr "Неизвестна грешка при изпълнение на дъщерен процес „%s“"
 
-#: glib/gspawn-posix.c:1734
+#: glib/gspawn-posix.c:1836
 #, c-format
 msgid "Failed to read enough data from child pid pipe (%s)"
 msgstr ""
@@ -6467,140 +6584,140 @@ msgid "Character out of range for UTF-16"
 msgstr "Знак извън обхвата на UTF-16"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 kB"
-#: glib/gutils.c:2854
+#: glib/gutils.c:2976
 msgid "kB"
 msgstr "kB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 MB"
-#: glib/gutils.c:2856
+#: glib/gutils.c:2978
 msgid "MB"
 msgstr "MB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 GB"
-#: glib/gutils.c:2858
+#: glib/gutils.c:2980
 msgid "GB"
 msgstr "GB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 TB"
-#: glib/gutils.c:2860
+#: glib/gutils.c:2982
 msgid "TB"
 msgstr "TB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 PB"
-#: glib/gutils.c:2862
+#: glib/gutils.c:2984
 msgid "PB"
 msgstr "PB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 EB"
-#: glib/gutils.c:2864
+#: glib/gutils.c:2986
 msgid "EB"
 msgstr "EB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 KiB"
-#: glib/gutils.c:2868
+#: glib/gutils.c:2990
 msgid "KiB"
 msgstr "KiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 MiB"
-#: glib/gutils.c:2870
+#: glib/gutils.c:2992
 msgid "MiB"
 msgstr "MiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 GiB"
-#: glib/gutils.c:2872
+#: glib/gutils.c:2994
 msgid "GiB"
 msgstr "GiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 TiB"
-#: glib/gutils.c:2874
+#: glib/gutils.c:2996
 msgid "TiB"
 msgstr "TiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 PiB"
-#: glib/gutils.c:2876
+#: glib/gutils.c:2998
 msgid "PiB"
 msgstr "PiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 EiB"
-#: glib/gutils.c:2878
+#: glib/gutils.c:3000
 msgid "EiB"
 msgstr "EiB"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 kbit"
-#: glib/gutils.c:2882
+#: glib/gutils.c:3004
 msgid "kbit"
 msgstr "kbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Mbit"
-#: glib/gutils.c:2884
+#: glib/gutils.c:3006
 msgid "Mbit"
 msgstr "Mbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Gbit"
-#: glib/gutils.c:2886
+#: glib/gutils.c:3008
 msgid "Gbit"
 msgstr "Gbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Tbit"
-#: glib/gutils.c:2888
+#: glib/gutils.c:3010
 msgid "Tbit"
 msgstr "Tbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Pbit"
-#: glib/gutils.c:2890
+#: glib/gutils.c:3012
 msgid "Pbit"
 msgstr "Pbit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Ebit"
-#: glib/gutils.c:2892
+#: glib/gutils.c:3014
 msgid "Ebit"
 msgstr "Ebit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Kibit"
-#: glib/gutils.c:2896
+#: glib/gutils.c:3018
 msgid "Kibit"
 msgstr "Kibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Mibit"
-#: glib/gutils.c:2898
+#: glib/gutils.c:3020
 msgid "Mibit"
 msgstr "Mibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Gibit"
-#: glib/gutils.c:2900
+#: glib/gutils.c:3022
 msgid "Gibit"
 msgstr "Gibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Tibit"
-#: glib/gutils.c:2902
+#: glib/gutils.c:3024
 msgid "Tibit"
 msgstr "Tibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Pibit"
-#: glib/gutils.c:2904
+#: glib/gutils.c:3026
 msgid "Pibit"
 msgstr "Pibit"
 
 #. Translators: A unit symbol for size formatting, showing for example: "13.0 Eibit"
-#: glib/gutils.c:2906
+#: glib/gutils.c:3028
 msgid "Eibit"
 msgstr "Eibit"
 
-#: glib/gutils.c:2944
+#: glib/gutils.c:3066
 msgid "byte"
 msgid_plural "bytes"
 msgstr[0] "байт"
 msgstr[1] "байта"
 
-#: glib/gutils.c:2948
+#: glib/gutils.c:3070
 msgid "bit"
 msgid_plural "bits"
-msgstr[0] "%u бит"
-msgstr[1] "%u бита"
+msgstr[0] "бит"
+msgstr[1] "бита"
 
 #. Translators: The "%u" is replaced with the size value, like "13"; it could
 #. * be part of "13 bytes", but only the number is requested this time.
-#: glib/gutils.c:2956
+#: glib/gutils.c:3078
 #, c-format
 msgctxt "format-size"
 msgid "%u"
@@ -6608,7 +6725,7 @@ msgstr "%u"
 
 #. Translators: The first "%u" is replaced with the value, the "%s" with a unit of the value.
 #. * The order can be changed with "%$2s %$1u". An example: "13 bytes"
-#: glib/gutils.c:2961
+#: glib/gutils.c:3083
 #, c-format
 msgctxt "format-size"
 msgid "%u %s"
@@ -6616,7 +6733,7 @@ msgstr "%u %s"
 
 #. Translators: The "%.1f" is replaced with the size value, like "13.0"; it could
 #. * be part of "13.0 MB", but only the number is requested this time.
-#: glib/gutils.c:2997
+#: glib/gutils.c:3119
 #, c-format
 msgctxt "format-size"
 msgid "%.1f"
@@ -6625,14 +6742,14 @@ msgstr "%.1f"
 #. Translators: The first "%.1f" is replaced with the value, the "%s" with a unit of the value.
 #. * The order can be changed with "%$2s %$1.1f". Keep the no-break space between the value and
 #. * the unit symbol. An example: "13.0 MB"
-#: glib/gutils.c:3003
+#: glib/gutils.c:3125
 #, c-format
 msgctxt "format-size"
 msgid "%.1f %s"
 msgstr "%.1f %s"
 
 #. Translators: the %s in "%s bytes" will always be replaced by a number.
-#: glib/gutils.c:3043
+#: glib/gutils.c:3165
 #, c-format
 msgid "%s byte"
 msgid_plural "%s bytes"
@@ -6640,14 +6757,14 @@ msgstr[0] "%s байт"
 msgstr[1] "%s байта"
 
 #. Translators: the %s in "%s bits" will always be replaced by a number.
-#: glib/gutils.c:3048
+#: glib/gutils.c:3170
 #, c-format
 msgid "%s bit"
 msgid_plural "%s bits"
 msgstr[0] "%s бит"
 msgstr[1] "%s бита"
 
-#: glib/gutils.c:3089
+#: glib/gutils.c:3211
 #, c-format
 msgid "%u byte"
 msgid_plural "%u bytes"
@@ -6659,32 +6776,42 @@ msgstr[1] "%u B"
 #. * compatibility.  Users will not see this string unless a program is using this deprecated function.
 #. * Please translate as literally as possible.
 #.
-#: glib/gutils.c:3102
+#: glib/gutils.c:3224
 #, c-format
 msgid "%.1f KB"
 msgstr "%.1f KB"
 
-#: glib/gutils.c:3107
+#: glib/gutils.c:3229
 #, c-format
 msgid "%.1f MB"
 msgstr "%.1f MB"
 
-#: glib/gutils.c:3112
+#: glib/gutils.c:3234
 #, c-format
 msgid "%.1f GB"
 msgstr "%.1f GB"
 
-#: glib/gutils.c:3117
+#: glib/gutils.c:3239
 #, c-format
 msgid "%.1f TB"
 msgstr "%.1f TB"
 
-#: glib/gutils.c:3122
+#: glib/gutils.c:3244
 #, c-format
 msgid "%.1f PB"
 msgstr "%.1f PB"
 
-#: glib/gutils.c:3127
+#: glib/gutils.c:3249
 #, c-format
 msgid "%.1f EB"
 msgstr "%.1f EB"
+
+#~ msgid "Unexpected lack of content trying to read a line"
+#~ msgstr "Неочаквана липса на съдържание при опит за четене на ред"
+
+#~ msgid "Application information lacks an identifier"
+#~ msgstr "Липсва идентификатор в информацията за програма"
+
+#, c-format
+#~ msgid "Error removing old file: %s"
+#~ msgstr "Грешка при изтриване на стар файл: %s"
