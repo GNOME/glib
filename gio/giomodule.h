@@ -146,7 +146,7 @@ G_MODULE_EXPORT
 void   g_io_module_unload (GIOModule *module);
 
 /**
- * g_io_module_query:
+ * g_io_module_query: (skip)
  *
  * Optional API for GIO modules to implement.
  *
