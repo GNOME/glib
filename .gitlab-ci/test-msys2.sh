@@ -2,8 +2,6 @@
 
 set -ex
 
-pacman --noconfirm -Suy
-
 if [[ "${MSYSTEM}" != "MINGW32" ]]; then
     pacman --noconfirm -S --needed \
         base-devel \
