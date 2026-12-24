@@ -396,7 +396,7 @@ check_directory (const gchar  *dir,
 
 /**
  * g_win32_read_private_file: (skip)
- * @file: a file, as a UTF-8 path
+ * @file: (type filename): a file, as a UTF-8 path
  * @contents: (out) (transfer full): return location for the contents, which
  *   end with a nul byte
  * @error: return location for a #GError, or %NULL
@@ -460,7 +460,7 @@ g_win32_read_private_file (const gchar  *file,
 
 /**
  * g_win32_ensure_private_directory: (skip)
- * @dir: a directory, as a UTF-8 path
+ * @dir: (type filename): a directory, as a UTF-8 path
  * @error: return location for a #GError, or %NULL
  *
  * Makes @dir, with its parents, as a private directory if it does not exist.
@@ -536,8 +536,8 @@ create_private_file (const gchar  *file,
 
 /**
  * g_win32_set_contents_private: (skip)
- * @file: a file, as a UTF-8 path
- * @contents: (array length=length): what to write
+ * @file: (type filename): a file, as a UTF-8 path
+ * @contents: (array length=length) (element-type guint8): what to write
  * @length: the length of @contents, at most %G_MAXINT
  * @error: return location for a #GError, or %NULL
  *

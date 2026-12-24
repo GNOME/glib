@@ -1975,7 +1975,7 @@ g_win32_registry_get_os_dirs (void)
  *     array of directory names where the OS
  *     should look for a DLL indicated in a MUI string, if the
  *     DLL path in the string is not absolute
- * @auto_expand: (in) %TRUE to automatically expand G_WIN32_REGISTRY_VALUE_EXPAND_STR
+ * @auto_expand: (in): %TRUE to automatically expand G_WIN32_REGISTRY_VALUE_EXPAND_STR
  *     to G_WIN32_REGISTRY_VALUE_STR.
  * @value_name: (in) (transfer none): name of the value to get (in UTF-8).
  *   Empty string means the '(Default)' value.
@@ -2242,7 +2242,7 @@ MuiRegQueryValueExW (HKEY                     hKey,
  *     array of directory names where the OS
  *     should look for a DLL indicated in a MUI string, if the
  *     DLL path in the string is not absolute
- * @auto_expand: (in) %TRUE to automatically expand G_WIN32_REGISTRY_VALUE_EXPAND_STR
+ * @auto_expand: (in): %TRUE to automatically expand G_WIN32_REGISTRY_VALUE_EXPAND_STR
  *     to G_WIN32_REGISTRY_VALUE_STR.
  * @value_name: (in) (transfer none): name of the value to get (in UTF-16).
  *   Empty string means the '(Default)' value.
@@ -2449,7 +2449,7 @@ key_changed (PVOID            closure,
 /**
  * g_win32_registry_key_watch:
  * @key: (in) (transfer none): a #GWin32RegistryKey
- * @watch_children: (in) %TRUE also watch the children of the @key, %FALSE
+ * @watch_children: (in): %TRUE also watch the children of the @key, %FALSE
  *     to watch the key only.
  * @watch_flags: (in): specifies the types of changes to watch for.
  * @callback: (in) (nullable): a function to invoke when a change occurs.
