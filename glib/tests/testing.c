@@ -2956,13 +2956,13 @@ test_locale_restore_change (void)
 
   for (i = 0; i < G_N_ELEMENTS (candidates); i++)
     {
+      /* setlocale() can succeed without changing anything: musl accepts
+       * "C.UTF-8" for every category, but only uses it for LC_CTYPE. So check
+       * that the locale really changed, and if not, try the next one. */
       if (g_strcmp0 (locale_restore_numeric, candidates[i]) != 0 &&
-          setlocale (LC_NUMERIC, candidates[i]) != NULL)
-        {
-          /* LC_ALL is now a mix of two locales */
-          g_assert_cmpstr (setlocale (LC_ALL, NULL), !=, locale_restore_all);
-          return;
-        }
+          setlocale (LC_NUMERIC, candidates[i]) != NULL &&
+          g_strcmp0 (setlocale (LC_ALL, NULL), locale_restore_all) != 0)
+        return;
     }
 
   g_clear_pointer (&locale_restore_all, g_free);
