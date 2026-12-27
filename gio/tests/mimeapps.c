@@ -176,20 +176,31 @@ setup (Fixture       *fixture,
       /*
        * Ensure mimeapps.list can be reachable via a symlink chain.
        * See https://gitlab.gnome.org/GNOME/glib/-/issues/3579
+       *
+       * The chain crosses directories: mimeapps.list ->
+       * subdir/mimeapps.list.b -> mimeapps.list.c, where the last relative
+       * target is relative to subdir/, not to the config directory.
        */
+      gchar *subdir = g_build_filename (xdgconfighome, "subdir", NULL);
+      res = g_mkdir_with_parents (subdir, 0700);
+      g_assert_cmpint (res, ==, 0);
+
       configdir = g_file_new_for_path (xdgconfighome);
       file_a = g_file_get_child (configdir, "mimeapps.list");
-      g_file_make_symbolic_link (file_a, "mimeapps.list.b", NULL, &error);
+      g_file_make_symbolic_link (file_a, "subdir/mimeapps.list.b", NULL, &error);
       g_assert_no_error (error);
       g_object_unref (file_a);
+      g_object_unref (configdir);
 
+      configdir = g_file_new_for_path (subdir);
       file_b = g_file_get_child (configdir, "mimeapps.list.b");
       g_file_make_symbolic_link (file_b, "mimeapps.list.c", NULL, &error);
       g_assert_no_error (error);
       g_object_unref (file_b);
 
       g_object_unref (configdir);
-      name = g_build_filename (xdgconfighome, "mimeapps.list.c", NULL);
+      name = g_build_filename (subdir, "mimeapps.list.c", NULL);
+      g_free (subdir);
     }
 
   /* Pointer to one of the temporary directories. */
@@ -257,20 +268,31 @@ setup (Fixture       *fixture,
 
       /*
        * Ensure intentapps.list can be reachable via a symlink chain.
+       *
+       * The chain crosses directories: intentapps.list ->
+       * subdir/intentapps.list.b -> intentapps.list.c, where the last relative
+       * target is relative to subdir/, not to the config directory.
        */
+      gchar *subdir = g_build_filename (xdgconfighome, "subdir", NULL);
+      res = g_mkdir_with_parents (subdir, 0700);
+      g_assert_cmpint (res, ==, 0);
+
       configdir = g_file_new_for_path (xdgconfighome);
       file_a = g_file_get_child (configdir, "intentapps.list");
-      g_file_make_symbolic_link (file_a, "intentapps.list.b", NULL, &error);
+      g_file_make_symbolic_link (file_a, "subdir/intentapps.list.b", NULL, &error);
       g_assert_no_error (error);
       g_object_unref (file_a);
+      g_object_unref (configdir);
 
+      configdir = g_file_new_for_path (subdir);
       file_b = g_file_get_child (configdir, "intentapps.list.b");
       g_file_make_symbolic_link (file_b, "intentapps.list.c", NULL, &error);
       g_assert_no_error (error);
       g_object_unref (file_b);
 
       g_object_unref (configdir);
-      name = g_build_filename (xdgconfighome, "intentapps.list.c", NULL);
+      name = g_build_filename (subdir, "intentapps.list.c", NULL);
+      g_free (subdir);
     }
 
   g_test_message ("creating '%s'", name);

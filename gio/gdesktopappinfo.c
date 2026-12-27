@@ -4612,28 +4612,32 @@ ensure_dir (DirType   type,
 }
 
 /* Resolve a chain of symlinks starting at @filename (taking ownership
- * of it), returning the final path, or %NULL on error. Relative symlink
- * targets are resolved against @dirname. */
+ * of it), returning the final path, or %NULL on error. */
 static char *
-resolve_symlink_chain (char        *filename,
-                       const char  *dirname,
-                       GError     **error)
+resolve_symlink_chain (char *filename,
+                       GError **error)
 {
   while (g_file_test (filename, G_FILE_TEST_IS_SYMLINK))
     {
+      char *link_dir = g_path_get_dirname (filename);
       char *old_filename = filename;
 
       filename = g_file_read_link (old_filename, error);
       g_free (old_filename);
       if (filename == NULL)
-        return NULL;
+        {
+          g_free (link_dir);
+          return NULL;
+        }
 
       if (!g_path_is_absolute (filename))
         {
           old_filename = filename;
-          filename = g_build_filename (dirname, old_filename, NULL);
+          filename = g_build_filename (link_dir, old_filename, NULL);
           g_free (old_filename);
         }
+
+      g_free (link_dir);
     }
 
   return filename;
@@ -4662,7 +4666,7 @@ update_mimeapps_list (const char  *desktop_id,
     return FALSE;
 
   filename = g_build_filename (dirname, "mimeapps.list", NULL);
-  filename = resolve_symlink_chain (filename, dirname, error);
+  filename = resolve_symlink_chain (filename, error);
   g_free (dirname);
   if (filename == NULL)
     return FALSE;
@@ -4891,7 +4895,7 @@ update_intentapps_list (const char         *desktop_id,
     return FALSE;
 
   filename = g_build_filename (dirname, "intentapps.list", NULL);
-  filename = resolve_symlink_chain (filename, dirname, error);
+  filename = resolve_symlink_chain (filename, error);
   g_free (dirname);
   if (filename == NULL)
     return FALSE;
