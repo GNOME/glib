@@ -4611,13 +4611,41 @@ ensure_dir (DirType   type,
   return NULL;
 }
 
+/* Resolve a chain of symlinks starting at @filename (taking ownership
+ * of it), returning the final path, or %NULL on error. Relative symlink
+ * targets are resolved against @dirname. */
+static char *
+resolve_symlink_chain (char        *filename,
+                       const char  *dirname,
+                       GError     **error)
+{
+  while (g_file_test (filename, G_FILE_TEST_IS_SYMLINK))
+    {
+      char *old_filename = filename;
+
+      filename = g_file_read_link (old_filename, error);
+      g_free (old_filename);
+      if (filename == NULL)
+        return NULL;
+
+      if (!g_path_is_absolute (filename))
+        {
+          old_filename = filename;
+          filename = g_build_filename (dirname, old_filename, NULL);
+          g_free (old_filename);
+        }
+    }
+
+  return filename;
+}
+
 static gboolean
 update_mimeapps_list (const char  *desktop_id,
                       const char  *content_type,
                       UpdateMimeFlags flags,
                       GError     **error)
 {
-  char *dirname, *old_filename, *filename, *string;
+  char *dirname, *filename, *string;
   GKeyFile *key_file;
   gboolean load_succeeded, res;
   char **old_list, **list;
@@ -4634,24 +4662,10 @@ update_mimeapps_list (const char  *desktop_id,
     return FALSE;
 
   filename = g_build_filename (dirname, "mimeapps.list", NULL);
-
-  while (g_file_test (filename, G_FILE_TEST_IS_SYMLINK))
-    {
-      old_filename = filename;
-      filename = g_file_read_link (old_filename, error);
-      g_free (old_filename);
-      if (filename == NULL)
-        return FALSE;
-
-      if (!g_path_is_absolute (filename))
-        {
-          old_filename = filename;
-          filename = g_build_filename (dirname, old_filename, NULL);
-          g_free (old_filename);
-        }
-    }
-
+  filename = resolve_symlink_chain (filename, dirname, error);
   g_free (dirname);
+  if (filename == NULL)
+    return FALSE;
 
   key_file = g_key_file_new ();
   load_succeeded = g_key_file_load_from_file (key_file, filename, G_KEY_FILE_NONE, NULL);
@@ -4864,7 +4878,7 @@ update_intentapps_list (const char         *desktop_id,
                         UpdateIntentFlags   flags,
                         GError            **error)
 {
-  char *dirname, *old_filename, *filename, *scope_desktop_id;
+  char *dirname, *filename, *scope_desktop_id;
   GKeyFile *key_file;
   gboolean load_succeeded, res;
   size_t data_size;
@@ -4877,25 +4891,10 @@ update_intentapps_list (const char         *desktop_id,
     return FALSE;
 
   filename = g_build_filename (dirname, "intentapps.list", NULL);
-
-  while (g_file_test (filename, G_FILE_TEST_IS_SYMLINK))
-    {
-      old_filename = filename;
-      filename = g_file_read_link (old_filename, error);
-      g_free (old_filename);
-
-      if (filename == NULL)
-        return FALSE;
-
-      if (!g_path_is_absolute (filename))
-        {
-          old_filename = filename;
-          filename = g_build_filename (dirname, old_filename, NULL);
-          g_free (old_filename);
-        }
-    }
-
+  filename = resolve_symlink_chain (filename, dirname, error);
   g_free (dirname);
+  if (filename == NULL)
+    return FALSE;
 
   key_file = g_key_file_new ();
   load_succeeded = g_key_file_load_from_file (key_file, filename, G_KEY_FILE_NONE, NULL);
