@@ -126,6 +126,8 @@ if host_system == 'windows'
       '--library-path=' + meson.current_build_dir(),
       '--library=gobject-2.0',
     ],
+    # FIXME: https://gitlab.gnome.org/GNOME/glib/-/work_items/3251
+    fatal_warnings: false,
   )
 else
   glib_unix_gir = gnome.generate_gir(libglib,
@@ -291,6 +293,8 @@ if host_system == 'windows'
       '--symbol-prefix=g_win32',
       '--identifier-prefix=GWin32'
     ],
+    # FIXME: https://gitlab.gnome.org/GNOME/glib/-/work_items/3251
+    fatal_warnings: false,
   )
   gio_platform_gir = gio_win32_gir
 else
