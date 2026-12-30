@@ -111,7 +111,18 @@ test_trash_not_supported (void)
   g_test_message ("File: %s (parent st_dev: %" G_GUINT64_FORMAT ")",
                   g_file_peek_path (file), (guint64) parent_stat.st_dev);
 
-  g_assert_cmpint (g_stat (g_get_home_dir (), &home_stat), ==, 0);
+  if (g_stat (g_get_home_dir (), &home_stat) != 0)
+    {
+      g_test_skip ("The home directory has to exist to run this test");
+
+      g_file_delete (file, NULL, NULL);
+      g_free (parent_dirname);
+      g_object_unref (stream);
+      g_object_unref (file);
+
+      return;
+    }
+
   g_test_message ("Home: %s (st_dev: %" G_GUINT64_FORMAT ")",
                   g_get_home_dir (), (guint64) home_stat.st_dev);
 
